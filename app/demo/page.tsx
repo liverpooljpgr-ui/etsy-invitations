@@ -1,8 +1,26 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { demoPath } from "@/lib/demo";
-import { CopyLink } from "./CopyLink";
+import { isPartyTemplate } from "@/lib/templates";
+import { DemoTabs, type DemoItem } from "./DemoTabs";
+
+/** One sentence per design: what it is, not what happens inside it. */
+const BLURB: Record<string, string> = {
+  "sage-story": "An animated wedding invitation in soft watercolour wildflowers, sent to guests as one link.",
+  "white-roses": "A classic white and gold animated wedding invitation, sent to guests as one link.",
+  "mono-script": "A minimal black and ivory animated wedding invitation with handwritten script.",
+  "cupid-script": "A romantic animated wedding invitation with elegant script lettering.",
+  "lilac-script": "A soft lilac animated wedding invitation with elegant script lettering.",
+  "sage-forest": "A sage green animated wedding invitation with a woodland feel.",
+  "christmas-party": "A cozy red and green animated invitation for a Christmas party or dinner.",
+  "christmas-velvet": "An elegant plum and gold animated invitation for a Christmas party or dinner.",
+  "peach-website": "A one-page wedding website in soft peach, shared with guests as one link.",
+  "burgundy-olive-website": "A one-page wedding website in burgundy and olive, shared with guests as one link.",
+  "chandelier-garden-website": "A one-page wedding website in sage, dusty blue and mauve, shared with guests as one link.",
+  "country-dahlia-wedding-website": "A one-page wedding website for a country or garden wedding, shared with guests as one link.",
+  "christmas-amsterdam": "An illustrated animated invitation for a Christmas party, in snowy winter blues.",
+  "christmas-paris": "An illustrated animated invitation for a Christmas party, in Paris evening colours.",
+};
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Invitation demos", description: "Open a live demo of every design. Nothing is saved or sent.", robots: { index: false, follow: false } };
@@ -11,22 +29,12 @@ export const metadata: Metadata = { title: "Invitation demos", description: "Ope
 export default async function DemoGallery() {
   const { data } = await createAdminClient().from("templates").select("slug, name, description").eq("is_active", true).order("created_at");
   const list = data ?? [];
+  const items: DemoItem[] = list.map((t) => ({ slug: t.slug, name: t.name, blurb: BLURB[t.slug] ?? t.description ?? "", href: demoPath(t.slug), topic: isPartyTemplate(t.slug) ? "christmas" : "wedding" }));
   return (
     <main className="mx-auto max-w-5xl px-5 py-12">
       <h1 className="mb-2 text-center font-serif text-3xl">Invitation demos</h1>
-      <p className="mx-auto mb-10 max-w-xl text-center text-sm text-stone-600">Tap a design to open its live demo, exactly as your guests would see it. Nothing here is saved or sent.</p>
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {list.map((t) => (
-          <li key={t.slug} className="flex flex-col rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-            <h2 className="mb-1 font-serif text-xl">{t.name}</h2>
-            <p className="mb-4 flex-1 text-sm text-stone-600">{t.description}</p>
-            <div className="flex flex-wrap gap-2">
-              <Link href={demoPath(t.slug)} className="rounded-full bg-stone-900 px-4 py-2 text-sm font-medium text-white hover:bg-stone-700">Open demo</Link>
-              <CopyLink path={demoPath(t.slug)} />
-            </div>
-          </li>
-        ))}
-      </ul>
+      <p className="mx-auto mb-8 max-w-xl text-center text-sm text-stone-600">Tap a design to open its live demo, exactly as your guests would see it. Nothing here is saved or sent.</p>
+      <DemoTabs items={items} />
     </main>
   );
 }

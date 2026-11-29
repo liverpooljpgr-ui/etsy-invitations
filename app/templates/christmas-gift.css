@@ -530,7 +530,7 @@
 /* on a tablet: "You are invited to a" 17px, the hosts' line 23px */
 @container (min-width: 600px) {
   .gs-p2 .gs-small, .gs-p3 .gs-place-intro { font-size:17px; } /* "You are invited to a", "We have reserved a table at" */
-  .gs-p2 .gs-line { font-size:23px; }
+  .gs-p2 .gs-line { font-size:26px; } /* "Hosted by …": 3px bigger */
   .gs-p3 .gs-address { width:400px; max-width:100%; padding:0; box-sizing:border-box; } /* the address in a 400px column */
   .gs-p5 .gs-detail .gs-small { font-size:14px; } /* the details' headings */
   .gs-p5 .gs-detail .gs-line { font-size:19px; width:400px; max-width:100%; padding:0; box-sizing:border-box; } /* the details' text, in a 400px column */

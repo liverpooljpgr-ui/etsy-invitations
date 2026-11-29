@@ -1,0 +1,53 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { CopyLink } from "./CopyLink";
+
+export type DemoItem = { slug: string; name: string; blurb: string; href: string; topic: "christmas" | "wedding" };
+
+const TABS = [
+  { id: "christmas", label: "Christmas" },
+  { id: "wedding", label: "Wedding" },
+] as const;
+
+/** The demo gallery: a tab for each topic, and in it a card per design (a small picture of its cover, its name, one sentence). */
+export function DemoTabs({ items }: { items: DemoItem[] }) {
+  const [tab, setTab] = useState<DemoItem["topic"]>("christmas");
+  const list = items.filter((i) => i.topic === tab);
+  return (
+    <>
+      <div role="tablist" className="mx-auto mb-8 flex w-max gap-1 rounded-full border border-stone-200 bg-white p-1 shadow-sm">
+        {TABS.map((t) => (
+          <button
+            key={t.id}
+            role="tab"
+            aria-selected={tab === t.id}
+            onClick={() => setTab(t.id)}
+            className={`rounded-full px-6 py-2 text-sm font-medium transition ${tab === t.id ? "bg-stone-900 text-white" : "text-stone-600 hover:bg-stone-100"}`}
+          >
+            {t.label} <span className={tab === t.id ? "text-stone-300" : "text-stone-400"}>{items.filter((i) => i.topic === t.id).length}</span>
+          </button>
+        ))}
+      </div>
+      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {list.map((t) => (
+          <li key={t.slug} className="flex gap-4 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
+            <Link href={t.href} className="block w-24 shrink-0 overflow-hidden rounded-xl border border-stone-100" aria-label={`Open the ${t.name} demo`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/demo-thumbs/${t.slug}.webp`} alt="" width={96} height={128} loading="lazy" className="block aspect-[3/4] w-full object-cover" />
+            </Link>
+            <div className="flex min-w-0 flex-1 flex-col">
+              <h2 className="mb-1 font-serif text-lg leading-tight">{t.name}</h2>
+              <p className="mb-3 flex-1 text-sm text-stone-600">{t.blurb}</p>
+              <div className="flex flex-wrap gap-2">
+                <Link href={t.href} className="rounded-full bg-stone-900 px-4 py-2 text-sm font-medium text-white hover:bg-stone-700">Open demo</Link>
+                <CopyLink path={t.href} />
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}

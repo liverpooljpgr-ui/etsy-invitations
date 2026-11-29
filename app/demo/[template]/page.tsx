@@ -44,7 +44,7 @@ export default async function DemoPage({ params, searchParams }: { params: Promi
           href={etsy}
           target="_blank"
           rel="noopener noreferrer"
-          style={{ position: "fixed", top: 10, right: 10, zIndex: 60, width: "max-content", maxWidth: "calc(100vw - 130px)", padding: "8px 14px", borderRadius: 999, background: "#F1641E", color: "#fff", font: "700 11px/1.2 system-ui, sans-serif", letterSpacing: ".05em", textAlign: "center", textDecoration: "none", boxShadow: "0 3px 12px rgba(0,0,0,.28)" }}
+          style={{ position: "fixed", top: 10, right: 10, zIndex: 60, width: "max-content", maxWidth: "calc(100vw - 130px)", padding: "12px 22px", borderRadius: 999, background: "#F1641E", color: "#fff", font: "700 14px/1.2 system-ui, sans-serif", letterSpacing: ".05em", textAlign: "center", textDecoration: "none", boxShadow: "0 3px 12px rgba(0,0,0,.28)" }}
         >
           CLICK HERE TO SEE IT ON ETSY
         </a>
