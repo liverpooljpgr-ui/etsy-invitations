@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { czText, type CzKey } from "@/lib/cozy-texts";
 
 const IMG = "/templates/christmas-gift/v1";
+const NYIMG = "/templates/christmas-new-york/v1"; // Christmas New York: its plaid present and its golden jingle bell
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const dayParts = (iso: string) => {
@@ -58,23 +59,36 @@ export function cozyCityText(c: Content): StreetText {
  */
 export type CozyScreen = "cover" | "street" | "place" | "details" | "reply";
 const PAGE_OF: Record<Exclude<CozyScreen, "cover">, 2 | 3 | 5 | 4> = { street: 2, place: 3, details: 5, reply: 4 };
-export function CozyCity({ content, rsvpSlug, calendarHref, fill = true, startOpen = false, screen, variant = "amsterdam" }: { variant?: "amsterdam" | "paris"; content: Content; rsvpSlug?: string; calendarHref?: string; fill?: boolean; startOpen?: boolean; screen?: CozyScreen }) {
+export function CozyCity({ content, rsvpSlug, calendarHref, fill = true, startOpen = false, screen, variant = "amsterdam" }: { variant?: "amsterdam" | "paris" | "newyork"; content: Content; rsvpSlug?: string; calendarHref?: string; fill?: boolean; startOpen?: boolean; screen?: CozyScreen }) {
   const [open, setOpen] = useState(startOpen || (!!screen && screen !== "cover"));
   // the editor's preview goes to the screen being edited
   useEffect(() => { if (screen) setOpen(screen !== "cover"); }, [screen]);
   // the host's music (one of the Christmas songs or their own MP3): browsers allow sound only after a tap, so it starts with the tap on the present
   const audio = useRef<HTMLAudioElement | null>(null);
-  const [music, setMusic] = useState<"none" | "on" | "off">("none");
+  // the music button is always on the guest's screen when the invitation has music (from the cover on): before the tap it shows "on"
+  // (the music will start with the tap on the present); turned off then, the music does not start at all
+  const [music, setMusic] = useState<"none" | "on" | "off">(fill && content.music ? "on" : "none");
+  const mutedRef = useRef(false);
   const startMusic = () => {
     if (!fill || !content.music || audio.current) return; // a guest's page only (not the editor's preview)
     const a = new Audio(content.music.url);
     a.loop = true; a.volume = 0.6;
     a.addEventListener("error", () => { audio.current = null; setMusic("none"); });
     audio.current = a;
-    if ((window as Window & { __piSoundOff?: boolean }).__piSoundOff) { setMusic("off"); return; } // the preview's sound switch is off
+    if (mutedRef.current || (window as Window & { __piSoundOff?: boolean }).__piSoundOff) { setMusic("off"); return; } // turned off before the tap, or the preview's sound switch is off
     a.play().then(() => setMusic("on")).catch(() => { if (audio.current === a) setMusic("off"); });
   };
-  const toggleMusic = () => { const a = audio.current; if (!a) return; if (a.paused) a.play().then(() => setMusic("on")).catch(() => setMusic("off")); else { a.pause(); setMusic("off"); } };
+  const toggleMusic = () => {
+    const a = audio.current;
+    if (!a) {
+      // before the present is tapped: "off" means the music will not start; "on" again starts it right away (this tap lets the browser play)
+      if (!mutedRef.current) { mutedRef.current = true; setMusic("off"); return; }
+      mutedRef.current = false;
+      if (!content.music) return;
+      const b = new Audio(content.music.url); b.loop = true; b.volume = 0.6; audio.current = b;
+      b.play().then(() => setMusic("on")).catch(() => setMusic("off"));
+      return;
+    } if (a.paused) a.play().then(() => setMusic("on")).catch(() => setMusic("off")); else { a.pause(); setMusic("off"); } };
   useEffect(() => () => { audio.current?.pause(); audio.current = null; }, []);
   // the sound switch above the phone in "Preview animation"
   useEffect(() => {
@@ -85,7 +99,7 @@ export function CozyCity({ content, rsvpSlug, calendarHref, fill = true, startOp
   const view = (
     <div className={`gx-screen gx-${variant}`}>
       {!open ? (
-        <div className="gx-page"><GiftCover img={variant === "paris" ? "/templates/christmas-paris/v1/gift.webp" : `${IMG}/gift.webp`} bell={variant === "paris" ? "/templates/christmas-paris/v1/medal.webp" : `${IMG}/bell.webp`} onOpen={() => setOpen(true)} onTap={startMusic} starDots={variant === "paris"} top={czText(content.texts as unknown as Record<string, string>, "czCoverTop")} title={czText(content.texts as unknown as Record<string, string>, "czCoverTitle", variant === "paris" ? "a Christmas Invitation" : undefined)} hint={czText(content.texts as unknown as Record<string, string>, "czCoverHint")} /></div>
+        <div className="gx-page"><GiftCover img={variant === "paris" ? "/templates/christmas-paris/v1/gift.webp" : variant === "newyork" ? `${NYIMG}/gift.webp` : `${IMG}/gift.webp`} bell={variant === "paris" ? "/templates/christmas-paris/v1/medal.webp" : variant === "newyork" ? `${NYIMG}/bell.webp` : `${IMG}/bell.webp`} onOpen={() => setOpen(true)} onTap={startMusic} starDots={variant === "paris"} jingle={variant === "newyork"} top={czText(content.texts as unknown as Record<string, string>, "czCoverTop")} title={czText(content.texts as unknown as Record<string, string>, "czCoverTitle", variant === "paris" || variant === "newyork" ? "a Christmas Invitation" : undefined)} hint={czText(content.texts as unknown as Record<string, string>, "czCoverHint")} /></div>
       ) : (
         <div className="gx-page gx-in">
           <GiftStreet variant={variant} text={cozyCityText(content)} calendarHref={calendarHref} page={screen && screen !== "cover" ? PAGE_OF[screen] : undefined} rsvp={{ slug: rsvpSlug, deadline: content.rsvp.deadline, maxParty: content.rsvp.maxParty, email: content.rsvp.email, labels: { food: content.texts.rsvpFoodLabel } }} />

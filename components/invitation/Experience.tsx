@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Content } from "@/lib/content/schema";
-import { isCozyTemplate, isWebsiteTemplate, type TemplateSlug } from "@/lib/templates";
+import { cozyVariant, isCozyTemplate, isWebsiteTemplate, type TemplateSlug } from "@/lib/templates";
 import { CoverInner } from "./Cover";
 import { Invitation } from "./Invitation";
 import { WebsiteExperience } from "@/components/website/WebsiteExperience";
@@ -20,7 +20,7 @@ const OPEN_MS_BY_TEMPLATE: Partial<Record<TemplateSlug, number>> = { "white-rose
  */
 /** The wedding website design (Peach Website) has its own page; every other design is the animated invitation. */
 export function Experience(props: Parameters<typeof InvitationExperience>[0]) {
-  if (isCozyTemplate(props.template)) return <CozyCity variant={props.template === "christmas-paris" ? "paris" : "amsterdam"} content={props.content} rsvpSlug={props.rsvpSlug} calendarHref={props.calendarHref} />; // the present and the snowy street: a page of its own
+  if (isCozyTemplate(props.template)) return <CozyCity variant={cozyVariant(props.template)} content={props.content} rsvpSlug={props.rsvpSlug} calendarHref={props.calendarHref} />; // the present and the snowy street: a page of its own
   return isWebsiteTemplate(props.template) ? <WebsiteExperience slug={props.template} content={props.content} mode={props.mode} calendarHref={props.calendarHref} rsvpSlug={props.rsvpSlug} backHref={props.backHref} fill /> : <InvitationExperience {...props} />;
 }
 

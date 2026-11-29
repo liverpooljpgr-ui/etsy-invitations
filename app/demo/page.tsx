@@ -20,6 +20,7 @@ const BLURB: Record<string, string> = {
   "country-dahlia-wedding-website": "A one-page wedding website for a country or garden wedding, shared with guests as one link.",
   "christmas-amsterdam": "An illustrated animated invitation for a Christmas party, in snowy winter blues.",
   "christmas-paris": "An illustrated animated invitation for a Christmas party, in Paris evening colours.",
+  "christmas-new-york": "An illustrated animated invitation for a Christmas party, in New York at blue hour.",
 };
 
 export const dynamic = "force-dynamic";

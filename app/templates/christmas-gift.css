@@ -820,3 +820,336 @@ html:has(.gx-stage) { overflow:hidden; scrollbar-width:none; } html:has(.gx-stag
 /* on a phone: the buttons a little bigger (easier to tap) */
 @container (max-width: 599px) { .gs-btn { padding:14px 36px; font-size:13px; } }
 @container (max-width: 599px) { .gs .rsvp-send { padding:14px 18px; font-size:13px; } } /* "Send my reply" a little bigger on a phone too */
+
+/* ───────── Christmas New York ───────── */
+/* the cover: warm ivory paper, like the present's cream box; the title in Playfair Display italic, deep pine green; the small lines in plaid red */
+.gx-newyork .gc { background:linear-gradient(to top, #ece3d1 0%, #f4eee2 55%, #fbf8f1 100%); }
+.gx-newyork .gx-screen, .gx-screen.gx-newyork { background:#f4eee2; }
+.gx-newyork .gc-title { font-family:var(--font-abril), var(--font-lora), Georgia, serif; font-style:normal; font-weight:400; font-size:44px; line-height:1.08; color:#1d5a40; } /* Christmas New York: the title in Abril Fatface */
+.gx-newyork .gc-top, .gx-newyork .gc-hint { color:#a8382e; }
+.gx-newyork .gc-box { width:min(60cqw, 270px); }
+/* the golden jingle bell hangs from the knot of the green bow by its little ring (its picture: 92 x 97 on the 800 x 844 present) */
+.gx-newyork .gc-bell { left:43%; top:18.13%; width:11.5%; transform-origin:58% 6%; }
+.gx-stage:has(.gx-newyork) .gx-music { color:#1d5a40; border-color:rgba(29,90,64,.35); background:rgba(251,248,241,.92); } /* the music button in the pine green */
+.gx-newyork .gc-title { white-space:nowrap; font-size:min(44px, 8.2cqw); padding:0; } /* "a Christmas Invitation" always on one line: smaller on a narrow phone */
+.gx-newyork .gc { background:linear-gradient(to bottom, #fdfaf3 0%, #f3ead8 45%, #dfe6d6 80%, #cddccd 100%); } .gx-newyork .gx-screen, .gx-screen.gx-newyork { background:#dfe6d6; } /* the cover: from warm ivory at the top to a soft pine-green mist at the bottom */
+.gx-newyork .gc { background:linear-gradient(to bottom, #ffffff 0%, #ffffff 35%, #f7f5f0 70%, #ece8df 100%); } .gx-newyork .gx-screen, .gx-screen.gx-newyork { background:#f7f5f0; } /* the cover: white, softening to a light warm grey at the bottom */
+.gx-newyork .gc-title { font-family:var(--font-ultra), var(--font-lora), Georgia, serif; font-size:min(34px, 6.1cqw); letter-spacing:.01em; } /* trying Ultra for the title (a wide face: smaller, to stay on one line) */
+.gx-newyork .gc-title { font-family:var(--font-gloock), var(--font-lora), Georgia, serif; font-size:min(44px, 8.4cqw); letter-spacing:0; } /* the title in Gloock */
+/* Christmas New York: the jingle bell shakes with every wobble of the box (every 2 s) (a quick rattle from side to side, as if the box were nudged), and
+   rattles hard and fast while the box is shaken open */
+.gx-newyork .gc-bell { animation:ny-bell-rattle 2s ease-in-out infinite; } /* in time with the box's wobble */
+@keyframes ny-bell-rattle {
+  0%, 58% { transform:none; }
+  62% { transform:rotate(16deg); } 66% { transform:rotate(-15deg); } 70% { transform:rotate(13deg); } 74% { transform:rotate(-11deg); }
+  78% { transform:rotate(8deg); } 82% { transform:rotate(-5deg); } 87% { transform:rotate(2deg); } 92%, 100% { transform:none; }
+}
+.gx-newyork .gc[data-phase="shake"] .gc-bell { animation:ny-bell-shake .055s linear 20 alternate; }
+@keyframes ny-bell-shake { from { transform:rotate(-26deg) translateX(-2%); } to { transform:rotate(26deg) translateX(2%); } }
+@media (prefers-reduced-motion: reduce) { .gx-newyork .gc-bell { animation:none !important; } }
+
+/* ───────── Christmas New York: the street at blue hour (just after sunset, about 5 pm in December) ─────────
+   the sky still a deep blue, every window, lamp and shop already lit: gold lights and red decorations on blue */
+.gs-newyork { background:linear-gradient(to bottom, #0f1c40 0%, #1a2d5c 30%, #2b4680 58%, #4f6aa3 82%, #7486bb 100%); }
+.gs-newyork .gs-cloud { filter:brightness(.8) saturate(.55) sepia(.1) hue-rotate(185deg); opacity:.72; } /* the clouds in the dusk: grey-blue, not daylight white */
+.gs-newyork .gs-ground { height:calc(80cqh + 17cqh); background:linear-gradient(to bottom, #c9d3e6 0, #dbe2ef 6cqh, #e3e8f2 100%); box-shadow:0 -1px 0 rgba(30,45,90,.25); } /* the snowy sidewalk, blue in the dusk */
+.gs-newyork .gs-houses { bottom:15.5cqh; height:min(64cqw, 40cqh); gap:0; }
+.gs-newyork :is(.gs-people:not(.gs-people-ny), .gs-people-far, .gs-bridge, .gs-tree, .gs-snowground) { display:none; }
+/* the avenue: the asphalt with its curb (the picture repeats along the street); the lane marks show the snow-white under them */
+.gs-nyroad { display:block; position:absolute; z-index:2; left:0; width:300cqw; bottom:-7cqh; height:19cqh; background:#dfe5ef url(/templates/christmas-new-york/v1/road.webp) repeat-x 0 0 / auto 100%; pointer-events:none; }
+/* the street lamp with its wreath, its lantern glowing warm in the dusk */
+.gs-newyork .gs-lamp { bottom:11cqh; height:min(25cqh, 44cqw); aspect-ratio:77 / 453; z-index:3; }
+.gs-newyork .gs-l1 { left:54cqw; } .gs-newyork .gs-l2 { left:calc(100cqw + 70cqw); }
+.gs-newyork .gs-lamp::before { display:block; content:""; position:absolute; left:50%; top:6%; width:520%; aspect-ratio:1; translate:-50% -50%; border-radius:50%;
+  background:radial-gradient(closest-side, rgba(255,214,140,.55), rgba(255,200,120,.18) 45%, rgba(255,190,110,0) 75%); animation:ny-lamp 3.2s ease-in-out infinite alternate; pointer-events:none; }
+@keyframes ny-lamp { from { opacity:.75; } to { opacity:1; } }
+.gs-nyhydrant { display:block; position:absolute; z-index:3; left:5cqw; bottom:10.5cqh; height:min(7cqh, 13cqw); }
+/* the couple walks along the sidewalk, in front of the lamp, from left to right; each copy half a walk after the other */
+.gs-people-ny { z-index:4; }
+.gs-nyw1 { bottom:12.5cqh; height:min(16cqh, 30cqw); animation-duration:40s; animation-delay:-14s; }
+.gs-nyw1.gs-later { animation-delay:-34s; }
+.gs-nyw1 img { animation:ny-couple-step .6s ease-in-out infinite alternate; }
+@keyframes ny-couple-step { from { transform:translateY(0) rotate(-.6deg); } to { transform:translateY(-1.6%) rotate(.6deg); } }
+/* the yellow taxi with a Christmas tree tied on its roof drives along the avenue, then the street is quiet for a while */
+.gs-nytaxi { display:block; position:absolute; z-index:5; left:0; bottom:-.5cqh; height:min(21cqh, 44cqw); aspect-ratio:385 / 231; animation:ny-taxi 18s linear infinite; animation-delay:-3s; pointer-events:none; }
+.gs-nytaxi img { display:block; width:100%; height:100%; animation:ny-taxi-bump .35s ease-in-out infinite alternate; }
+@keyframes ny-taxi { 0% { transform:translateX(-50cqw); } 60%, 100% { transform:translateX(210cqw); } }
+@keyframes ny-taxi-bump { from { transform:translateY(0); } to { transform:translateY(-1.5%); } }
+/* the words on the dusk sky: light, the titles in Gloock; the buttons in the plaid red */
+.gs-newyork .gs-p2, .gs-newyork .gs-p3 { height:calc(100cqh - 15.5cqh - min(64cqw, 40cqh) - 2cqh); }
+.gs-newyork .gs-small, .gs-newyork .gs-place-intro { color:#dfe6f5; }
+.gs-newyork .gs-title { color:#fff3df; font-family:var(--font-gloock), var(--font-lora), serif; font-weight:400; }
+.gs-newyork .gs-line, .gs-newyork .gs-address, .gs-newyork .gs-closing { color:#e6ebf6; }
+.gs-newyork .gs-when, .gs-newyork .gs-date { color:#fff; }
+.gs-newyork .gs-link, .gs-newyork .gs-back { color:#dfe6f5; }
+.gs-newyork .gs-btn { background:#a8302a; box-shadow:0 6px 16px rgba(10,15,40,.4); } .gs-newyork .rsvp-sheet .rsvp-send, .gs-newyork .rsvp-sheet button[type="submit"] { background:#a8302a; }
+@media (prefers-reduced-motion: reduce) { .gs-nytaxi, .gs-nytaxi img, .gs-nyw1 img, .gs-newyork .gs-lamp::before { animation:none; } }
+/* Christmas New York on a phone: "Christmas Dinner" smaller (Gloock is a large face), the hosts' line bigger */
+@container (max-width: 599px) {
+  .gs-newyork .gs-p2 .gs-title { font-size:26px; }
+  .gs-newyork .gs-p2 .gs-line { font-size:21px; }
+}
+/* the clouds: lighter and more see-through in the dusk, not grey */
+.gs-newyork .gs-cloud { filter:brightness(1.35) saturate(.6) opacity(.42); } /* the clouds own animation sets their opacity, so they fade through the filter */
+/* the street begins at the very left edge: the first house's facade (not the railing of its stoop) touches the edge */
+.gs-newyork .gs-houses { left:calc(min(64cqw, 40cqh) * -24 / 579); }
+.gs-newyork .gs-c3 { top:3cqh; left:64cqw; } /* both clouds of the first street screen at the top of the sky */
+/* the couple walks: each leg is drawn whole from the hip (its top hidden under the coat) and swings from there in turn: the leg behind
+   (on the left) forward, the leg in front (on the right) back; her steps a half step after his; their bodies rise a little with each step */
+.nyc { position:relative; display:block; height:100%; --cyc:2.2s; --lift:-1.2%; }
+.gs-nyw1 .nyc img { position:absolute; display:block; max-width:none; animation:none; }
+.gs-nyw1 .nyc .nyc-body { z-index:3; transform-origin:50% 100%; animation:walk-body var(--cyc) ease-in-out infinite; }
+.nyc :is(.nyc-mleft, .nyc-mright, .nyc-wleft, .nyc-wright) { z-index:1; }
+.gs-nyw1 .nyc .nyc-mleft { --sw:-16deg; animation:walk-fwd-first var(--cyc) cubic-bezier(.45,.05,.55,.95) infinite; }
+.gs-nyw1 .nyc .nyc-mright { --sw:16deg; animation:walk-fwd-second var(--cyc) cubic-bezier(.45,.05,.55,.95) infinite; }
+.gs-nyw1 .nyc .nyc-wleft { --sw:-14deg; animation:walk-fwd-first var(--cyc) cubic-bezier(.45,.05,.55,.95) calc(var(--cyc) * -.5) infinite; }
+.gs-nyw1 .nyc .nyc-wright { --sw:12deg; animation:walk-fwd-second var(--cyc) cubic-bezier(.45,.05,.55,.95) calc(var(--cyc) * -.5) infinite; }
+.gs-nyw1 .nyc .nyc-mleft { z-index:2; } /* his left leg passes in front of her right boot */
+@media (prefers-reduced-motion: reduce) { .gs-nyw1 .nyc img { animation:none !important; } }
+/* the taxi's headlights shine ahead in the dusk: a warm cone of light from the lamp at its front, a bright glow on the lamp itself,
+   and a soft pool of light on the wet road in front of it; the beam flickers very slightly */
+.gs-nytaxi::before { content:""; position:absolute; z-index:-1; left:93%; top:70%; width:120%; height:90%; translate:0 -50%; pointer-events:none;
+  background:linear-gradient(to right, rgba(255,246,210,.95) 0%, rgba(255,238,185,.55) 30%, rgba(255,232,175,.18) 70%, rgba(255,230,170,0) 100%);
+  clip-path:polygon(0 40%, 100% 0, 100% 100%, 0 60%); filter:blur(2px); animation:ny-beam 2.6s ease-in-out infinite alternate; }
+.gs-nytaxi::after { content:""; position:absolute; z-index:2; left:calc(97% - 9%); top:calc(70% - 9%); width:18%; aspect-ratio:1; border-radius:50%; pointer-events:none;
+  background:radial-gradient(closest-side, rgba(255,252,235,1) 0%, rgba(255,240,190,.75) 40%, rgba(255,230,160,0) 100%); }
+.gs-nytaxi img { position:relative; z-index:1; }
+.gs-nytaxi { isolation:isolate; }
+@keyframes ny-beam { from { opacity:.85; } to { opacity:1; } }
+.gs-nypool { position:absolute; z-index:0; left:95%; top:88%; width:110%; height:22%; border-radius:50%; pointer-events:none;
+  background:radial-gradient(closest-side, rgba(255,236,180,.45), rgba(255,230,170,.15) 60%, rgba(255,230,170,0)); filter:blur(4px); }
+/* the couple strolls slowly with short steps: a longer step cycle, a smaller swing, and a slower walk along the street to match */
+.gs-nyw1 { animation-duration:90s; animation-delay:-30s; } .gs-nyw1.gs-later { animation-delay:-75s; }
+.gs-nyw1 .nyc { --cyc:3s; --lift:-.7%; }
+.gs-nyw1 .nyc .nyc-mleft { --sw:-9deg; } .gs-nyw1 .nyc .nyc-mright { --sw:9deg; }
+.gs-nyw1 .nyc .nyc-wleft { --sw:-8deg; } .gs-nyw1 .nyc .nyc-wright { --sw:7deg; }
+.gs-people-ny { z-index:2; } /* the couple walks behind the street lamps (lamps: 3), in front of the houses (1) */
+/* the couple's steps begin with the legs together: each leg swings evenly about the upright (--v turns the drawn leg upright),
+   a short way forward and a short way back (--a), the two legs of each person in opposite turn; her steps a little after his */
+@keyframes ny-step {
+  0%, 100% { transform:rotate(var(--v)); }
+  12.5% { transform:rotate(calc(var(--v) - var(--a) * .707)); }
+  25% { transform:rotate(calc(var(--v) - var(--a))); }
+  37.5% { transform:rotate(calc(var(--v) - var(--a) * .707)); }
+  50% { transform:rotate(var(--v)); }
+  62.5% { transform:rotate(calc(var(--v) + var(--a) * .707)); }
+  75% { transform:rotate(calc(var(--v) + var(--a))); }
+  87.5% { transform:rotate(calc(var(--v) + var(--a) * .707)); }
+}
+.gs-nyw1 .nyc :is(.nyc-mleft, .nyc-mright, .nyc-wleft, .nyc-wright) { animation:ny-step var(--cyc) linear infinite; }
+.gs-nyw1 .nyc .nyc-mright { --v:8.8deg; --a:8deg; }
+.gs-nyw1 .nyc .nyc-mleft { --v:-14.8deg; --a:-8deg; }
+.gs-nyw1 .nyc .nyc-wright { --v:3.5deg; --a:7deg; animation-delay:calc(var(--cyc) * -.08); }
+.gs-nyw1 .nyc .nyc-wleft { --v:-21.8deg; --a:-7deg; animation-delay:calc(var(--cyc) * -.08); }
+/* the steps are uneven, as in a real walk: each leg swings forward quickly and pushes back slowly (further forward than back),
+   the two legs of each person a little different in reach and not exactly half a step apart; both still start from the legs together */
+@keyframes ny-gait {
+  0%, 100% { transform:rotate(var(--v)); }
+  14% { transform:rotate(calc(var(--v) - var(--a) * .75)); }
+  28% { transform:rotate(calc(var(--v) - var(--a))); }
+  52% { transform:rotate(var(--v)); }
+  78% { transform:rotate(calc(var(--v) + var(--a) * var(--k))); }
+}
+.gs-nyw1 .nyc :is(.nyc-mleft, .nyc-mright, .nyc-wleft, .nyc-wright) { animation:ny-gait var(--cyc) cubic-bezier(.4,0,.6,1) infinite; }
+.gs-nyw1 .nyc .nyc-mright { --a:9deg; --k:.55; animation-delay:0s; }
+.gs-nyw1 .nyc .nyc-mleft { --a:7.5deg; --k:.7; animation-delay:calc(var(--cyc) * -.52); }
+.gs-nyw1 .nyc .nyc-wright { --a:7deg; --k:.6; animation-delay:calc(var(--cyc) * -.1); }
+.gs-nyw1 .nyc .nyc-wleft { --a:6deg; --k:.75; animation-delay:calc(var(--cyc) * -.6); }
+/* the old man with the Christmas tree: slow, short steps (the same uneven gait as the couple), a little taller than them with the tree */
+.gs-nyw2 { bottom:12cqh; height:min(19.5cqh, 37cqw); animation-duration:100s; animation-delay:-62s; }
+.gs-nyw2.gs-later { animation-delay:-12s; }
+.nyo { position:relative; display:block; height:100%; --cyc:3.2s; }
+.gs-nyw2 .nyo img { position:absolute; display:block; max-width:none; animation:none; }
+.gs-nyw2 .nyo .nyo-body { z-index:2; transform-origin:50% 100%; animation:walk-body var(--cyc) ease-in-out infinite; }
+.gs-nyw2 .nyo :is(.nyo-front, .nyo-back) { z-index:1; animation:ny-gait var(--cyc) cubic-bezier(.4,0,.6,1) infinite; }
+.gs-nyw2 .nyo .nyo-front { --v:7.1deg; --a:7deg; --k:.6; }
+.gs-nyw2 .nyo .nyo-back { --v:-15.4deg; --a:6deg; --k:.7; animation-delay:calc(var(--cyc) * -.52); }
+@media (prefers-reduced-motion: reduce) { .gs-nyw2 .nyo img { animation:none !important; } }
+
+/* ── Christmas New York, the second street screen (as in the layout: the lamp at the left, the woman in red by the houses,
+   the woman hailing a taxi at the curb, the hot dog cart on the right) ── */
+.gs-newyork .gs-l2 { left:calc(100cqw + 10cqw); }
+.gs-nyredwoman { display:block; position:absolute; z-index:2; left:calc(100cqw + 29cqw); bottom:13.4cqh; height:calc(min(64cqw, 40cqh) * .41); translate:-50% 0; pointer-events:none; }
+.gs-nyhotdog { display:block; position:absolute; z-index:3; left:calc(100cqw + 86cqw); bottom:11.2cqh; height:calc(min(64cqw, 40cqh) * .4); translate:-50% 0; pointer-events:none; }
+/* the woman at the curb waves her raised hand up and down to stop the taxi, swaying a little */
+.gs-nywaver { display:block; position:absolute; z-index:4; left:calc(100cqw + 60cqw); bottom:10.8cqh; height:calc(min(64cqw, 40cqh) * .54); aspect-ratio:478 / 861; translate:-50% 0; pointer-events:none;
+  transform-origin:50% 100%; animation:gs-guest-sway 3.6s ease-in-out infinite alternate; }
+.gs-nywaver img { position:absolute; inset:0; width:100%; height:100%; display:block; }
+.gs-nywaver-body { z-index:2; }
+.gs-nywaver-arm { z-index:1; transform-origin:45% 19.2%; animation:ny-wave 1.1s ease-in-out infinite; }
+@keyframes ny-wave { 0%, 100% { transform:rotate(0deg); } 50% { transform:rotate(14deg); } }
+@media (prefers-reduced-motion: reduce) { .gs-nywaver, .gs-nywaver-arm { animation:none; } }
+.gs-newyork .gs-c4 { top:12cqh; left:calc(100cqw + 4cqw); } /* the second screen's left cloud up in the sky too, clear of the button */
+/* the brownstones stand the same gap apart (counted between the facades, not the stoop railings) and repeat to the very end of the street */
+.gs-newyork .gs-houses { --hh:min(64cqw, 40cqh); --g:calc(var(--hh) * .035); left:calc(var(--g) / -2); width:calc(200cqw + var(--g) / 2); gap:0; overflow:hidden; }
+.gs-newyork .gs-houses img { margin:0 calc(var(--hh) * var(--or) / -579 + var(--g) / 2) 0 calc(var(--hh) * var(--ol) / -579 + var(--g) / 2); }
+.gs-nywaver { bottom:9.6cqh; height:calc(min(64cqw, 40cqh) * .43); } /* the woman hailing the taxi: smaller, standing right at the curb */
+.gs-newyork .gs-c4 { top:1cqh; width:min(26cqw, 190px); } /* above the words of the place screen */
+.gs-nytaxi { bottom:3.5cqh; } /* the taxi drives in the lane next to the pavement */
+.gs-nyhotdog { height:calc(min(64cqw, 40cqh) * .56); left:calc(100cqw + 84cqw); } /* the hot dog cart bigger */
+.gs-nyhotdog { height:calc(min(64cqw, 40cqh) * .5); left:calc(100cqw + 85cqw); } /* a little smaller */
+.gs-nyw1 { bottom:14.3cqh; } /* the couple walks close to the houses */
+.gs-nywaver { height:calc(min(64cqw, 40cqh) * .4515); } /* 5% bigger */
+.gs-newyork .gs-p3 .gs-place-intro { margin-bottom:15px; } /* more room under "We have reserved a table at" */
+/* the woman in red walks along by the houses with her eyes on her phone: slow, short, uneven steps like the others */
+.gs-nyw3 { bottom:13.4cqh; height:calc(min(64cqw, 40cqh) * .41); animation-duration:85s; animation-delay:-50s; }
+.gs-nyw3.gs-later { animation-delay:-7.5s; }
+.nyr { position:relative; display:block; height:100%; --cyc:2.8s; }
+.gs-nyw3 .nyr img { position:absolute; display:block; max-width:none; animation:none; }
+.gs-nyw3 .nyr .nyr-body { z-index:2; transform-origin:50% 100%; animation:walk-body var(--cyc) ease-in-out infinite; }
+.gs-nyw3 .nyr :is(.nyr-back, .nyr-front) { z-index:1; animation:ny-gait var(--cyc) cubic-bezier(.4,0,.6,1) infinite; }
+.gs-nyw3 .nyr .nyr-front { --v:19.6deg; --a:9deg; --k:.6; }
+.gs-nyw3 .nyr .nyr-back { --v:-20.5deg; --a:8deg; --k:.7; animation-delay:calc(var(--cyc) * -.52); }
+@media (prefers-reduced-motion: reduce) { .gs-nyw3 .nyr img { animation:none !important; } }
+.gs-ny-couple { z-index:1; } /* the couple walks behind everybody else (still in front of the houses, which come first in the page) */
+
+/* ── Christmas New York, the third screen: the little park (placed as in the layout; --u is 1% of a 9:16 screen's height,
+   so the scene keeps its proportions on a narrow phone and on a tablet) ── */
+.gs-newyork { --u:min(1cqh, 1.778cqw); }
+.gs-nyroad { width:200cqw; } /* no avenue in the park: snow */
+.gs-newyork :is(.gs-guests, .gs-treestar) { display:none; }
+.gs-nyp { display:block; position:absolute; pointer-events:none; }
+.gs-nytower { z-index:0; left:200cqw; bottom:calc(25 * var(--u)); height:calc(34 * var(--u)); }
+.gs-nychrysler { z-index:0; left:calc(200cqw + 87.5cqw); translate:-50% 0; bottom:calc(22 * var(--u)); height:calc(51 * var(--u)); }
+.gs-nybare { z-index:1; bottom:calc(19 * var(--u)); height:calc(20 * var(--u)); translate:-50% 0; }
+.gs-nybare-l { left:calc(200cqw + 18cqw); } .gs-nybare-r { left:calc(200cqw + 80cqw); }
+.gs-nyfirs { z-index:1; bottom:calc(13.5 * var(--u)); height:calc(14 * var(--u)); translate:-50% 0; }
+.gs-nyfirs-l { left:calc(200cqw + 16cqw); } .gs-nyfirs-r { left:calc(200cqw + 84cqw); }
+.gs-newyork .gs-xtree { z-index:2; left:250cqw; translate:-50% 0; bottom:calc(2.6 * var(--u)); height:calc(35 * var(--u)); width:auto; filter:drop-shadow(0 6px 8px rgba(10,15,40,.3)); }
+/* the tree's lights: a warm glow on each bulb that brightens and dims, each on its own time */
+.gs-nyshine { display:block; position:absolute; z-index:2; left:250cqw; translate:-50% 0; bottom:calc(2.6 * var(--u)); height:calc(35 * var(--u)); aspect-ratio:620 / 937; pointer-events:none; }
+.gs-nyshine i { position:absolute; width:4%; aspect-ratio:1; translate:-50% -50%; border-radius:50%;
+  background:radial-gradient(closest-side, rgba(255,250,215,1), rgba(255,225,140,.6) 45%, rgba(255,210,120,0)); animation:ny-twinkle 1.6s ease-in-out infinite alternate; }
+@keyframes ny-twinkle { from { opacity:.15; transform:scale(.6); } to { opacity:1; transform:scale(1.25); } }
+.gs-nybench { z-index:3; left:calc(200cqw + 4.6cqw); bottom:calc(6.8 * var(--u)); height:calc(15 * var(--u)); }
+.gs-nyguest { z-index:3; transform-origin:50% 100%; animation:gs-guest-sway 4s ease-in-out infinite alternate; }
+.gs-nygirl { left:calc(200cqw + 76cqw); translate:-50% 0; bottom:calc(3.4 * var(--u)); height:calc(15 * var(--u)); animation-duration:3.4s; }
+.gs-nydad { left:calc(200cqw + 86cqw); translate:-50% 0; bottom:calc(3.1 * var(--u)); height:calc(21 * var(--u)); animation-delay:-1.7s; }
+.gs-newyork .gs-p5 { height:calc(100cqh - 38 * var(--u)); } /* the details above the tree */
+@media (prefers-reduced-motion: reduce) { .gs-nyshine i, .gs-nyguest { animation:none; } }
+.gs-nylane { position:absolute; z-index:5; left:0; top:0; width:200cqw; height:100cqh; overflow:hidden; pointer-events:none; } /* the taxi is cut off where the park begins */
+/* Christmas New York: the music button is always plain to see, on every screen: at the top right (never under the taxi, the people
+   or a phone's bottom bar), solid, and it does not fade in and out */
+.gx-stage:has(.gx-newyork) .gx-music { top:max(14px, env(safe-area-inset-top)); bottom:auto; right:14px; animation:none; opacity:1; z-index:60;
+  background:#fbf8f1; border:1.5px solid #1d5a40; color:#1d5a40; box-shadow:0 4px 14px rgba(0,0,0,.28); }
+body:has(.rsvp-bg) .gx-stage:has(.gx-newyork) .gx-music { display:grid; } /* stays on screen while the reply window is open too */
+/* the details screen: the buildings and trees stand on the snowy ground (its edge is 17cqh from the bottom), the firs a little into it */
+.gs-nytower { bottom:16.5cqh; } .gs-nychrysler { bottom:16.5cqh; }
+.gs-nybare { bottom:16.3cqh; }
+.gs-nyfirs { bottom:min(14cqh, calc(13.5 * var(--u))); }
+/* small natural movements of the people in the park: the couple on the bench breathe and lean into each other a little,
+   the girl shifts from foot to foot and bobs (cold!), the father shifts his weight and turns a little; each on its own rhythm */
+.gs-nybench { transform-origin:30% 100%; animation:ny-bench 5.2s ease-in-out infinite; }
+@keyframes ny-bench { 0%, 100% { transform:scaleY(1) rotate(0deg); } 30% { transform:scaleY(1.012) rotate(-.4deg); } 60% { transform:scaleY(1.004) rotate(.2deg); } }
+.gs-nygirl { animation:ny-girl 2.9s ease-in-out infinite; }
+@keyframes ny-girl { 0%, 100% { transform:translateY(0) rotate(0deg); } 25% { transform:translateY(-1.2%) rotate(-1.4deg); } 50% { transform:translateY(0) rotate(0deg); } 75% { transform:translateY(-.8%) rotate(1.2deg); } }
+.gs-nydad { animation:ny-dad 6.4s ease-in-out infinite; animation-delay:-2s; }
+@keyframes ny-dad { 0%, 100% { transform:translateX(0) rotate(0deg) scaleY(1); } 35% { transform:translateX(-.6%) rotate(-.8deg) scaleY(1.006); } 70% { transform:translateX(.5%) rotate(.6deg) scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .gs-nybench, .gs-nygirl, .gs-nydad { animation:none; } }
+/* the houses on the two street screens stand right next to each other, no gap between the facades */
+.gs-newyork .gs-houses { --g:0px; }
+/* the skyscraper's spire shines: its two lamps (at its tip and lower down) glow and pulse, and a little four-pointed sparkle turns at the tip */
+.gs-nyspire { z-index:0; left:calc(200cqw + 87.5cqw); translate:-50% 0; bottom:16.5cqh; height:calc(51 * var(--u)); aspect-ratio:260 / 995; }
+.gs-nyspire i { position:absolute; left:49%; translate:-50% -50%; border-radius:50%; aspect-ratio:1;
+  background:radial-gradient(closest-side, rgba(255,252,230,1), rgba(255,236,170,.7) 35%, rgba(255,225,150,.25) 65%, rgba(255,220,140,0)); animation:ny-spire 2.4s ease-in-out infinite alternate; }
+.gs-nyspire i:nth-child(1) { top:2.4%; width:95%; }
+.gs-nyspire i:nth-child(2) { top:12.9%; width:70%; animation-delay:-1.2s; }
+@keyframes ny-spire { from { opacity:.55; transform:scale(.8); } to { opacity:1; transform:scale(1.15); } }
+.gs-nyspire b { position:absolute; left:49%; top:2.4%; width:140%; aspect-ratio:1; translate:-50% -50%;
+  background:conic-gradient(from 0deg, transparent 0 40deg, rgba(255,245,210,.85) 45deg, transparent 50deg 130deg, rgba(255,245,210,.85) 135deg, transparent 140deg 220deg, rgba(255,245,210,.85) 225deg, transparent 230deg 310deg, rgba(255,245,210,.85) 315deg, transparent 320deg);
+  mask:radial-gradient(closest-side, #000 20%, transparent 100%); -webkit-mask:radial-gradient(closest-side, #000 20%, transparent 100%); animation:ny-sparkle 6s linear infinite, ny-spire 1.8s ease-in-out infinite alternate; }
+@keyframes ny-sparkle { to { rotate:360deg; } }
+@media (prefers-reduced-motion: reduce) { .gs-nyspire i, .gs-nyspire b { animation:none; } }
+/* only a soft round glow at the very tip of the needle, breathing slowly: no rays, no second light */
+.gs-nyspire i:nth-child(1) { left:44.2%; top:1.2%; width:70%; background:radial-gradient(closest-side, rgba(255,250,225,.95), rgba(255,236,175,.45) 40%, rgba(255,225,150,0)); animation:ny-spire 3s ease-in-out infinite alternate; }
+/* the park's trees 10px lower */
+.gs-nybare { bottom:calc(16.3cqh - 10px); } .gs-nyfirs { bottom:calc(min(14cqh, calc(13.5 * var(--u))) - 10px); }
+/* the fairy lights on the bare trees and the firs twinkle: each light's box is the tree picture's own box (same place and size) */
+.gs-nylights.gs-nybare { aspect-ratio:800 / 593; z-index:1; } .gs-nylights.gs-nyfirs { aspect-ratio:800 / 431; z-index:1; }
+.gs-nylights i { position:absolute; width:2.2%; aspect-ratio:1; translate:-50% -50%; border-radius:50%;
+  background:radial-gradient(closest-side, rgba(255,250,215,1), rgba(255,225,140,.55) 45%, rgba(255,210,120,0)); animation:ny-twinkle 1.6s ease-in-out infinite alternate; }
+.gs-nylights.gs-nybare i { width:3.2%; }
+@media (prefers-reduced-motion: reduce) { .gs-nylights i { animation:none; } }
+.gs-nybare { bottom:16.3cqh; } /* the bare trees stay where they were: only the Christmas trees went 10px lower */
+.gs-nybare { bottom:calc(16.3cqh - 10px); } /* the bare trees 10px lower too */
+/* the firs' lights shine a bit more: a bigger, brighter glow, never quite going out */
+.gs-nylights.gs-nyfirs i { width:3.4%; background:radial-gradient(closest-side, rgba(255,253,230,1), rgba(255,232,150,.8) 40%, rgba(255,215,120,.25) 70%, rgba(255,210,120,0)); animation-name:ny-twinkle-bright; }
+@keyframes ny-twinkle-bright { from { opacity:.4; transform:scale(.75); } to { opacity:1; transform:scale(1.35); } }
+/* the avenue runs straight to 140cqw, then goes downhill out of the bottom of the second screen: 40 slices of 1.5cqw, each lowered
+   by drop * t² (t = 0 at the start of the slope, 1 at its end), so the road bends smoothly; the snow shows above it */
+.gs-nyroad { width:140cqw; }
+.gs-nyslope { position:absolute; z-index:2; bottom:-7cqh; height:19cqh; width:1.6cqw; left:calc(140cqw + var(--k) * 1.5cqw); pointer-events:none;
+  background:#dfe5ef url(/templates/christmas-new-york/v1/road.webp) repeat-x calc((140cqw + var(--k) * 1.5cqw) * -1) 0 / auto 100%;
+  --t:calc(var(--k) / 39); transform:translateY(calc(var(--t) * var(--t) * 22cqh)); }
+/* the taxi follows the road: straight along the avenue, then down the slope (tilting forward) and out of the picture */
+@keyframes ny-taxi {
+  0% { transform:translateX(-50cqw); }
+  36% { transform:translateX(106cqw) translateY(0) rotate(0deg); }
+  42% { transform:translateX(132cqw) translateY(1.5cqh) rotate(3deg); }
+  47% { transform:translateX(154cqw) translateY(6cqh) rotate(8deg); }
+  52% { transform:translateX(176cqw) translateY(14cqh) rotate(13deg); }
+  57% { transform:translateX(198cqw) translateY(28cqh) rotate(17deg); }
+  60%, 100% { transform:translateX(210cqw) translateY(40cqh) rotate(17deg); }
+}
+/* (the taxi's path matched to the slope: its middle follows the road's drop) */
+@keyframes ny-taxi {
+  0% { transform:translateX(-50cqw); }
+  36% { transform:translateX(106cqw) translateY(0) rotate(0deg); }
+  39.2% { transform:translateX(120cqw) translateY(1.6cqh) rotate(2deg); }
+  42% { transform:translateX(132cqw) translateY(4.8cqh) rotate(5deg); }
+  44.8% { transform:translateX(144cqw) translateY(9.8cqh) rotate(9deg); }
+  47.1% { transform:translateX(154cqw) translateY(15cqh) rotate(13deg); }
+  49.8% { transform:translateX(166cqw) translateY(24cqh) rotate(16deg); }
+  53.1%, 100% { transform:translateX(180cqw) translateY(42cqh) rotate(17deg); }
+}
+/* each slice is slanted to the slope at its place (skewed about its left edge), so the road's edges run on smoothly, without steps */
+.gs-nyslope { --t:calc(var(--k) / 40); --tm:calc((var(--k) + .5) / 40); transform-origin:0 0;
+  transform:translateY(calc(var(--t) * var(--t) * 22cqh)) skewY(atan2(calc(var(--tm) * 44cqh), 60cqw)); }
+/* the new couple (he in green, she in burgundy with a present): two bodies, each in front of its own legs, hers in front of his */
+.gs-nyw1 .nyc :is(.nyc-mbody, .nyc-wbody) { transform-origin:50% 100%; animation:walk-body var(--cyc) ease-in-out infinite; }
+.gs-nyw1 .nyc .nyc-mbody { z-index:3; } .gs-nyw1 .nyc .nyc-wbody { z-index:5; animation-delay:calc(var(--cyc) * -.1); }
+.gs-nyw1 .nyc :is(.nyc-mleft, .nyc-mright) { z-index:1; } .gs-nyw1 .nyc :is(.nyc-wleft, .nyc-wright) { z-index:4; }
+.gs-nyw1 .nyc .nyc-mright { --v:13.5deg; } .gs-nyw1 .nyc .nyc-mleft { --v:4.7deg; }
+.gs-nyw1 .nyc .nyc-wright { --v:23.8deg; } .gs-nyw1 .nyc .nyc-wleft { --v:1.1deg; }
+/* Christmas New York: the reply window in its own colours: the dusk navy behind it, warm ivory paper like the present's box,
+   the title in Gloock and pine green, labels and fields in navy, the chosen answer pine green, the send button the plaid red */
+.gs-newyork .rsvp-bg { background:rgba(12,20,48,.5); }
+.gs-newyork .rsvp-sheet { background:#fbf8f1; color:#1f2d55; box-shadow:0 18px 50px rgba(5,10,30,.45); }
+.gs-newyork .rsvp-sheet-title { font-family:var(--font-gloock), var(--font-lora), serif; color:#1d5a40; }
+.gs-newyork .rsvp-field > span { color:#1f2d55; }
+.gs-newyork .rsvp-field input, .gs-newyork .rsvp-field textarea, .gs-newyork .rsvp-choice, .gs-newyork .rsvp-count button { border-color:rgba(31,45,85,.35); color:#1f2d55; background:#fff; }
+.gs-newyork .rsvp-field input:focus, .gs-newyork .rsvp-field textarea:focus { outline:2px solid rgba(29,90,64,.4); }
+.gs-newyork .rsvp-choice[aria-checked="true"] { background:#1d5a40; border-color:#1d5a40; color:#fff; }
+.gs-newyork .rsvp-send, .gs-newyork .rsvp-sheet button[type="submit"] { background:#a8302a; color:#fff; }
+.gs-newyork .rsvp-x { color:#1f2d55; }
+.gs-newyork .rsvp-fine, .gs-newyork .rsvp-sheet small { color:#5a6480; }
+/* the two friends stand chatting by the stoop of the first house (behind the walkers, in front of the house) */
+.gs-nyfriends { display:block; position:absolute; z-index:1; left:13cqw; bottom:14.8cqh; height:calc(min(64cqw, 40cqh) * .43); aspect-ratio:473 / 762; pointer-events:none; }
+.gs-nyfriends img { position:absolute; top:0; height:100%; width:auto; transform-origin:50% 100%; }
+.gs-nyfriend-l { left:0; width:48.84%; animation:ny-chat 2.6s ease-in-out infinite; }
+.gs-nyfriend-r { left:48.84%; width:51.16%; animation:ny-listen 4.2s ease-in-out infinite; animation-delay:-1.3s; }
+@keyframes ny-chat { 0%, 100% { transform:rotate(0deg) translateY(0); } 20% { transform:rotate(-1.2deg) translateY(-.6%); } 45% { transform:rotate(.6deg) translateY(0); } 70% { transform:rotate(-.8deg) translateY(-.4%); } }
+@keyframes ny-listen { 0%, 100% { transform:rotate(0deg) scaleY(1); } 40% { transform:rotate(.9deg) scaleY(1.006); } 70% { transform:rotate(-.4deg) scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .gs-nyfriends img { animation:none; } }
+/* the couple faces left: they walk from right to left, so each leg's forward swing goes to the left (the gait's reach turned round) */
+.gs-nyw1 { animation-name:gs-walk-rtl; }
+.gs-nyw1 .nyc .nyc-mright { --a:-9deg; } .gs-nyw1 .nyc .nyc-mleft { --a:-7.5deg; }
+.gs-nyw1 .nyc .nyc-wright { --a:-7deg; } .gs-nyw1 .nyc .nyc-wleft { --a:-6deg; }
+.gs-nyfriends { height:min(16cqh, 30cqw); z-index:1; } /* the friends as tall as the walking couple; the back-most people (only the houses are behind them) */
+.gs-nyfriends { height:min(14.5cqh, 27cqw); } /* the talking friends a bit smaller */
+/* the gait with each leg lowered by its own --dy (percent of the leg picture), so all feet of a walker reach the same ground
+   when the legs stand upright (some legs are drawn slanting and end higher once turned upright) */
+@keyframes ny-gait {
+  0%, 100% { transform:translateY(var(--dy, 0%)) rotate(var(--v)); }
+  14% { transform:translateY(var(--dy, 0%)) rotate(calc(var(--v) - var(--a) * .75)); }
+  28% { transform:translateY(var(--dy, 0%)) rotate(calc(var(--v) - var(--a))); }
+  52% { transform:translateY(var(--dy, 0%)) rotate(var(--v)); }
+  78% { transform:translateY(var(--dy, 0%)) rotate(calc(var(--v) + var(--a) * var(--k))); }
+}
+.gs-nyw1 .nyc .nyc-mright { --dy:3.75%; } .gs-nyw1 .nyc .nyc-wleft { --dy:3.28%; } .gs-nyw1 .nyc .nyc-wright { --dy:9.39%; }
+.gs-nyw1 { bottom:calc(14.3cqh - 5px); } /* the couple 5px lower */
+/* her boots a little higher, both by the same amount (2% of the couple's height), so no gap opens between the legs and the coat */
+.gs-nyw1 .nyc .nyc-wleft { --dy:-1.9%; } .gs-nyw1 .nyc .nyc-wright { --dy:3.7%; }
+/* walking to the left, the leg behind (the right one) passes behind the leg in front (the left one), for both of them */
+.gs-nyw1 .nyc .nyc-mright { z-index:1; } .gs-nyw1 .nyc .nyc-mleft { z-index:2; }
+.gs-nyw1 .nyc .nyc-wright { z-index:4; } .gs-nyw1 .nyc .nyc-wleft { z-index:5; } .gs-nyw1 .nyc .nyc-wbody { z-index:6; }

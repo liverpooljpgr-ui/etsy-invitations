@@ -39,18 +39,54 @@ function ringBells() {
 }
 
 /**
+ * A golden jingle bell shaken (Christmas New York): for the 1.1 s the box shakes, quick rattles of the ball inside the bell,
+ * each a short burst of bright metallic noise and a few high bell partials that die away fast, a little louder on every shake.
+ */
+function jingleBell() {
+  try {
+    const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!AC) return;
+    const ac = new AC();
+    const out = ac.createGain();
+    out.gain.value = 0.5;
+    out.connect(ac.destination);
+    const noise = ac.createBuffer(1, Math.round(ac.sampleRate * 0.25), ac.sampleRate);
+    const ch = noise.getChannelData(0);
+    for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+    const rattle = (at: number, vol: number) => {
+      const src = ac.createBufferSource(), bp = ac.createBiquadFilter(), g = ac.createGain();
+      src.buffer = noise; bp.type = "bandpass"; bp.frequency.value = 6500 + Math.random() * 2500; bp.Q.value = 2.5;
+      g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(vol, at + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.09);
+      src.connect(bp).connect(g).connect(out); src.start(at); src.stop(at + 0.12);
+      const f0 = 2900 + Math.random() * 500;
+      [[1, 0.5], [1.52, 0.3], [2.33, 0.18]].forEach(([r, a]) => {
+        const o = ac.createOscillator(), og = ac.createGain();
+        o.type = "sine"; o.frequency.value = f0 * r;
+        og.gain.setValueAtTime(0, at); og.gain.linearRampToValueAtTime(vol * a, at + 0.003); og.gain.exponentialRampToValueAtTime(0.0001, at + 0.35);
+        o.connect(og).connect(out); o.start(at); o.stop(at + 0.4);
+      });
+    };
+    const t0 = ac.currentTime + 0.02;
+    // ten shakes of the box (0.11 s each way): two rattles per shake, the second a little softer, then one last ring as it settles
+    for (let i = 0; i < 10; i++) { const at = t0 + i * 0.11; rattle(at, 0.35 + i * 0.02); rattle(at + 0.04 + Math.random() * 0.02, 0.18); }
+    rattle(t0 + 1.15, 0.3);
+    setTimeout(() => ac.close().catch(() => {}), 3000);
+  } catch { /* no sound on this browser: the box still opens */ }
+}
+
+/**
  * The cover of the Christmas gift invitation: a wrapped present lies on the page and gives a little wobble every two seconds,
  * while a magic shine rises above it like smoke and fades away; its shadow lies under it.
  * Tapped, it wobbles faster, then whirls round while growing until it fills the screen, and vanishes: `onOpen` is called then.
  */
-export function GiftCover({ img, bell, onOpen, onTap, starDots, top = "You have received", title = "a Christmas invitation", hint = "Tap the box" }: { img: string; bell?: string; /** the dots of the title's i and j are little stars (Christmas Paris) */ starDots?: boolean; onOpen?: () => void; /** called right at the tap (the host's music may only start then) */ onTap?: () => void; top?: string; title?: string; hint?: string }) {
+export function GiftCover({ img, bell, onOpen, onTap, starDots, jingle, top = "You have received", title = "a Christmas invitation", hint = "Tap the box" }: { img: string; bell?: string; /** the dots of the title's i and j are little stars (Christmas Paris) */ starDots?: boolean; /** a jingle bell's rattle instead of the little silver bells (Christmas New York) */ jingle?: boolean; onOpen?: () => void; /** called right at the tap (the host's music may only start then) */ onTap?: () => void; top?: string; title?: string; hint?: string }) {
   const [phase, setPhase] = useState<"idle" | "shake" | "whirl" | "gone">("idle");
   const done = useRef(false);
   useEffect(() => {
     if (phase === "shake") { const t = setTimeout(() => setPhase("whirl"), 1100); return () => clearTimeout(t); }
     if (phase === "whirl") { const t = setTimeout(() => { setPhase("gone"); if (!done.current) { done.current = true; onOpen?.(); } }, 1500); return () => clearTimeout(t); }
   }, [phase, onOpen]);
-  const open = () => { if (phase === "idle") { ringBells(); onTap?.(); setPhase("shake"); } };
+  const open = () => { if (phase === "idle") { if (jingle) jingleBell(); else ringBells(); onTap?.(); setPhase("shake"); } };
   // the shine: small golden sparks, each rising on its own time higher and higher, getting smaller, until it fades
   const sparks = Array.from({ length: 96 }, (_, i) => ({ x: ((i * 37) % 150) - 75, d: 4 + ((i * 7) % 5) * 0.6, delay: i * 0.065, s: 0.6 + ((i * 5) % 4) * 0.25, h: 220 + ((i * 11) % 6) * 36, tw: 0.5 + ((i * 3) % 5) * 0.15 }));
   return (

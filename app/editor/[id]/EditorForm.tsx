@@ -956,7 +956,7 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
           {/* Christmas Amsterdam: one step per screen, in the order guests see them. Every line can be written (an empty field shows the design's own words, in grey). */}
           <Section n={21} mobileHidden={step !== 0} title="1 · Cover · the present">
             <Field label="Small line at the top"><input className={inputCls} maxLength={60} {...cz("czCoverTop")} /></Field>
-            <Field label="Title"><input className={inputCls} maxLength={60} {...cz("czCoverTitle", template === "christmas-paris" ? "a Christmas Invitation" : undefined)} /></Field>
+            <Field label="Title"><input className={inputCls} maxLength={60} {...cz("czCoverTitle", template === "christmas-paris" || template === "christmas-new-york" ? "a Christmas Invitation" : undefined)} /></Field>
             <Field label="Line under the present"><input className={inputCls} maxLength={60} {...cz("czCoverHint")} /></Field>
             <div className="ui-field">
               <span className="ui-label">Background music (optional)</span>

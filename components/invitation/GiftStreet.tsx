@@ -1,10 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { RsvpForm, type RsvpLabels } from "./RsvpForm";
 
 const IMG = "/templates/christmas-gift/v1";
-const PIMG = "/templates/christmas-paris/v1"; // Christmas Paris: its own houses, lamps and people
+const PIMG = "/templates/christmas-paris/v1";
+const NYIMG = "/templates/christmas-new-york/v1"; // Christmas New York: its own brownstones, lamp, taxi and people
+/** Christmas New York: how far each house's stoop railings reach out beyond its facade, left and right (px of the 579 px tall picture),
+ *  so the facades can stand the same gap apart whatever the railings do */
+/** how many slices the downhill end of the New York avenue is made of */
+const NY_SLOPE = 40;
+const NY_HOUSE_EDGE = [[25, 4], [5, 2], [11, 5], [10, 2], [10, 2], [12, 19]].map(([l, r]) => ({ "--ol": l, "--or": r }) as CSSProperties); // Christmas Paris: its own houses, lamps and people
 
 /** Light snow over the whole screen, drawn on a canvas: small flakes of a few sizes falling slowly and drifting. */
 function Snow() {
@@ -109,6 +115,37 @@ function ParisWalker({ who }: { who: "pman" | "pwoman" | "pwoman2" | "pman2" | "
   /* eslint-enable @next/next/no-img-element */
 }
 
+/** Christmas New York: the couple walking arm in arm (he in a green coat, she in a burgundy puffer with a present), their two bodies and four legs (the legs drawn whole from the hip, under the coats; where each lies in % of the couple's box, and the hip it turns about). */
+const NY_COUPLE: Record<string, { l: number; t: number; w: number; h: number; ox?: number; oy?: number }> = {"mleft":{"l":6.24,"t":51.66,"w":21.06,"h":48.34,"ox":50.5,"oy":3},"mright":{"l":29.16,"t":52.66,"w":28.94,"h":45.33,"ox":30.2,"oy":3},"wleft":{"l":56.88,"t":60.26,"w":16.7,"h":38.16,"ox":63.3,"oy":3},"wright":{"l":70.2,"t":60.2,"w":29.77,"h":35.26,"ox":17.5,"oy":3},"mbody":{"l":0,"t":0.02,"w":59.41,"h":67.6},"wbody":{"l":50.42,"t":8.49,"w":48.64,"h":64.56}};
+/** The couple: their legs swing from the hip in turn (her steps a little shorter and a half step after his), their bodies rise a little with every step. */
+function NYCouple() {
+  /* eslint-disable @next/next/no-img-element */
+  return (
+    <span className="nyc" style={{ aspectRatio: "0.6335" }}>
+      {Object.entries(NY_COUPLE).map(([k, b]) => (
+        <img key={k} className={`nyc-${k}`} src={`${NYIMG}/people/pair-${k}.webp`} alt="" draggable={false}
+          style={{ left: `${b.l}%`, top: `${b.t}%`, width: `${b.w}%`, height: `${b.h}%`, ...(b.ox != null ? { transformOrigin: `${b.ox}% ${b.oy}%` } : {}) }} />
+      ))}
+    </span>
+  );
+  /* eslint-enable @next/next/no-img-element */
+}
+
+/** Christmas New York: the old man carrying a Christmas tree on his shoulder, cut into the body and two legs drawn whole from the hip. */
+const NY_OLDMAN: Record<string, { l: number; t: number; w: number; h: number; ox?: number; oy?: number }> = {"body":{"l":0,"t":0,"w":100,"h":75.2},"front":{"l":55.06,"t":57.99,"w":30.73,"h":40.96,"ox":22.8,"oy":3},"back":{"l":24.36,"t":57.32,"w":29.36,"h":42.66,"ox":75.2,"oy":3}};
+function NYOldMan() {
+  /* eslint-disable @next/next/no-img-element */
+  return (
+    <span className="nyo" style={{ aspectRatio: "0.6435" }}>
+      {Object.entries(NY_OLDMAN).map(([k, b]) => (
+        <img key={k} className={`nyo-${k}`} src={`${NYIMG}/people/oldman-${k}.webp`} alt="" draggable={false}
+          style={{ left: `${b.l}%`, top: `${b.t}%`, width: `${b.w}%`, height: `${b.h}%`, ...(b.ox != null ? { transformOrigin: `${b.ox}% ${b.oy}%` } : {}) }} />
+      ))}
+    </span>
+  );
+  /* eslint-enable @next/next/no-img-element */
+}
+
 export type StreetText = {
   intro: string; title: string; host: string; when: string; time?: string; where: string;
   placeIntro?: string; place: string; address: string; mapUrl?: string; directions?: string; next: string;
@@ -121,7 +158,7 @@ export type StreetText = {
  * Page 2 shows the left half of the street; "Where?" swipes the view to the right, where the street goes on (page 3);
  * the next button lifts the view up into the sky with the clouds (page 4, the reply). People walk along the street, clouds drift, it snows.
  */
-export function GiftStreet({ text, rsvp, calendarHref, page: pageProp, variant = "amsterdam" }: { variant?: "amsterdam" | "paris"; page?: 2 | 3 | 5 | 4; text: StreetText; rsvp?: { slug?: string; deadline: string; maxParty: number; email?: string; labels?: RsvpLabels }; calendarHref?: string }) {
+export function GiftStreet({ text, rsvp, calendarHref, page: pageProp, variant = "amsterdam" }: { variant?: "amsterdam" | "paris" | "newyork"; page?: 2 | 3 | 5 | 4; text: StreetText; rsvp?: { slug?: string; deadline: string; maxParty: number; email?: string; labels?: RsvpLabels }; calendarHref?: string }) {
   const [page, setPage] = useState<2 | 3 | 5 | 4>(pageProp ?? 2); // 2 and 3: the street; 5: the Christmas tree with the details; 4: the sky with the reply
   useEffect(() => { if (pageProp) setPage(pageProp); }, [pageProp]); // the editor's preview follows the step being edited
   // the street is two screens long: only the houses that fit on it whole are shown (none is cut, none reaches the tree screen)
@@ -129,6 +166,7 @@ export function GiftStreet({ text, rsvp, calendarHref, page: pageProp, variant =
   useEffect(() => {
     const row = housesRef.current;
     if (!row) return;
+    if (variant === "newyork") return; // Christmas New York: the houses go on to the end of the street (the row is cut at the tree screen)
     const fit = () => {
       const end = row.clientWidth;
       for (const im of Array.from(row.children) as HTMLElement[]) { im.style.display = ""; }
@@ -139,7 +177,7 @@ export function GiftStreet({ text, rsvp, calendarHref, page: pageProp, variant =
     ro.observe(row);
     row.querySelectorAll("img").forEach((im) => im.addEventListener("load", fit));
     return () => ro.disconnect();
-  }, []);
+  }, [variant]);
   /* eslint-disable @next/next/no-img-element */
   return (
     <div className={`gs gs-${variant}`} data-page={page}>
@@ -154,7 +192,7 @@ export function GiftStreet({ text, rsvp, calendarHref, page: pageProp, variant =
         <img className="gs-cloud gs-c9" src={`${IMG}/cloud4.webp`} alt="" />
         <div className="gs-ground" />
         {/* the seven houses stand side by side along the street; where the two screens need more, they repeat from the first one */}
-        <div className="gs-houses" ref={housesRef}>{variant === "paris" ? Array.from({ length: 24 }, (_, i) => <img key={i} src={`${PIMG}/house${(i % 8) + 1}.webp`} alt="" />) : Array.from({ length: 21 }, (_, i) => <img key={i} src={`${IMG}/house${(i % 7) + 1}.webp`} alt="" />)}</div>
+        <div className="gs-houses" ref={housesRef}>{variant === "newyork" ? Array.from({ length: 24 }, (_, i) => <img key={i} src={`${NYIMG}/house${(i % 6) + 1}.webp`} alt="" style={NY_HOUSE_EDGE[i % 6]} />) : variant === "paris" ? Array.from({ length: 24 }, (_, i) => <img key={i} src={`${PIMG}/house${(i % 8) + 1}.webp`} alt="" />) : Array.from({ length: 21 }, (_, i) => <img key={i} src={`${IMG}/house${(i % 7) + 1}.webp`} alt="" />)}</div>
         {/* the family with the pram walks further away on the street: behind the street lamps */}
         <div className="gs-people gs-people-far">
           <span className="gs-walk gs-w2"><Family /></span>
@@ -162,9 +200,43 @@ export function GiftStreet({ text, rsvp, calendarHref, page: pageProp, variant =
         </div>
         {/* two street lamps, one on each street screen, their lanterns glowing softly */}
         {variant === "paris" && <><img className="gs-ptrees" src={`${PIMG}/trees.webp`} alt="" /><img className="gs-kiosk" src={`${PIMG}/kiosk.webp`} alt="" /></>}
-        <span className="gs-lamp gs-l1"><img src={variant === "paris" ? `${PIMG}/lamp.webp` : `${IMG}/lamp.webp`} alt="" /></span>
-        <span className="gs-lamp gs-l2"><img src={variant === "paris" ? `${PIMG}/lamp.webp` : `${IMG}/lamp.webp`} alt="" /></span>
+        <span className="gs-lamp gs-l1"><img src={variant === "newyork" ? `${NYIMG}/lamp.webp` : variant === "paris" ? `${PIMG}/lamp.webp` : `${IMG}/lamp.webp`} alt="" /></span>
+        <span className="gs-lamp gs-l2"><img src={variant === "newyork" ? `${NYIMG}/lamp.webp` : variant === "paris" ? `${PIMG}/lamp.webp` : `${IMG}/lamp.webp`} alt="" /></span>
         {variant === "paris" && <span className="gs-lamp gs-l5"><img src={`${PIMG}/lamp.webp`} alt="" /></span>}
+        {/* Christmas New York: the avenue in front of the brownstones (a taxi with a Christmas tree on its roof drives along it now and then),
+            a fire hydrant on the sidewalk and a couple walking home with a present */}
+        {variant === "newyork" && (
+          <>
+            <span className="gs-nyroad" aria-hidden="true" />
+            {/* near the end of the second street screen the avenue bends down out of the picture, like a street going downhill:
+                the same road picture in thin slices, each a little lower than the one before (so its texture runs on unbroken) */}
+            {Array.from({ length: NY_SLOPE }, (_, k) => <span key={k} className="gs-nyslope" aria-hidden="true" style={{ ["--k" as string]: k }} />)}
+            <img className="gs-nyhydrant" src={`${NYIMG}/hydrant.webp`} alt="" />
+            {/* two friends chatting by the stoop of the first house: each sways a little on her own, the one in green talks with her hands */}
+            <span className="gs-nyfriends" aria-hidden="true">
+              <img className="gs-nyfriend-l" src={`${NYIMG}/people/friend-l.webp`} alt="" />
+              <img className="gs-nyfriend-r" src={`${NYIMG}/people/friend-r.webp`} alt="" />
+            </span>
+            {/* the second street screen: a hot dog cart, and a woman hailing the taxi
+                (her raised arm waves from the shoulder) */}
+            <img className="gs-nyhotdog" src={`${NYIMG}/hotdog.webp`} alt="" />
+            <span className="gs-nywaver" aria-hidden="true">
+              <img className="gs-nywaver-arm" src={`${NYIMG}/people/waver-arm.webp`} alt="" />
+              <img className="gs-nywaver-body" src={`${NYIMG}/people/waver-body.webp`} alt="" />
+            </span>
+            {/* the taxi stays on the avenue of the two street screens: its lane ends where the park begins */}
+            <div className="gs-nylane" aria-hidden="true"><span className="gs-nytaxi"><b className="gs-nypool" /><img src={`${NYIMG}/taxi.webp`} alt="" /></span></div>
+            {/* the old man with his Christmas tree, walking slowly along the sidewalk behind the lamps */}
+            <div className="gs-people gs-people-ny gs-ny-oldman">
+              <span className="gs-walk gs-nyw2"><NYOldMan /></span>
+              <span className="gs-walk gs-nyw2 gs-later"><NYOldMan /></span>
+            </div>
+            <div className="gs-people gs-people-ny gs-ny-couple">
+              <span className="gs-walk gs-nyw1"><NYCouple /></span>
+              <span className="gs-walk gs-nyw1 gs-later"><NYCouple /></span>
+            </div>
+          </>
+        )}
         <img className="gs-tree gs-t1" src={`${IMG}/tree-bare.webp`} alt="" />
         <img className="gs-tree gs-t2" src={`${IMG}/tree-snow.webp`} alt="" />
         <img className="gs-tree gs-t3" src={`${IMG}/tree-bare.webp`} alt="" />
@@ -190,7 +262,31 @@ export function GiftStreet({ text, rsvp, calendarHref, page: pageProp, variant =
             <span className="gs-pbooth-steam" aria-hidden="true"><img src={`${PIMG}/stall-crepe-steam.webp`} alt="" style={{ left: "69.63%", top: "0.3%", width: "12.03%", height: "22.69%" }} /></span>
           </>
         )}
-        <img className="gs-xtree" src={variant === "paris" ? `${PIMG}/xtree.webp` : `${IMG}/xmas-tree.webp`} alt="" />
+        {/* Christmas New York, the third screen: a little park by the city at dusk: a brick tower and the Chrysler Building behind bare trees
+            and snowy firs strung with lights, the Christmas tree in the middle, a couple on a bench, a girl with cocoa and her dad with a coffee */}
+        {variant === "newyork" && (
+          <>
+            <img className="gs-nyp gs-nytower" src={`${NYIMG}/tower.webp`} alt="" />
+            <img className="gs-nyp gs-nychrysler" src={`${NYIMG}/chrysler.webp`} alt="" />
+            <img className="gs-nyp gs-nybare gs-nybare-l" src={`${NYIMG}/baretrees.webp`} alt="" />
+            <img className="gs-nyp gs-nybare gs-nybare-r" src={`${NYIMG}/baretrees.webp`} alt="" />
+            <img className="gs-nyp gs-nyfirs gs-nyfirs-l" src={`${NYIMG}/firs.webp`} alt="" />
+            <img className="gs-nyp gs-nyfirs gs-nyfirs-r" src={`${NYIMG}/firs.webp`} alt="" />
+            {/* the fairy lights strung on the park's Christmas trees (the firs) twinkle */}
+            <span className="gs-nyp gs-nylights gs-nyfirs gs-nyfirs-l" aria-hidden="true">{([[60.8, 15.9, 0, 1.1], [59.7, 20.1, 0.41, 1.95], [52.6, 26.6, 0.82, 1.44], [64.4, 26.7, 1.23, 2.29], [67.2, 29, 1.64, 1.78], [63.5, 32.1, 2.05, 1.27], [70.4, 31.9, 0.06, 2.12], [33, 34.1, 0.47, 1.61], [87.3, 34.5, 0.88, 1.1], [82, 34.3, 1.29, 1.95], [61.3, 35.9, 1.7, 1.44], [76.4, 38.1, 2.11, 2.29], [21.8, 42.6, 0.12, 1.78], [74.3, 42.3, 0.53, 1.27], [71.9, 43.3, 0.94, 2.12], [69.2, 43.3, 1.35, 1.61], [68.5, 46.2, 1.76, 1.1], [64.8, 46.8, 2.17, 1.95], [83.8, 49.1, 0.18, 1.44], [72.5, 50.2, 0.59, 2.29], [81.3, 50.8, 1, 1.78], [77.5, 52.3, 1.41, 1.27], [62.6, 60.1, 1.82, 2.12], [85.2, 60.6, 2.23, 1.61], [35.6, 61.7, 0.24, 1.1], [93.8, 62.2, 0.65, 1.95], [48.3, 62.8, 1.06, 1.44], [47.1, 62.2, 1.47, 2.29], [56.4, 63, 1.88, 1.78], [50, 63.2, 2.29, 1.27], [31.8, 64.2, 0.3, 2.12], [28.5, 66.5, 0.71, 1.61], [18.9, 71.8, 1.12, 1.1], [85.5, 75.2, 1.53, 1.95], [83, 76.6, 1.94, 1.44], [80.3, 77.5, 2.35, 2.29], [77.4, 77.6, 0.36, 1.78], [57.2, 80.1, 0.77, 1.27], [63.3, 81.4, 1.18, 2.12], [86.1, 84.2, 1.59, 1.61], [92.3, 86.4, 2, 1.1]] as number[][]).map(([x, y, d, t], i) => <i key={i} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `-${d}s`, animationDuration: `${t}s` }} />)}</span>
+            <span className="gs-nyp gs-nylights gs-nyfirs gs-nyfirs-r" aria-hidden="true">{([[60.8, 15.9, 0, 1.1], [59.7, 20.1, 0.41, 1.95], [52.6, 26.6, 0.82, 1.44], [64.4, 26.7, 1.23, 2.29], [67.2, 29, 1.64, 1.78], [63.5, 32.1, 2.05, 1.27], [70.4, 31.9, 0.06, 2.12], [33, 34.1, 0.47, 1.61], [87.3, 34.5, 0.88, 1.1], [82, 34.3, 1.29, 1.95], [61.3, 35.9, 1.7, 1.44], [76.4, 38.1, 2.11, 2.29], [21.8, 42.6, 0.12, 1.78], [74.3, 42.3, 0.53, 1.27], [71.9, 43.3, 0.94, 2.12], [69.2, 43.3, 1.35, 1.61], [68.5, 46.2, 1.76, 1.1], [64.8, 46.8, 2.17, 1.95], [83.8, 49.1, 0.18, 1.44], [72.5, 50.2, 0.59, 2.29], [81.3, 50.8, 1, 1.78], [77.5, 52.3, 1.41, 1.27], [62.6, 60.1, 1.82, 2.12], [85.2, 60.6, 2.23, 1.61], [35.6, 61.7, 0.24, 1.1], [93.8, 62.2, 0.65, 1.95], [48.3, 62.8, 1.06, 1.44], [47.1, 62.2, 1.47, 2.29], [56.4, 63, 1.88, 1.78], [50, 63.2, 2.29, 1.27], [31.8, 64.2, 0.3, 2.12], [28.5, 66.5, 0.71, 1.61], [18.9, 71.8, 1.12, 1.1], [85.5, 75.2, 1.53, 1.95], [83, 76.6, 1.94, 1.44], [80.3, 77.5, 2.35, 2.29], [77.4, 77.6, 0.36, 1.78], [57.2, 80.1, 0.77, 1.27], [63.3, 81.4, 1.18, 2.12], [86.1, 84.2, 1.59, 1.61], [92.3, 86.4, 2, 1.1]] as number[][]).map(([x, y, d, t], i) => <i key={i} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `-${d}s`, animationDuration: `${t}s` }} />)}</span>
+          </>
+        )}
+        <img className="gs-xtree" src={variant === "newyork" ? `${NYIMG}/xtree.webp` : variant === "paris" ? `${PIMG}/xtree.webp` : `${IMG}/xmas-tree.webp`} alt="" />
+        {/* Christmas New York: the tree's little lights twinkle, each on its own time */}
+        {variant === "newyork" && (
+          <>
+            <span className="gs-nyshine" aria-hidden="true">{([[54.1, 18.2, 0.0, 1.2], [46.8, 18.2, 0.37, 2.25], [52.1, 19.8, 0.74, 1.95], [43.4, 20.5, 1.11, 1.65], [52.5, 22.5, 1.48, 1.35], [48.4, 23.8, 1.85, 2.4], [41.4, 24.1, 2.22, 2.1], [51.9, 25.1, 0.29, 1.8], [56.6, 25.8, 0.66, 1.5], [58.9, 26.1, 1.03, 1.2], [58.1, 27.2, 1.4, 2.25], [43.7, 28.9, 1.77, 1.95], [54.8, 28.7, 2.14, 1.65], [47, 31.7, 0.21, 1.35], [35.9, 32.3, 0.58, 2.4], [54.5, 32.9, 0.95, 2.1], [39.3, 33.7, 1.32, 1.8], [43.5, 35, 1.69, 1.5], [62.3, 36.7, 2.06, 1.2], [51.8, 37.5, 0.13, 2.25], [68.4, 37.5, 0.5, 1.95], [44.1, 38.5, 0.87, 1.65], [67.3, 38.7, 1.24, 1.35], [64.3, 39.3, 1.61, 2.4], [54.4, 40.5, 1.98, 2.1], [57.6, 42.2, 0.05, 1.8], [53, 43.3, 0.42, 1.5], [30.9, 43.6, 0.79, 1.2], [48.4, 44.1, 1.16, 2.25], [63.7, 44.4, 1.53, 1.95], [39, 44.7, 1.9, 1.65], [21.8, 46.6, 2.27, 1.35], [40.6, 47.3, 0.34, 2.4], [55.1, 47.3, 0.71, 2.1], [48.7, 48.8, 1.08, 1.8], [34.7, 49.1, 1.45, 1.5], [33.3, 50.3, 1.82, 1.2], [68.8, 51.3, 2.19, 2.25], [39.5, 51.1, 0.26, 1.95], [32.8, 51.3, 0.63, 1.65], [62.9, 55.1, 1.0, 1.35], [41.2, 55.4, 1.37, 2.4], [68.5, 56.5, 1.74, 2.1], [28.2, 56.9, 2.11, 1.8], [47.8, 57.8, 0.18, 1.5], [32.8, 59.3, 0.55, 1.2], [58.8, 59, 0.92, 2.25], [59.1, 59.8, 1.29, 1.95], [53.9, 60.2, 1.66, 1.65], [28, 60.2, 2.03, 1.35], [48.2, 61.1, 0.1, 2.4], [44.8, 63.2, 0.47, 2.1], [57.5, 63.7, 0.84, 1.8], [40.7, 65.5, 1.21, 1.5], [66.2, 66, 1.58, 1.2], [28.4, 69.4, 1.95, 2.25], [19, 70.2, 0.02, 1.95], [66.8, 70.9, 0.39, 1.65], [85.1, 72, 0.76, 1.35], [39.8, 73.2, 1.13, 2.4], [23.5, 72.9, 1.5, 2.1], [46, 73.4, 1.87, 1.8], [80.3, 74.3, 2.24, 1.5], [17.1, 75.8, 0.31, 1.2], [59, 76.3, 0.68, 2.25], [75.3, 76.3, 1.05, 1.95], [10.4, 78.1, 1.42, 1.65], [79.1, 78.9, 1.79, 1.35], [59.5, 79.2, 2.16, 2.4], [54, 79.8, 0.23, 2.1]] as number[][]).map(([x, y, d, t], i) => <i key={i} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `-${d}s`, animationDuration: `${t}s` }} />)}</span>
+            <img className="gs-nyp gs-nybench" src={`${NYIMG}/bench.webp`} alt="" />
+            <img className="gs-nyp gs-nyguest gs-nygirl" src={`${NYIMG}/people/girl.webp`} alt="" />
+            <img className="gs-nyp gs-nyguest gs-nydad" src={`${NYIMG}/people/dad.webp`} alt="" />
+          </>
+        )}
         {/* Christmas Paris: the tree shines, a warm glow round it and its little lights twinkling */}
         {variant === "paris" && <span className="gs-ptreeshine" aria-hidden="true">{([[52.5,42.6,2.03,1.76],[54.0,46.6,0.41,1.81],[66.0,55.4,0.21,1.56],[55.6,16.5,1.53,1.25],[86.3,80.7,1.44,1.94],[39.0,21.3,1.16,1.27],[43.6,23.7,0.07,1.76],[64.3,41.7,1.14,1.97],[57.4,46.0,1.01,1.53],[89.3,81.8,1.85,2.05],[41.0,32.7,0.64,1.28],[43.7,65.2,1.86,1.66],[76.6,79.0,0.0,1.45],[47.8,75.5,2.16,1.68],[52.2,15.3,1.71,1.52],[47.0,16.3,2.12,2.11],[44.9,18.5,0.22,1.27],[28.8,67.4,1.23,1.74],[55.8,23.7,0.29,1.97],[48.4,18.4,0.47,1.52],[73.5,79.9,0.67,2.26],[47.2,25.2,1.88,1.97]] as const).map(([x, y, d, t], i) => <i key={i} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${d}s`, animationDuration: `${t}s` }} />)}</span>}
         {variant === "paris" && (
