@@ -28,6 +28,8 @@ const ETSY_LISTING: Record<string, string> = {
   "peach-website": "https://pixelinvitedigital.etsy.com/listing/4622672188/wedding-website-with-animated-envelope", // Peach Website
   "burgundy-olive-website": "https://pixelinvitedigital.etsy.com/listing/4624111553/wedding-website-with-animated-envelope", // Burgundy Peach Website
   "chandelier-garden-website": "https://pixelinvitedigital.etsy.com/listing/4624581372/wedding-website-with-animated-envelope", // Chandelier Garden Website
+  "christmas-amsterdam": "https://pixelinvitedigital.etsy.com/listing/4627061146/animated-christmas-party-invitation", // Christmas Amsterdam
+  "christmas-paris": "https://pixelinvitedigital.etsy.com/listing/4627169721/animated-christmas-party-invitation", // Christmas Paris
 };
 export const etsyListing = (design: string): string | null => ETSY_LISTING[design] ?? null;
 /** The design that a demo address stands for (the same text when it has no special address) */
