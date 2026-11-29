@@ -32,15 +32,15 @@ export function DemoTabs({ items }: { items: DemoItem[] }) {
       </div>
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((t) => (
-          <li key={t.slug} className="flex gap-4 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
-            <Link href={t.href} className="block w-24 shrink-0 overflow-hidden rounded-xl border border-stone-100" aria-label={`Open the ${t.name} demo`}>
+          <li key={t.slug} className="flex items-center gap-5 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
+            <Link href={t.href} className="block w-28 shrink-0 overflow-hidden rounded-xl border border-stone-200 shadow-sm transition hover:shadow-md" aria-label={`Open the ${t.name} demo`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/demo-thumbs/${t.slug}.webp`} alt="" width={96} height={128} loading="lazy" className="block aspect-[3/4] w-full object-cover" />
+              <img src={`/demo-thumbs/${t.slug}.webp`} alt="" width={112} height={199} loading="lazy" className="block aspect-[300/533] w-full" />
             </Link>
-            <div className="flex min-w-0 flex-1 flex-col">
+            <div className="flex min-w-0 flex-1 flex-col justify-center">
               <h2 className="mb-1 font-serif text-lg leading-tight">{t.name}</h2>
-              <p className="mb-3 flex-1 text-sm text-stone-600">{t.blurb}</p>
-              <div className="flex flex-wrap gap-2">
+              <p className="mb-4 text-sm leading-snug text-stone-600">{t.blurb}</p>
+              <div className="flex flex-col items-start gap-2">
                 <Link href={t.href} className="rounded-full bg-stone-900 px-4 py-2 text-sm font-medium text-white hover:bg-stone-700">Open demo</Link>
                 <CopyLink path={t.href} />
               </div>
