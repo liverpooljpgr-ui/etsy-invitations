@@ -35,7 +35,7 @@ export function DemoTabs({ items }: { items: DemoItem[] }) {
           <li key={t.slug} className="flex items-center gap-5 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
             <Link href={t.href} className="block w-28 shrink-0 overflow-hidden rounded-xl border border-stone-200 shadow-sm transition hover:shadow-md" aria-label={`Open the ${t.name} demo`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/demo-thumbs/${t.slug}.webp`} alt="" width={112} height={199} loading="lazy" className="block aspect-[300/533] w-full" />
+              <img src={`/demo-thumbs/${t.slug}.webp?v=2`} alt="" width={112} height={199} loading="lazy" className="block aspect-[300/533] w-full object-cover object-top" />
             </Link>
             <div className="flex min-w-0 flex-1 flex-col justify-center">
               <h2 className="mb-1 font-serif text-lg leading-tight">{t.name}</h2>
