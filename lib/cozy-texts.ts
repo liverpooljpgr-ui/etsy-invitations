@@ -25,6 +25,7 @@ export const CZ_DEFAULTS = {
   czReplyButton: "Reply now",
   czCalendar: "Add to calendar",
   czDown: "Down to the street",
+  czPhone: "", // Green Christmas Door: the hosts' phone, shown after a reply
 } as const;
 export type CzKey = keyof typeof CZ_DEFAULTS;
 

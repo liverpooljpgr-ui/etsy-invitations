@@ -80,6 +80,7 @@ export const contentSchema = z.object({
     czReplyButton: text(30).default(""),
     czCalendar: text(40).default(""),
     czDown: text(40).default(""),
+    czPhone: text(40).default(""), // Green Christmas Door: the hosts' phone number, shown to a guest after they reply
     czCleared: text(600).default(""), // Christmas Amsterdam: the lines the owner deleted (see lib/cozy-texts.ts)
     saveTheDate: text(40).default("Save the Date"),
     saveSubtitle: text(60).default("to celebrate a big day"),
@@ -168,7 +169,7 @@ export const defaultContent: Content = {
     czClosing: "",
     czReplyButton: "",
     czCalendar: "",
-    czDown: "",
+    czDown: "", czPhone: "",
     czCleared: "",
     saveTheDate: "Save the Date",
     saveSubtitle: "to celebrate a big day",

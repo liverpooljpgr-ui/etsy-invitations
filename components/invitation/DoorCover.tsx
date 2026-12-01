@@ -18,6 +18,8 @@ function WindowSnow({ tablet }: { tablet?: boolean }) {
   );
 }
 /** where the little bulbs of the string of lights over the door are, in percent of the picture (1536 x 2752) */
+/** the string of lights over the tablet's door (percent of its picture) */
+const BULBS_T: number[][] = [[2.39,20.9],[5.96,20.93],[8.7,20.6],[12.72,19.58],[17.36,16.38],[27.03,18.12],[31.5,19.7],[41.56,19.49],[46.37,17.9],[49.7,15.7],[54.12,17.46],[58.2,19.1],[63.18,19.97],[68.21,19.74],[72.6,18.46],[75.45,17.3],[83.63,17.89],[86.6,19.45],[89.7,20.37]];
 const BULBS: number[][] = [[50.08,18.02],[48.97,18.33],[80.36,19.39],[54.72,19.81],[45.35,20.11],[22.15,20.44],[76.84,20.72],[59.08,21.33],[39.8,21.82],[27.53,21.94],[71.6,21.96],[33.49,22.28],[65.57,22.29]];
 
 /** two soft knocks on the door, made in the browser: a low wooden thump with a short click on top */
@@ -60,20 +62,22 @@ export function DoorCover({ onOpen, onTap, hint = "Tap the door" }: { onOpen?: (
   /* eslint-disable @next/next/no-img-element */
   return (
     <div className="dc" data-phase={phase}>
-      <button type="button" className="dc-pic" onClick={open} aria-label={hint} disabled={phase !== "idle"}>
+      {/* two pictures of the same doorway: the phone's (tall) and the tablet's (3:4); the stylesheet shows the one that fits the screen */}
+      {([false, true] as const).map((tab) => (
+      <button key={String(tab)} type="button" className={tab ? "dc-pic dc-pic-t" : "dc-pic dc-pic-p"} onClick={open} aria-label={hint} disabled={phase !== "idle"}>
         {/* inside the house, seen through the doorway when the door opens: warm light */}
         <span className="dc-inside" aria-hidden="true" />
-        <img className="dc-scene" src={`${DIMG}/scene.webp`} alt="" draggable={false} />
+        <img className="dc-scene" src={`${DIMG}/${tab ? "scene-t" : "scene"}.webp`} alt="" draggable={false} />
         <span className="dc-glow dc-lamp dc-lamp-l" aria-hidden="true" />
         <span className="dc-glow dc-lamp dc-lamp-r" aria-hidden="true" />
         <span className="dc-bulbs" aria-hidden="true">
-          {BULBS.map(([x, y], i) => <i key={i} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `-${(i * 0.53) % 2.4}s`, animationDuration: `${1.4 + ((i * 7) % 5) * 0.2}s` }} />)}
+          {(tab ? BULBS_T : BULBS).map(([x, y], i) => <i key={i} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `-${(i * 0.53) % 2.4}s`, animationDuration: `${1.4 + ((i * 7) % 5) * 0.2}s` }} />)}
         </span>
         <span className="dc-leaf" aria-hidden="true">
           {/* the door's thickness: its free edge, seen as it swings open, and a back face */}
           <span className="dc-leaf-edge" />
           <span className="dc-leaf-back" />
-          <img className="dc-leaf-img" src={`${DIMG}/leaf.webp`} alt="" draggable={false} />
+          <img className="dc-leaf-img" src={`${DIMG}/${tab ? "leaf-t" : "leaf"}.webp`} alt="" draggable={false} />
           <span className="dc-leaf-shade" />
           <span className="dc-glow dc-fan" />
           <img className="dc-wreath" src={`${DIMG}/wreath2.webp`} alt="" draggable={false} />
@@ -81,6 +85,7 @@ export function DoorCover({ onOpen, onTap, hint = "Tap the door" }: { onOpen?: (
         <span className="dc-cast" aria-hidden="true" />
         <span className="dc-spill" aria-hidden="true" />
       </button>
+      ))}
       <span className="dc-snow" aria-hidden="true">
         {Array.from({ length: 36 }, (_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `-${(i * 1.7) % 9}s`, animationDuration: `${7 + (i % 5)}s`, width: `${3 + (i % 3)}px`, height: `${3 + (i % 3)}px` }} />)}
       </span>
@@ -107,9 +112,17 @@ function Baubles() {
  * the title. The record turns, the paper star glows, the candle flickers. A button opens the invitation card over the window:
  * the hosts, the date and time, the place, the details and the reply (the same reply form as the other invitations).
  */
-export function DoorWindow({ text, rsvp, calendarHref, card: cardProp, blocks = [] }: { blocks?: { label: string; text: string }[]; text: StreetText; rsvp?: { slug?: string; deadline: string; maxParty: number; email?: string; labels?: RsvpLabels }; calendarHref?: string; card?: boolean }) {
+export function DoorWindow({ text, rsvp, calendarHref, card: cardProp, blocks = [], phone = "" }: { blocks?: { label: string; text: string }[]; phone?: string; text: StreetText; rsvp?: { slug?: string; deadline: string; maxParty: number; email?: string; labels?: RsvpLabels }; calendarHref?: string; card?: boolean }) {
   const [card, setCard] = useState(!!cardProp);
   useEffect(() => { if (cardProp !== undefined) setCard(cardProp); }, [cardProp]);
+  const [flip, setFlip] = useState(false); // the card turned round: the reply form on its back
+  useEffect(() => { if (!card) { const t = setTimeout(() => setFlip(false), 450); return () => clearTimeout(t); } }, [card]);
+  const close = () => setCard(false);
+  // after a reply the card says so instead of "Reply now" (remembered on this phone for this invitation)
+  const sentKey = `rsvp-sent:${rsvp?.slug ?? "preview"}`;
+  const [sent, setSent] = useState(false);
+  useEffect(() => { try { if (rsvp?.slug && localStorage.getItem(sentKey)) setSent(true); } catch { /* no storage: it is only a reminder */ } }, [sentKey, rsvp?.slug]);
+  const onSent = () => { setSent(true); try { if (rsvp?.slug) localStorage.setItem(sentKey, "1"); } catch { /* no storage */ } };
   const intro = text.intro;
   /* eslint-disable @next/next/no-img-element */
   return (
@@ -145,9 +158,11 @@ export function DoorWindow({ text, rsvp, calendarHref, card: cardProp, blocks = 
       {/* on a phone: the Details button on the wall under the window */}
       <button type="button" className="dw-more" onClick={() => setCard(true)}>{text.detailsTitle || "Details"}</button>
       {/* the invitation card over the window */}
-      <div className="dw-card-bg" onClick={() => setCard(false)} aria-hidden={!card}>
-        <section className="dw-card" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={text.title}>
-          <button type="button" className="dw-x" onClick={() => setCard(false)} aria-label="Close">×</button>
+      <div className="dw-card-bg" onClick={close} aria-hidden={!card}>
+        {/* the card turns round on "Reply now": the details on the front, the reply form on the back (both the same size) */}
+        <div className="dw-flip" data-flip={flip ? "back" : undefined} onClick={(e) => e.stopPropagation()}>
+        <section className="dw-card dw-front" role="dialog" aria-label={text.title} aria-hidden={flip}>
+          <button type="button" className="dw-x" onClick={close} aria-label="Close">×</button>
           {/* the card: who hosts the dinner, when, where (with the map link), the host's own blocks (a heading and a paragraph), and the reply */}
           {text.host && <p className="dw-c-host">Dinner is hosted by <b>{text.host.replace(/^Hosted by /, "")}</b></p>}
           <p className="dw-c-when">{text.when}{text.time ? <> · {text.time.replace(/^at /, "")}</> : null}</p>
@@ -159,8 +174,18 @@ export function DoorWindow({ text, rsvp, calendarHref, card: cardProp, blocks = 
           {blocks.map((d, i) => <div key={i} className="dw-c-detail">{d.label && <p className="dw-c-small">{d.label}</p>}<p className="dw-c-para">{d.text}</p></div>)}
           <span className="dw-rule" aria-hidden="true">✦</span>
           {text.replyBy && <p className="dw-c-by">Please RSVP until {text.replyBy.replace(/^by /, "")}</p>}
-          <div className="dw-c-reply-btn"><RsvpForm slug={rsvp?.slug} deadline={rsvp?.deadline ?? ""} maxParty={rsvp?.maxParty ?? 6} contactEmail={rsvp?.email} hostSelector=".dw" triggerClassName="dw-btn" trigger={text.reply} party labels={rsvp?.labels} thanks={{ calendarHref, decor: <Baubles /> }} /></div>
+          {sent ? (
+            <p className="dw-c-sent">Your answer was sent.{phone && <><br />If needed, contact the host by number <a href={`tel:${phone.replace(/[^+0-9]/g, "")}`}>{phone}</a></>}</p>
+          ) : (
+            <div className="dw-c-reply-btn"><button type="button" className="dw-btn" onClick={() => setFlip(true)}>{text.reply || "Reply now"}</button></div>
+          )}
         </section>
+        <section className="dw-card dw-back" role="dialog" aria-label="Reply to the invitation" aria-hidden={!flip}>
+          <button type="button" className="dw-x" onClick={close} aria-label="Close">×</button>
+          <button type="button" className="dw-turn" onClick={() => setFlip(false)}>← Details</button>
+          <RsvpForm inline noFood slug={rsvp?.slug} deadline={rsvp?.deadline ?? ""} maxParty={rsvp?.maxParty ?? 6} contactEmail={rsvp?.email} party labels={{ ...rsvp?.labels, message: "A message to the host" }} thanks={{ calendarHref, decor: <Baubles />, onSent }} />
+        </section>
+        </div>
       </div>
     </div>
   );

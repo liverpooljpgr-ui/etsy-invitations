@@ -20,7 +20,7 @@ const isClosed = (deadline: string) => !!deadline && Date.now() > Date.parse(`${
  */
 /** The headings of the form: a party has a host, a wedding a couple; the owner can write their own in the editor (empty: these words). */
 export type RsvpLabels = { food?: string; message?: string; privacy?: string };
-export function RsvpForm({ slug, deadline, maxParty, contactEmail, hostSelector = ".inv", triggerClassName = "rsvp-open", trigger, party = false, labels, thanks }: { slug?: string; deadline: string; maxParty: number; contactEmail?: string; hostSelector?: string; triggerClassName?: string; trigger?: React.ReactNode; party?: boolean; labels?: RsvpLabels; /** the design's own thank-you: "Thank you for your reply, Name!", a warm line and an underlined "Add to calendar" link */ thanks?: { calendarHref?: string; decor?: React.ReactNode } }) {
+export function RsvpForm({ slug, deadline, maxParty, contactEmail, hostSelector = ".inv", triggerClassName = "rsvp-open", trigger, party = false, labels, thanks, inline = false, noFood = false }: { slug?: string; deadline: string; maxParty: number; contactEmail?: string; hostSelector?: string; triggerClassName?: string; trigger?: React.ReactNode; party?: boolean; labels?: RsvpLabels; /** the design's own thank-you: "Thank you for your reply, Name!", a warm line and an underlined "Add to calendar" link */ thanks?: { calendarHref?: string; decor?: React.ReactNode; onSent?: () => void }; /** the form drawn right here, with no button and no sheet (a design that shows it on its own card) */ inline?: boolean; /** no food question */ noFood?: boolean }) {
   const foodLabel = labels?.food || (party ? "Food allergy, if any" : "Food needs or allergies (optional)");
   const messageLabel = labels?.message || (party ? "A message to the host (optional)" : "A message for the couple (optional)");
   const privacy = labels?.privacy || (party ? "Only the host will see your reply." : "Only the couple will see your reply.");
@@ -50,19 +50,17 @@ export function RsvpForm({ slug, deadline, maxParty, contactEmail, hostSelector 
 
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!slug) { if (!name.trim()) return; setDone("This is a preview: your reply was not saved."); return; } // the preview shows the thank-you, but saves nothing
+    if (!slug) { if (!name.trim()) return; setDone("This is a preview: your reply was not saved."); thanks?.onSent?.(); return; } // the preview shows the thank-you, but saves nothing
     setBusy(true); setError("");
     try {
       const r = await submitRsvp({ slug, key, name, attendance, count: attendance === "declined" ? 0 : count, dietary, message, website: trap });
-      if (r.ok) setDone(r.message); else setError(r.message);
+      if (r.ok) { setDone(r.message); thanks?.onSent?.(); } else setError(r.message);
     } catch { setError("Sorry, something went wrong. Please try again."); }
     setBusy(false);
   };
 
-  const sheet = open && host ? createPortal(
-    <div className="rsvp-bg" onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }}>
-      <div className="rsvp-sheet" role="dialog" aria-modal="true" aria-label="Reply to the invitation">
-        <button type="button" className="rsvp-x" onClick={() => setOpen(false)} aria-label="Close">×</button>
+  const body = (
+    <>
         {done && thanks ? (
           <div className="rsvp-done rsvp-thanks">
             {thanks.decor}
@@ -102,9 +100,11 @@ export function RsvpForm({ slug, deadline, maxParty, contactEmail, hostSelector 
                 </div>
               </div>
             )}
-            <label className="rsvp-field"><span>{foodLabel}</span>
-              <input value={dietary} onChange={(e) => setDietary(e.target.value)} maxLength={300} />
-            </label>
+            {!noFood && (
+              <label className="rsvp-field"><span>{foodLabel}</span>
+                <input value={dietary} onChange={(e) => setDietary(e.target.value)} maxLength={300} />
+              </label>
+            )}
             <label className="rsvp-field"><span>{messageLabel}</span>
               <textarea value={message} onChange={(e) => setMessage(e.target.value)} maxLength={1000} rows={3} />
             </label>
@@ -114,6 +114,14 @@ export function RsvpForm({ slug, deadline, maxParty, contactEmail, hostSelector 
             <p className="rsvp-fine">{privacy}</p>
           </form>
         )}
+    </>
+  );
+  if (inline) return <div className="rsvp-inline">{body}</div>;
+  const sheet = open && host ? createPortal(
+    <div className="rsvp-bg" onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }}>
+      <div className="rsvp-sheet" role="dialog" aria-modal="true" aria-label="Reply to the invitation">
+        <button type="button" className="rsvp-x" onClick={() => setOpen(false)} aria-label="Close">×</button>
+        {body}
       </div>
     </div>,
     host,

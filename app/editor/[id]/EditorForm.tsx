@@ -63,9 +63,6 @@ const COZY_STEPS: readonly Step[] = [
   { n: 24, label: "Details" },
   { n: 25, label: "RSVP" },
 ];
-const GUEST_STEP = { n: 8, label: "Guest link" } as const; // appears only after the invitation is published (its index is the number of the other steps)
-/** The part of the website a preview area (data-pv name) lives on. */
-const pvPageOf = (k: string): "cover" | "home" | "details" => (k === "cover" ? "cover" : k.startsWith("d-") ? "details" : "home");
 // Green Christmas Door: three screens (the door, the window with the star, the invitation card with every fact and the reply)
 const DOOR_STEPS: readonly Step[] = [
   { n: 21, label: "Cover" },
@@ -75,6 +72,9 @@ const DOOR_STEPS: readonly Step[] = [
 /** The cozy screen the preview shows for each step (Green Christmas Door: the card is one screen; "reply" opens it). */
 const DOOR_SCREENS = ["cover", "street", "reply"] as const;
 const COZY_SCREENS = ["cover", "street", "place", "details", "reply"] as const;
+const GUEST_STEP = { n: 8, label: "Guest link" } as const; // appears only after the invitation is published (its index is the number of the other steps)
+/** The part of the website a preview area (data-pv name) lives on. */
+const pvPageOf = (k: string): "cover" | "home" | "details" => (k === "cover" ? "cover" : k.startsWith("d-") ? "details" : "home");
 /** The field in focus tells the preview (a phone) which area to show. */
 const PvFocus = createContext<(k: string | null) => void>(() => {});
 /** The area of the preview that belongs to the field being edited keeps its red dashed border for as long as the field has the focus. */
@@ -963,13 +963,6 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
             
           </Section>
           </>
-          ) : cozy ? (<>
-          {/* Christmas Amsterdam: one step per screen, in the order guests see them. Every line can be written (an empty field shows the design's own words, in grey). */}
-          <Section n={21} mobileHidden={step !== 0} title="1 · Cover · the present">
-            <Field label="Small line at the top"><input className={inputCls} maxLength={60} {...cz("czCoverTop")} /></Field>
-            <Field label="Title"><input className={inputCls} maxLength={60} {...cz("czCoverTitle", template === "christmas-paris" || template === "christmas-new-york" ? "a Christmas Invitation" : undefined)} /></Field>
-            <Field label="Line under the present"><input className={inputCls} maxLength={60} {...cz("czCoverHint")} /></Field>
-            <div className="ui-field">
           ) : door ? (<>
           {/* Green Christmas Door: one step per screen, in the order guests see them: the door, the window, the invitation card */}
           <Section n={21} mobileHidden={step !== 0} title="1 · Cover · the front door">
@@ -1022,6 +1015,7 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
             <Field label="Second block · text"><textarea className={inputCls} rows={2} maxLength={160} placeholder="Festive but comfortable: warm knits, velvet and a touch of red." value={draft.dressCode.note ?? ""} onChange={(e) => set("dressCode", { ...draft.dressCode, note: e.target.value })} /></Field>
             <p className="ui-help">Leave a block's text empty and the block is not shown.</p>
             <Field label="Reply by"><DateInput order={dateOrder} value={draft.rsvp.deadline} onChange={(deadline) => set("rsvp", { ...draft.rsvp, deadline })} /></Field>
+            <Field label="Host's phone number (guests see it after they reply)"><input className={inputCls} inputMode="tel" maxLength={40} placeholder="+1 555 123 4567" {...cz("czPhone")} /></Field>
             <Field label="Reply to (email)"><input type="email" className={inputCls} maxLength={200} value={draft.rsvp.email} onChange={(e) => set("rsvp", { ...draft.rsvp, email: e.target.value })} /></Field>
             <Field label="Most guests in one reply">
               <select className={inputCls} value={draft.rsvp.maxParty} onChange={(e) => set("rsvp", { ...draft.rsvp, maxParty: Number(e.target.value) })}>
@@ -1032,6 +1026,13 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
             <p className="ui-help">Guests reply in the invitation until the “Reply by” date. After that day the form closes and guests see your e-mail address. You will see every reply in the Guest link tab once the invitation is published.</p>
           </Section>
           </>
+          ) : cozy ? (<>
+          {/* Christmas Amsterdam: one step per screen, in the order guests see them. Every line can be written (an empty field shows the design's own words, in grey). */}
+          <Section n={21} mobileHidden={step !== 0} title="1 · Cover · the present">
+            <Field label="Small line at the top"><input className={inputCls} maxLength={60} {...cz("czCoverTop")} /></Field>
+            <Field label="Title"><input className={inputCls} maxLength={60} {...cz("czCoverTitle", template === "christmas-paris" || template === "christmas-new-york" ? "a Christmas Invitation" : undefined)} /></Field>
+            <Field label="Line under the present"><input className={inputCls} maxLength={60} {...cz("czCoverHint")} /></Field>
+            <div className="ui-field">
               <span className="ui-label">Background music (optional)</span>
               <SongPicker currentUrl={draft.music?.url ?? null} template={template} onPick={(song) => set("music", { url: song.url, name: song.name })} />
               <span className="ui-help">Or use your own song:</span>
@@ -1370,7 +1371,8 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
         )}
 
         <aside className="hidden lg:block">
-          <div className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
+          {/* no scroll of its own: the page scrolls, once. A design with several screens in the column (cozy) scrolls along with the form; a single preview stays pinned. */}
+          <div className={cozy ? "" : "lg:sticky lg:top-24"}>
             <p className="ui-caption">Static preview · use “Preview animation” to test the envelope</p>
             {cozy ? (
               // Christmas Amsterdam: every screen one under another in the preview column; editing a field scrolls to its screen (data-card, see Section)
