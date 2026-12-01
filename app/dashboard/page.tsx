@@ -72,7 +72,7 @@ export default async function Dashboard() {
                     {c && isCozyTemplate(tplOf.get(i.id)) && (
                       // Christmas Amsterdam: the present on its cover, as a picture
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={tplOf.get(i.id) === "christmas-paris" ? "/templates/christmas-paris/v1/thumb.webp" : tplOf.get(i.id) === "christmas-new-york" ? "/templates/christmas-new-york/v1/thumb.webp" : "/templates/christmas-gift/v1/thumb.webp"} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+                      <img src={tplOf.get(i.id) === "christmas-paris" ? "/templates/christmas-paris/v1/thumb.webp" : tplOf.get(i.id) === "christmas-new-york" ? "/templates/christmas-new-york/v1/thumb.webp" : tplOf.get(i.id) === "green-christmas-door" ? "/templates/green-christmas-door/v1/thumb.webp" : "/templates/christmas-gift/v1/thumb.webp"} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
                     )}
                     {c && !isWebsiteTemplate(tplOf.get(i.id)) && !isCozyTemplate(tplOf.get(i.id)) && (
                       <span className="inv dash-thumb-inner" data-template={tplOf.get(i.id) === "christmas-velvet" ? "christmas-party" : tplOf.get(i.id)} data-design={tplOf.get(i.id)}>

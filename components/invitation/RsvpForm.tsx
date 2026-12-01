@@ -20,7 +20,7 @@ const isClosed = (deadline: string) => !!deadline && Date.now() > Date.parse(`${
  */
 /** The headings of the form: a party has a host, a wedding a couple; the owner can write their own in the editor (empty: these words). */
 export type RsvpLabels = { food?: string; message?: string; privacy?: string };
-export function RsvpForm({ slug, deadline, maxParty, contactEmail, hostSelector = ".inv", triggerClassName = "rsvp-open", trigger, party = false, labels }: { slug?: string; deadline: string; maxParty: number; contactEmail?: string; hostSelector?: string; triggerClassName?: string; trigger?: React.ReactNode; party?: boolean; labels?: RsvpLabels }) {
+export function RsvpForm({ slug, deadline, maxParty, contactEmail, hostSelector = ".inv", triggerClassName = "rsvp-open", trigger, party = false, labels, thanks }: { slug?: string; deadline: string; maxParty: number; contactEmail?: string; hostSelector?: string; triggerClassName?: string; trigger?: React.ReactNode; party?: boolean; labels?: RsvpLabels; /** the design's own thank-you: "Thank you for your reply, Name!", a warm line and an underlined "Add to calendar" link */ thanks?: { calendarHref?: string; decor?: React.ReactNode } }) {
   const foodLabel = labels?.food || (party ? "Food allergy, if any" : "Food needs or allergies (optional)");
   const messageLabel = labels?.message || (party ? "A message to the host (optional)" : "A message for the couple (optional)");
   const privacy = labels?.privacy || (party ? "Only the host will see your reply." : "Only the couple will see your reply.");
@@ -50,7 +50,7 @@ export function RsvpForm({ slug, deadline, maxParty, contactEmail, hostSelector 
 
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!slug) { setError("This is a preview, so nothing is sent."); return; }
+    if (!slug) { if (!name.trim()) return; setDone("This is a preview: your reply was not saved."); return; } // the preview shows the thank-you, but saves nothing
     setBusy(true); setError("");
     try {
       const r = await submitRsvp({ slug, key, name, attendance, count: attendance === "declined" ? 0 : count, dietary, message, website: trap });
@@ -63,7 +63,15 @@ export function RsvpForm({ slug, deadline, maxParty, contactEmail, hostSelector 
     <div className="rsvp-bg" onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }}>
       <div className="rsvp-sheet" role="dialog" aria-modal="true" aria-label="Reply to the invitation">
         <button type="button" className="rsvp-x" onClick={() => setOpen(false)} aria-label="Close">×</button>
-        {done ? (
+        {done && thanks ? (
+          <div className="rsvp-done rsvp-thanks">
+            {thanks.decor}
+            <p className="rsvp-sheet-title">Thank you for your reply{name.trim() ? `, ${name.trim().split(" ")[0]}` : ""}!</p>
+            <p>{attendance === "declined" ? "We are sorry you can't make it. You will be missed at the table!" : "We can't wait to see you and share a warm Christmas dinner together."}</p>
+            {attendance !== "declined" && thanks.calendarHref && <a className="rsvp-cal" href={thanks.calendarHref}>Add to calendar</a>}
+            {!slug && <p className="rsvp-fine">{done}</p>}
+          </div>
+        ) : done ? (
           <div className="rsvp-done">
             <p className="rsvp-sheet-title">Thank you{name ? `, ${name.split(" ")[0]}` : ""}</p>
             <p>{done}</p>

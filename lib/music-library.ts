@@ -14,11 +14,15 @@ export const MUSIC_LIBRARY: readonly LibrarySong[] = [
   { id: "jingle-evening", name: "Jingle Evening", url: "/music/jingle-evening.mp3", only: "christmas-party" },
   { id: "fireside-acoustic", name: "Fireside Acoustic", url: "/music/fireside-acoustic.mp3", only: "christmas-party" },
   // Christmas Paris also has a French Christmas song (Pixabay, "En route pour Noël" by Fayette35), first in its list
+  // Green Christmas Door has its own two songs (Pixabay, "Holiday Christmas Music" by vjgalaxy), first in its list
+  { id: "holiday-christmas-music-1", name: "Holiday Christmas Music I", url: "/music/holiday-christmas-music-1.mp3", only: "green-christmas-door" },
+  { id: "holiday-christmas-music-8", name: "Holiday Christmas Music II", url: "/music/holiday-christmas-music-8.mp3", only: "green-christmas-door" },
   { id: "en-route-pour-noel", name: "En route pour Noël", url: "/music/en-route-pour-noel.mp3", only: "christmas-paris" },
 ];
 
 /** The songs a design offers: the Christmas party only its own songs, every other design the general ones. */
 export function songsFor(template: string | undefined): LibrarySong[] {
+  if (template === "green-christmas-door") return MUSIC_LIBRARY.filter((s) => s.only === "green-christmas-door"); // only its own two songs
   if (template === "christmas-paris") return MUSIC_LIBRARY.filter((s) => s.only === "christmas-paris").concat(MUSIC_LIBRARY.filter((s) => s.only === "christmas-party"));
-  return MUSIC_LIBRARY.filter((s) => (template === "christmas-party" || template === "christmas-velvet" || template === "christmas-amsterdam" || template === "christmas-paris" || template === "christmas-new-york" ? s.only === "christmas-party" : !s.only));
+  return MUSIC_LIBRARY.filter((s) => (template === "christmas-party" || template === "christmas-velvet" || template === "christmas-amsterdam" || template === "christmas-paris" || template === "christmas-new-york" || template === "green-christmas-door" ? s.only === "christmas-party" : !s.only));
 }

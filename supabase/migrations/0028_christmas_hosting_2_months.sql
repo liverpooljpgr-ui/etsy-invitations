@@ -17,7 +17,7 @@ begin
   if v_state = 'pending' then
     select hosting_months into v_months from public.plans where code = v.plan_code;
     select slug into v_slug from public.templates where id = v.template_id;
-    if v_slug in ('christmas-party', 'christmas-velvet', 'christmas-amsterdam', 'cozy-blue-city', 'christmas-paris', 'christmas-new-york') then v_months := 2; end if;
+    if v_slug in ('christmas-party', 'christmas-velvet', 'christmas-amsterdam', 'cozy-blue-city', 'christmas-paris', 'christmas-new-york', 'green-christmas-door') then v_months := 2; end if;
     update public.hosting_entitlements set state = 'active', starts_at = now(),
       ends_at = now() + make_interval(months => v_months),
       grace_ends_at = now() + make_interval(months => v_months) + interval '30 days',

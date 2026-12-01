@@ -1,13 +1,15 @@
 "use client";
 
 import type { Content } from "@/lib/content/schema";
+import { DoorCover, DoorWindow } from "./DoorCover";
 import { GiftCover } from "./GiftCover";
 import { GiftStreet, type StreetText } from "./GiftStreet";
 import { useEffect, useRef, useState } from "react";
 import { czText, type CzKey } from "@/lib/cozy-texts";
 
 const IMG = "/templates/christmas-gift/v1";
-const NYIMG = "/templates/christmas-new-york/v1"; // Christmas New York: its plaid present and its golden jingle bell
+const NYIMG = "/templates/christmas-new-york/v1";
+const CHIMG = "/templates/christmas-chicago/v1"; // Christmas Chicago: its candy-stripe present and its golden jingle bell // Christmas New York: its plaid present and its golden jingle bell
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const dayParts = (iso: string) => {
@@ -59,7 +61,7 @@ export function cozyCityText(c: Content): StreetText {
  */
 export type CozyScreen = "cover" | "street" | "place" | "details" | "reply";
 const PAGE_OF: Record<Exclude<CozyScreen, "cover">, 2 | 3 | 5 | 4> = { street: 2, place: 3, details: 5, reply: 4 };
-export function CozyCity({ content, rsvpSlug, calendarHref, fill = true, startOpen = false, screen, variant = "amsterdam" }: { variant?: "amsterdam" | "paris" | "newyork"; content: Content; rsvpSlug?: string; calendarHref?: string; fill?: boolean; startOpen?: boolean; screen?: CozyScreen }) {
+export function CozyCity({ content, rsvpSlug, calendarHref, fill = true, startOpen = false, screen, variant = "amsterdam" }: { variant?: "amsterdam" | "paris" | "newyork" | "chicago" | "door"; content: Content; rsvpSlug?: string; calendarHref?: string; fill?: boolean; startOpen?: boolean; screen?: CozyScreen }) {
   const [open, setOpen] = useState(startOpen || (!!screen && screen !== "cover"));
   // the editor's preview goes to the screen being edited
   useEffect(() => { if (screen) setOpen(screen !== "cover"); }, [screen]);
@@ -99,10 +101,10 @@ export function CozyCity({ content, rsvpSlug, calendarHref, fill = true, startOp
   const view = (
     <div className={`gx-screen gx-${variant}`}>
       {!open ? (
-        <div className="gx-page"><GiftCover img={variant === "paris" ? "/templates/christmas-paris/v1/gift.webp" : variant === "newyork" ? `${NYIMG}/gift.webp` : `${IMG}/gift.webp`} bell={variant === "paris" ? "/templates/christmas-paris/v1/medal.webp" : variant === "newyork" ? `${NYIMG}/bell.webp` : `${IMG}/bell.webp`} onOpen={() => setOpen(true)} onTap={startMusic} starDots={variant === "paris"} jingle={variant === "newyork"} top={czText(content.texts as unknown as Record<string, string>, "czCoverTop")} title={czText(content.texts as unknown as Record<string, string>, "czCoverTitle", variant === "paris" || variant === "newyork" ? "a Christmas Invitation" : undefined)} hint={czText(content.texts as unknown as Record<string, string>, "czCoverHint")} /></div>
+        <div className="gx-page">{variant === "door" ? <DoorCover onOpen={() => setOpen(true)} onTap={startMusic} hint={czText(content.texts as unknown as Record<string, string>, "czCoverHint", "Tap the door")} /> : <GiftCover img={variant === "paris" ? "/templates/christmas-paris/v1/gift.webp" : variant === "newyork" ? `${NYIMG}/gift.webp` : variant === "chicago" ? `${CHIMG}/gift.webp` : `${IMG}/gift.webp`} bell={variant === "paris" ? "/templates/christmas-paris/v1/medal.webp" : variant === "newyork" ? `${NYIMG}/bell.webp` : variant === "chicago" ? `${CHIMG}/bell.webp` : `${IMG}/bell.webp`} onOpen={() => setOpen(true)} onTap={startMusic} starDots={variant === "paris"} jingle={variant === "newyork" || variant === "chicago"} top={czText(content.texts as unknown as Record<string, string>, "czCoverTop")} title={czText(content.texts as unknown as Record<string, string>, "czCoverTitle", variant === "paris" || variant === "newyork" || variant === "chicago" ? "a Christmas Invitation" : undefined)} hint={czText(content.texts as unknown as Record<string, string>, "czCoverHint")} />}</div>
       ) : (
         <div className="gx-page gx-in">
-          <GiftStreet variant={variant} text={cozyCityText(content)} calendarHref={calendarHref} page={screen && screen !== "cover" ? PAGE_OF[screen] : undefined} rsvp={{ slug: rsvpSlug, deadline: content.rsvp.deadline, maxParty: content.rsvp.maxParty, email: content.rsvp.email, labels: { food: content.texts.rsvpFoodLabel } }} />
+          {variant === "door" ? <DoorWindow text={{ ...cozyCityText(content), directions: czText(content.texts as unknown as Record<string, string>, "czDirections", "Get location") }} blocks={[{ label: content.texts.detailsExtraTitle, text: content.texts.detailsExtraText }, { label: content.texts.detailsDressCode || "Dress code", text: content.dressCode.note }].map((b) => ({ label: (b.label ?? "").trim(), text: (b.text ?? "").trim() })).filter((b) => b.text)} calendarHref={calendarHref} card={screen ? screen !== "street" : undefined} rsvp={{ slug: rsvpSlug, deadline: content.rsvp.deadline, maxParty: content.rsvp.maxParty, email: content.rsvp.email, labels: { food: content.texts.rsvpFoodLabel } }} /> : <GiftStreet variant={variant === "chicago" ? "amsterdam" : variant} text={cozyCityText(content)} calendarHref={calendarHref} page={screen && screen !== "cover" ? PAGE_OF[screen] : undefined} rsvp={{ slug: rsvpSlug, deadline: content.rsvp.deadline, maxParty: content.rsvp.maxParty, email: content.rsvp.email, labels: { food: content.texts.rsvpFoodLabel } }} />}
         </div>
       )}
     </div>
