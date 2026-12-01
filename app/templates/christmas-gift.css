@@ -1624,3 +1624,27 @@ body:has(.rsvp-bg) .gx-stage:has(.gx-door) .gx-music { display:grid; }
 .dw-back .dw-turn { margin:20px auto 0; }
 .dw-back:has(.rsvp-thanks) .dw-turn { margin:20px auto 0; }
 @container (min-aspect-ratio: 3 / 5) { .dw-back .dw-turn, .dw-back:has(.rsvp-thanks) .dw-turn { margin-top:35px; } } /* on a tablet: more air above "← Details" */
+/* the thank-you keeps room at the top for the baubles (this wins over the form's own padding) */
+.dw .dw-flip > .dw-back:has(.rsvp-thanks) { padding-top:122px; }
+@container (max-aspect-ratio: 3 / 5) and (max-height: 720px) { .dw .dw-flip > .dw-back:has(.rsvp-thanks) { padding-top:118px; } }
+/* the thank-you: no "← Details" (the × closes the card), and "Add to calendar" 40px below the words */
+.dw-back:has(.rsvp-thanks) .dw-turn { display:none; }
+.dw .rsvp-thanks .rsvp-cal { margin-top:40px; }
+.dw[data-cardonly] .dw-text, .dw[data-cardonly] .dw-more, .dw[data-cardonly] .dw-open { visibility:hidden; } /* the editor's card previews: the window page behind them says nothing, so its words are not repeated */
+/* the details card on a phone: a little more air between its sections (still without a scroll on a normal phone) */
+@container (max-aspect-ratio: 3 / 5) and (min-height: 721px) {
+  .dw .dw-flip > .dw-front { padding-top:40px; padding-bottom:30px; }
+  .dw-front .dw-c-host { margin-bottom:6px; }
+  .dw-front .dw-rule, .dw-card.dw-front .dw-rule { margin:20px 0 16px; }
+  .dw-front .dw-c-place { margin:4px 0; }
+  .dw-front .dw-c-link { margin-top:9px; }
+  .dw-card .dw-c-detail { margin-bottom:16px; }
+  .dw-front .dw-c-detail .dw-c-small { margin-bottom:4px; }
+  .dw-front .dw-c-by { margin-bottom:14px; }
+}
+/* the editor's preview of a cozy design: a real phone screen (390 x 844), scaled down to the column, so it looks exactly like the phone's animated preview */
+.gx-embed { width:390px; max-width:none; height:844px; aspect-ratio:auto; zoom:.872; border-radius:25px; }
+/* the last line at the bottom of the details card */
+.dw-front .dw-c-closing { margin:16px 0 0; font-style:italic; font-size:15px; line-height:1.45; color:#3a2a2a; text-align:center; }
+@container (max-aspect-ratio: 3 / 5) { .dw-front .dw-c-closing { margin-top:12px; font-size:14px; } }
+@container (max-aspect-ratio: 3 / 5) and (max-height: 720px) { .dw-front .dw-c-closing { margin-top:8px; font-size:13px; line-height:1.3; } }

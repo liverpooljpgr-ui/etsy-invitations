@@ -112,11 +112,12 @@ function Baubles() {
  * the title. The record turns, the paper star glows, the candle flickers. A button opens the invitation card over the window:
  * the hosts, the date and time, the place, the details and the reply (the same reply form as the other invitations).
  */
-export function DoorWindow({ text, rsvp, calendarHref, card: cardProp, blocks = [], phone = "" }: { blocks?: { label: string; text: string }[]; phone?: string; text: StreetText; rsvp?: { slug?: string; deadline: string; maxParty: number; email?: string; labels?: RsvpLabels }; calendarHref?: string; card?: boolean }) {
+export function DoorWindow({ text, rsvp, calendarHref, card: cardProp, blocks = [], phone = "", thanksPreview = false, thanksText, cardOnly = false }: { /** the editor's preview of the card screens: the words on the wall behind are not repeated */ cardOnly?: boolean; blocks?: { label: string; text: string }[]; phone?: string; /** the editor's preview of the thank-you card */ thanksPreview?: boolean; thanksText?: { yes: string; no: string }; text: StreetText; rsvp?: { slug?: string; deadline: string; maxParty: number; email?: string; labels?: RsvpLabels }; calendarHref?: string; card?: boolean }) {
   const [card, setCard] = useState(!!cardProp);
   useEffect(() => { if (cardProp !== undefined) setCard(cardProp); }, [cardProp]);
   const [flip, setFlip] = useState(false); // the card turned round: the reply form on its back
   useEffect(() => { if (!card) { const t = setTimeout(() => setFlip(false), 450); return () => clearTimeout(t); } }, [card]);
+  useEffect(() => { setFlip(thanksPreview); }, [thanksPreview]);
   const close = () => setCard(false);
   // after a reply the card says so instead of "Reply now" (remembered on this phone for this invitation)
   const sentKey = `rsvp-sent:${rsvp?.slug ?? "preview"}`;
@@ -126,7 +127,7 @@ export function DoorWindow({ text, rsvp, calendarHref, card: cardProp, blocks = 
   const intro = text.intro;
   /* eslint-disable @next/next/no-img-element */
   return (
-    <div className="dw" data-card={card ? "open" : undefined}>
+    <div className="dw" data-card={card ? "open" : undefined} data-cardonly={cardOnly ? "" : undefined}>
       <div className="dw-pic dw-pic-p">
         <img className="dw-img" src={`${DIMG}/window-m2.webp`} alt="" draggable={false} />
         <WindowSnow />
@@ -175,7 +176,7 @@ export function DoorWindow({ text, rsvp, calendarHref, card: cardProp, blocks = 
           <span className="dw-rule" aria-hidden="true">✦</span>
           {text.replyBy && <p className="dw-c-by">Please RSVP until {text.replyBy.replace(/^by /, "")}</p>}
           {sent ? (
-            <p className="dw-c-sent">Your answer was sent.{phone && <><br />If needed, contact the host by number <a href={`tel:${phone.replace(/[^+0-9]/g, "")}`}>{phone}</a></>}</p>
+            <p className="dw-c-sent">Your answer was sent.{phone && <><br />If needed, contact the host {phone.includes("@") ? "by email" : "by number"} <a href={phone.includes("@") ? `mailto:${phone}` : `tel:${phone.replace(/[^+0-9]/g, "")}`}>{phone}</a></>}</p>
           ) : (
             <div className="dw-c-reply-btn"><button type="button" className="dw-btn" onClick={() => setFlip(true)}>{text.reply || "Reply now"}</button></div>
           )}
@@ -183,7 +184,7 @@ export function DoorWindow({ text, rsvp, calendarHref, card: cardProp, blocks = 
         <section className="dw-card dw-back" role="dialog" aria-label="Reply to the invitation" aria-hidden={!flip}>
           <button type="button" className="dw-x" onClick={close} aria-label="Close">×</button>
           <button type="button" className="dw-turn" onClick={() => setFlip(false)}>← Details</button>
-          <RsvpForm inline noFood slug={rsvp?.slug} deadline={rsvp?.deadline ?? ""} maxParty={rsvp?.maxParty ?? 6} contactEmail={rsvp?.email} party labels={{ ...rsvp?.labels, message: "A message to the host" }} thanks={{ calendarHref, decor: <Baubles />, onSent }} />
+          <RsvpForm inline noFood slug={rsvp?.slug} deadline={rsvp?.deadline ?? ""} maxParty={rsvp?.maxParty ?? 6} contactEmail={phone || rsvp?.email} party labels={{ ...rsvp?.labels, message: "A message to the host" }} thanks={{ calendarHref, decor: <Baubles />, onSent, yes: thanksText?.yes, no: thanksText?.no, demo: thanksPreview }} />
         </section>
         </div>
       </div>

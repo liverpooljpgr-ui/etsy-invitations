@@ -68,9 +68,10 @@ const DOOR_STEPS: readonly Step[] = [
   { n: 21, label: "Cover" },
   { n: 22, label: "Window" },
   { n: 23, label: "Invitation card" },
+  { n: 24, label: "Thank you" },
 ];
 /** The cozy screen the preview shows for each step (Green Christmas Door: the card is one screen; "reply" opens it). */
-const DOOR_SCREENS = ["cover", "street", "reply"] as const;
+const DOOR_SCREENS = ["cover", "street", "reply", "thanks"] as const;
 const COZY_SCREENS = ["cover", "street", "place", "details", "reply"] as const;
 const GUEST_STEP = { n: 8, label: "Guest link" } as const; // appears only after the invitation is published (its index is the number of the other steps)
 /** The part of the website a preview area (data-pv name) lives on. */
@@ -815,7 +816,6 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
           <Section n={6} mobileHidden={step !== 3} title="4 · RSVP card" pv="rsvp">
             <div className="ui-two">
               <Field label="Reply by (shown on the RSVP card)" pv="rsvp"><DateInput order={dateOrder} value={draft.rsvp.deadline} onChange={(deadline) => set("rsvp", { ...draft.rsvp, deadline })} /></Field>
-              <Field label="Reply to (email)"><input type="email" className={inputCls} maxLength={200} value={draft.rsvp.email} onChange={(e) => set("rsvp", { ...draft.rsvp, email: e.target.value })} /></Field>
             </div>
             <Field label="Most guests in one reply">
               <select className={inputCls} value={draft.rsvp.maxParty} onChange={(e) => set("rsvp", { ...draft.rsvp, maxParty: Number(e.target.value) })}>
@@ -1015,15 +1015,20 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
             <Field label="Second block · text"><textarea className={inputCls} rows={2} maxLength={160} placeholder="Festive but comfortable: warm knits, velvet and a touch of red." value={draft.dressCode.note ?? ""} onChange={(e) => set("dressCode", { ...draft.dressCode, note: e.target.value })} /></Field>
             <p className="ui-help">Leave a block's text empty and the block is not shown.</p>
             <Field label="Reply by"><DateInput order={dateOrder} value={draft.rsvp.deadline} onChange={(deadline) => set("rsvp", { ...draft.rsvp, deadline })} /></Field>
-            <Field label="Host's phone number (guests see it after they reply)"><input className={inputCls} inputMode="tel" maxLength={40} placeholder="+1 555 123 4567" {...cz("czPhone")} /></Field>
+            <Field label="Phone or email to contact the host (guests see it after they reply)"><input className={inputCls} maxLength={80} autoComplete="off" placeholder="+1 555 123 4567 or you@email.com" {...cz("czPhone")} /></Field>
             <Field label="Reply to (email)"><input type="email" className={inputCls} maxLength={200} value={draft.rsvp.email} onChange={(e) => set("rsvp", { ...draft.rsvp, email: e.target.value })} /></Field>
             <Field label="Most guests in one reply">
               <select className={inputCls} value={draft.rsvp.maxParty} onChange={(e) => set("rsvp", { ...draft.rsvp, maxParty: Number(e.target.value) })}>
                 {[1, 2, 3, 4, 5, 6, 8, 10].map((n) => <option key={n} value={n}>{n}</option>)}
               </select>
             </Field>
-            <Field label="Food question in the reply form"><input className={inputCls} maxLength={60} {...cz("rsvpFoodLabel", "Food allergy, if any")} /></Field>
             <p className="ui-help">Guests reply in the invitation until the “Reply by” date. After that day the form closes and guests see your e-mail address. You will see every reply in the Guest link tab once the invitation is published.</p>
+          </Section>
+
+          <Section n={24} mobileHidden={step !== 3} title="4 · Thank you · after a reply">
+            <Field label="Last sentence for a guest who is coming"><textarea className={inputCls} rows={3} maxLength={160} {...cz("czThanks")} /></Field>
+            <Field label="Last sentence for a guest who cannot come"><textarea className={inputCls} rows={3} maxLength={160} {...cz("czThanksNo")} /></Field>
+            <p className="ui-help">The card says “Thank you for your reply, Name!”, then this sentence. A guest who is coming also gets an “Add to calendar” link.</p>
           </Section>
           </>
           ) : cozy ? (<>
@@ -1371,11 +1376,10 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
         )}
 
         <aside className="hidden lg:block">
-          {/* no scroll of its own: the page scrolls, once. A design with several screens in the column (cozy) scrolls along with the form; a single preview stays pinned. */}
-          <div className={cozy ? "" : "lg:sticky lg:top-24"}>
+          <div className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
             <p className="ui-caption">Static preview · use “Preview animation” to test the envelope</p>
             {cozy ? (
-              // Christmas Amsterdam: every screen one under another in the preview column; editing a field scrolls to its screen (data-card, see Section)
+              // every screen one under another in the preview column; editing a field scrolls to its screen (data-card, see Section)
               <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
                 {cozyScreens.map((sc, i) => (
                   <div key={sc} data-card={21 + i}><Invitation content={preview} mode="preview" calendarHref={`/preview/${id}/calendar.ics`} template={template} cozyScreen={sc} /></div>
