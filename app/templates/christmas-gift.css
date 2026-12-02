@@ -1657,3 +1657,19 @@ body:has(.rsvp-bg) .gx-stage:has(.gx-door) .gx-music { display:grid; }
 }
 /* the card fits the screen by scaling as a whole (DoorWindow measures it): no scroll inside it */
 .dw-flip[data-fit] > .dw-card { max-height:none !important; overflow:visible; }
+/* Green Christmas Door: one set of proportions on every screen (a phone, a tablet, the editor's small preview, the demo window, the published link):
+   the words scale with the width of the screen, never wrap, and the card has a fixed design width (342 on a phone, 430 on a tablet) that is scaled as a whole */
+.dw-intro { white-space:nowrap; }
+@container (max-aspect-ratio: 3 / 5) {
+  .dw-intro { font-size:4.1cqw; }
+  .dw-text { padding-left:5cqw; padding-right:5cqw; }
+  .dw-more { font-size:3.85cqw; padding:4.1cqw 10.25cqw; box-shadow:0 2cqw 5cqw #280a0f59; }
+  .dw-flip { width:342px; }
+}
+@container (min-aspect-ratio: 3 / 5) { .dw-flip { width:430px; } }
+/* the door cover on a tablet: the picture a little lower (night sky above it) and "Tap the door" bigger, lower, with room to breathe */
+@container (min-aspect-ratio: 3 / 5) {
+  .dc-pic-t { top:9cqh; }
+  .dc-pic-t::before { content:""; position:absolute; left:-60%; right:-60%; bottom:calc(100% - 1px); height:40cqh; background:#2c3340; pointer-events:none; }
+  .dc-hint { top:4.8cqh; font-size:2.9cqw; letter-spacing:.3em; }
+}

@@ -112,12 +112,12 @@ function Baubles() {
  * the title. The record turns, the paper star glows, the candle flickers. A button opens the invitation card over the window:
  * the hosts, the date and time, the place, the details and the reply (the same reply form as the other invitations).
  */
-export function DoorWindow({ text, rsvp, calendarHref, card: cardProp, blocks = [], phone = "", thanksPreview = false, thanksText, cardOnly = false }: { /** the editor's preview of the card screens: the words on the wall behind are not repeated */ cardOnly?: boolean; blocks?: { label: string; text: string }[]; phone?: string; /** the editor's preview of the thank-you card */ thanksPreview?: boolean; thanksText?: { yes: string; no: string }; text: StreetText; rsvp?: { slug?: string; deadline: string; maxParty: number; email?: string; labels?: RsvpLabels }; calendarHref?: string; card?: boolean }) {
+export function DoorWindow({ text, rsvp, calendarHref, card: cardProp, blocks = [], phone = "", thanksPreview = false, rsvpPreview = false, thanksText, cardOnly = false }: { /** the editor's preview of the reply form (the card turned round) */ rsvpPreview?: boolean; /** the editor's preview of the card screens: the words on the wall behind are not repeated */ cardOnly?: boolean; blocks?: { label: string; text: string }[]; phone?: string; /** the editor's preview of the thank-you card */ thanksPreview?: boolean; thanksText?: { yes: string; no: string }; text: StreetText; rsvp?: { slug?: string; deadline: string; maxParty: number; email?: string; labels?: RsvpLabels }; calendarHref?: string; card?: boolean }) {
   const [card, setCard] = useState(!!cardProp);
   useEffect(() => { if (cardProp !== undefined) setCard(cardProp); }, [cardProp]);
   const [flip, setFlip] = useState(false); // the card turned round: the reply form on its back
   useEffect(() => { if (!card) { const t = setTimeout(() => setFlip(false), 450); return () => clearTimeout(t); } }, [card]);
-  useEffect(() => { setFlip(thanksPreview); }, [thanksPreview]);
+  useEffect(() => { setFlip(thanksPreview || rsvpPreview); }, [thanksPreview, rsvpPreview]);
   const close = () => setCard(false);
   // after a reply the card says so instead of "Reply now" (remembered on this phone for this invitation)
   const sentKey = `rsvp-sent:${rsvp?.slug ?? "preview"}`;
@@ -134,8 +134,8 @@ export function DoorWindow({ text, rsvp, calendarHref, card: cardProp, blocks = 
       fl.style.zoom = "1"; fl.setAttribute("data-fit", "");
       const faces = Array.from(fl.children) as HTMLElement[];
       const nat = Math.max(...faces.map((f) => f.scrollHeight));
-      const natW = Math.min(430, r.clientWidth - 48);
-      const z = Math.min(1, (r.clientHeight - 128) / nat, (r.clientWidth - 48) / Math.max(natW, 1));
+      const base = r.clientWidth < r.clientHeight * 0.6 ? 342 : 430; // the card's design width: a phone-shaped screen / a tablet-shaped one
+      const z = Math.min(1, (r.clientHeight - 128) / nat, (r.clientWidth - 48) / base);
       fl.style.zoom = String(Math.max(0.5, z));
     };
     fit();
