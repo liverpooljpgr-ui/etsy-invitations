@@ -146,6 +146,8 @@ export function DoorWindow({ text, rsvp, calendarHref, card: cardProp, blocks = 
   /* eslint-disable @next/next/no-img-element */
   return (
     <div ref={root} className="dw" data-card={card ? "open" : undefined} data-cardonly={cardOnly ? "" : undefined}>
+      {/* on a phone the picture sits in a band between the words above and the button below, so both always stand on the plain wall, never over the picture */}
+      <div className="dw-band">
       <div className="dw-pic dw-pic-p">
         <img className="dw-img" src={`${DIMG}/window-m2.webp`} alt="" draggable={false} />
         <WindowSnow />
@@ -154,6 +156,7 @@ export function DoorWindow({ text, rsvp, calendarHref, card: cardProp, blocks = 
         <img className="dw-arm" src={`${DIMG}/tonearm2.webp`} alt="" draggable={false} />
         <span className="dw-glow dw-star" aria-hidden="true" />
         <span className="dw-glow dw-candle" aria-hidden="true" />
+      </div>
       </div>
       {/* on a tablet: the wide window with the sill, the same turning record, glowing star and flickering candle */}
       <div className="dw-pic dw-pic-t">

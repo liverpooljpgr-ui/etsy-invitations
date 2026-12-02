@@ -1682,3 +1682,13 @@ body:has(.rsvp-bg) .gx-stage:has(.gx-door) .gx-music { display:grid; }
 /* the details card: what it holds stands in the middle of it when there is little of it */
 .dw-flip > .dw-front { display:flex; flex-direction:column; justify-content:center; }
 .dw-flip > .dw-front > .dw-x { position:absolute; }
+
+/* Green Christmas Door window page on a phone: the words stand on the plain wall above, the Details button on the plain wall below, and the picture is scaled
+   into the band between them (its bottom, the sill, stays; the top wall goes first, then the window's top edge fades into the wall) */
+.dw-band { display:contents; }
+@container ((max-aspect-ratio: 3 / 5) or (max-width: 559px)) {
+  .dw-band { display:block; position:absolute; left:0; right:0; top:calc(env(safe-area-inset-top, 0px) + 22cqw); bottom:calc(env(safe-area-inset-bottom, 0px) + 22cqw); overflow:hidden; -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 7cqw); mask-image:linear-gradient(to bottom, transparent 0, #000 7cqw); }
+  .dw .dw-band > .dw-pic-p { top:auto; bottom:0; left:50%; translate:-50% 0; width:100cqw; margin-left:0; }
+  .dw .dw-text { top:0; height:calc(env(safe-area-inset-top, 0px) + 22cqw); margin-top:0; padding-top:env(safe-area-inset-top, 0px); justify-content:center; }
+  .dw .dw-more { bottom:calc(env(safe-area-inset-bottom, 0px) + 4.5cqw); translate:-50% 0; }
+}
