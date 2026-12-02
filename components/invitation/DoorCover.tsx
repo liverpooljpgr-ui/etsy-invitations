@@ -134,7 +134,7 @@ export function DoorWindow({ text, rsvp, calendarHref, card: cardProp, blocks = 
       fl.style.zoom = "1"; fl.setAttribute("data-fit", "");
       const faces = Array.from(fl.children) as HTMLElement[];
       const nat = Math.max(...faces.map((f) => f.scrollHeight));
-      const base = r.clientWidth < r.clientHeight * 0.6 ? 342 : 430; // the card's design width: a phone-shaped screen / a tablet-shaped one
+      const base = r.clientWidth < 560 || r.clientWidth < r.clientHeight * 0.6 ? 342 : 430; // the card's design width: a phone-shaped screen / a tablet-shaped one
       const z = Math.min(1, (r.clientHeight - 128) / nat, (r.clientWidth - 48) / base);
       fl.style.zoom = String(Math.max(0.5, z));
     };
