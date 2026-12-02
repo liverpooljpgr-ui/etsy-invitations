@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { applyPlan, contentSchema, publishMissing } from "@/lib/content/schema";
-import { pickHostSlug, pickNameSlug, RANDOM_SLUG } from "@/lib/slug-names";
+import { pickHostSlug, pickNameSlug, RANDOM_SLUG, slugPart, slugWords } from "@/lib/slug-names";
 import { isPartyTemplate } from "@/lib/templates";
 
 const UUID = /^[0-9a-f-]{36}$/i;
@@ -95,6 +95,25 @@ export async function publishInvitation(id: string): Promise<PublishResult> {
     if (named) {
       const { error: e } = await db.from("invitations").update({ slug: named }).eq("id", id).eq("slug", slug);
       if (!e) { revalidatePath(`/${slug}`); slug = named; }
+    }
+  }
+  // A later publish, after the host's name changed: the link made from the old name is renewed from the new one. The old address is kept in
+  // invitation_slug_history and goes to the new one, so every link already sent keeps working. Addresses chosen by hand are left alone.
+  if (row?.published) {
+    const db = createAdminClient();
+    const party = isPartyTemplate(tpl?.slug);
+    const auto = party ? slug.startsWith("christmas-with-") : /^[a-z0-9]+-and-[a-z0-9]+(-|$)/.test(slug);
+    const base = party ? (slugWords(parsed.data.couple.first) ? `christmas-with-${slugWords(parsed.data.couple.first)}` : "") : (slugPart(parsed.data.couple.first) && slugPart(parsed.data.couple.second) ? `${slugPart(parsed.data.couple.first)}-and-${slugPart(parsed.data.couple.second)}` : "");
+    if (auto && base && slug !== base && !slug.startsWith(`${base}-`)) {
+      const named = party ? await pickHostSlug(db, parsed.data.couple.first) : await pickNameSlug(db, parsed.data.couple.first, parsed.data.couple.second);
+      if (named && named !== slug) {
+        const kept = await db.from("invitation_slug_history").insert({ old_slug: slug, invitation_id: id });
+        if (!kept.error) {
+          const { error: e } = await db.from("invitations").update({ slug: named }).eq("id", id).eq("slug", slug);
+          if (e) await db.from("invitation_slug_history").delete().eq("old_slug", slug);
+          else { revalidatePath(`/${slug}`); slug = named; }
+        }
+      }
     }
   }
   revalidatePath(`/${slug}`);

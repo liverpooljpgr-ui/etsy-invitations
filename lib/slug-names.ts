@@ -35,11 +35,12 @@ export async function pickNameSlug(db: SupabaseClient, first: string, second: st
 
   const free = async (slug: string) => {
     if (slug.length < 3 || slug.length > 40) return false;
-    const [{ data: taken }, { data: reserved }] = await Promise.all([
+    const [{ data: taken }, { data: reserved }, { data: old }] = await Promise.all([
       db.from("invitations").select("id").eq("slug", slug).maybeSingle(),
       db.from("reserved_slugs").select("slug").eq("slug", slug).maybeSingle(),
+      db.from("invitation_slug_history").select("old_slug").eq("old_slug", slug).maybeSingle(),
     ]);
-    return !taken && !reserved;
+    return !taken && !reserved && !old;
   };
 
   if (await free(base)) return base;
@@ -75,11 +76,12 @@ export async function pickHostSlug(db: SupabaseClient, hosts: string): Promise<s
   const base = `christmas-with-${h}`;
   const free = async (slug: string) => {
     if (slug.length < 3 || slug.length > 60) return false;
-    const [{ data: taken }, { data: reserved }] = await Promise.all([
+    const [{ data: taken }, { data: reserved }, { data: old }] = await Promise.all([
       db.from("invitations").select("id").eq("slug", slug).maybeSingle(),
       db.from("reserved_slugs").select("slug").eq("slug", slug).maybeSingle(),
+      db.from("invitation_slug_history").select("old_slug").eq("old_slug", slug).maybeSingle(),
     ]);
-    return !taken && !reserved;
+    return !taken && !reserved && !old;
   };
   if (await free(base)) return base;
   const start = [...base].reduce((n, ch) => n + ch.charCodeAt(0), 0) % XMAS_WORDS.length;
