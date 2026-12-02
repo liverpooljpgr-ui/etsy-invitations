@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { CopyLink } from "./CopyLink";
 
 export type DemoItem = { slug: string; name: string; blurb: string; href: string; topic: "christmas" | "wedding" };
@@ -14,6 +14,9 @@ const TABS = [
 /** The demo gallery: a tab for each topic, and in it a card per design (a small picture of its cover, its name, one sentence). */
 export function DemoTabs({ items }: { items: DemoItem[] }) {
   const [tab, setTab] = useState<DemoItem["topic"]>("christmas");
+  // the chosen tab lives in the address (?tab=wedding), so going back from a demo returns to the same tab, not the first one
+  useLayoutEffect(() => { const q = new URLSearchParams(window.location.search).get("tab"); if (q === "wedding" || q === "christmas") setTab(q); }, []);
+  const choose = (id: DemoItem["topic"]) => { setTab(id); try { const u = new URL(window.location.href); u.searchParams.set("tab", id); window.history.replaceState(window.history.state, "", u); } catch { /* the tab still switches */ } };
   const list = items.filter((i) => i.topic === tab);
   return (
     <>
@@ -23,7 +26,7 @@ export function DemoTabs({ items }: { items: DemoItem[] }) {
             key={t.id}
             role="tab"
             aria-selected={tab === t.id}
-            onClick={() => setTab(t.id)}
+            onClick={() => choose(t.id)}
             className={`rounded-full px-6 py-2 text-sm font-medium transition ${tab === t.id ? "bg-stone-900 text-white" : "text-stone-600 hover:bg-stone-100"}`}
           >
             {t.label} <span className={tab === t.id ? "text-stone-300" : "text-stone-400"}>{items.filter((i) => i.topic === t.id).length}</span>

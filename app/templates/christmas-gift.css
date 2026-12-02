@@ -1642,9 +1642,16 @@ body:has(.rsvp-bg) .gx-stage:has(.gx-door) .gx-music { display:grid; }
   .dw-front .dw-c-detail .dw-c-small { margin-bottom:4px; }
   .dw-front .dw-c-by { margin-bottom:14px; }
 }
-/* the editor's preview of a cozy design: a real phone screen (390 x 844), scaled down to the column, so it looks exactly like the phone's animated preview */
-.gx-embed { width:390px; max-width:none; height:844px; aspect-ratio:auto; zoom:.872; border-radius:25px; }
+/* the editor's preview of a cozy design, beside the form on a computer: a real phone screen (390 x 844), scaled down to the column, so it looks exactly like the phone's animated preview (on a phone the small preview keeps its own size, 340 wide) */
+@media (min-width: 1024px) { .gx-embed { width:390px; max-width:none; height:844px; aspect-ratio:auto; zoom:.872; border-radius:25px; } }
 /* the last line at the bottom of the details card */
 .dw-front .dw-c-closing { margin:16px 0 0; font-style:italic; font-size:15px; line-height:1.45; color:#3a2a2a; text-align:center; }
 @container (max-aspect-ratio: 3 / 5) { .dw-front .dw-c-closing { margin-top:12px; font-size:14px; } }
 @container (max-aspect-ratio: 3 / 5) and (max-height: 720px) { .dw-front .dw-c-closing { margin-top:8px; font-size:13px; line-height:1.3; } }
+/* on a tablet-shaped screen of any size (the demo window, a smaller frame): the words and the button scale with the screen, 768px wide being the design size */
+@container (min-aspect-ratio: 3 / 5) {
+  .dw-intro { font-size:3cqw; }
+  .dw-open { padding:2.73cqw 7.16cqw; font-size:2.34cqw; margin-top:3.26cqw; box-shadow:0 1cqw 2.6cqw #280a0f59; }
+  .dw-text { gap:1.3cqw; }
+  .dw-back .dw-turn, .dw-back:has(.rsvp-thanks) .dw-turn { margin-top:4.56cqw; }
+}

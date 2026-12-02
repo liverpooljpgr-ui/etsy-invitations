@@ -678,8 +678,8 @@
 
 /* ───────── 101. Christmas Party on a computer: its own tall card (the screens were designed at 340 x 722), as big as the window's height allows (--k) ───────── */
 @media (min-width: 641px) {
-  .inv[data-design="christmas-party"] :is(.card, .cover, .stage) { width:calc(340px * var(--k,1)); max-width:none; aspect-ratio:340 / 722; }
-  .inv[data-design="christmas-party"][data-phase] .stage { margin-top:max(0px, calc((100svh - 722px * var(--k,1)) / 2 - 24px)); }
+  .inv[data-design="christmas-party"] :is(.card, .cover, .stage), .inv[data-design="christmas-velvet"] :is(.card, .cover, .stage) { width:calc(340px * var(--k,1)); max-width:none; aspect-ratio:340 / 722; }
+  .inv[data-design="christmas-party"][data-phase] .stage, .inv[data-design="christmas-velvet"][data-phase] .stage { margin-top:max(0px, calc((100svh - 722px * var(--k,1)) / 2 - 24px)); }
 }
 
 /* ───────── 102. Both Christmas designs on a short phone: the pictures at the bottom of the screens are three quarters of their size (they shrink towards the bottom edge),

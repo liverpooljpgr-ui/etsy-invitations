@@ -63,6 +63,13 @@ export type CozyScreen = "cover" | "street" | "place" | "details" | "reply" | "t
 const PAGE_OF: Record<Exclude<CozyScreen, "cover">, 2 | 3 | 5 | 4> = { street: 2, place: 3, details: 5, reply: 4, thanks: 4 };
 export function CozyCity({ content, rsvpSlug, calendarHref, fill = true, startOpen = false, screen, variant = "amsterdam" }: { variant?: "amsterdam" | "paris" | "newyork" | "chicago" | "door"; content: Content; rsvpSlug?: string; calendarHref?: string; fill?: boolean; startOpen?: boolean; screen?: CozyScreen }) {
   const [open, setOpen] = useState(startOpen || (!!screen && screen !== "cover"));
+  // the street's houses are fetched while the cover is on the screen, so that the second screen shows the whole street at once (not house by house as they load)
+  const warm = useRef<HTMLImageElement[]>([]);
+  useEffect(() => {
+    if (variant === "door") return;
+    const [dir, n] = variant === "paris" ? ["/templates/christmas-paris/v1", 8] : variant === "newyork" ? [NYIMG, 6] : [IMG, 7];
+    warm.current = Array.from({ length: n }, (_, i) => { const im = new Image(); im.decoding = "async"; im.src = `${dir}/house${i + 1}.webp`; return im; });
+  }, [variant]);
   // the editor's preview goes to the screen being edited
   useEffect(() => { if (screen) setOpen(screen !== "cover"); }, [screen]);
   // the host's music (one of the Christmas songs or their own MP3): browsers allow sound only after a tap, so it starts with the tap on the present
