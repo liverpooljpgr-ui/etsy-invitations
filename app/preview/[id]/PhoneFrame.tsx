@@ -31,7 +31,8 @@ export function PhoneFrame({ src, embeddedSrc, backHref }: { src: string; embedd
   if (scale === null) return <p className="mt-10 text-center text-sm">Opening the preview…</p>;
   return (
     <main className="px-4 py-5">
-      <p className="mb-4 text-center text-sm"><a className="underline" href={backHref}>← Back to editor</a> · private preview of your saved draft, shown on a {device} screen ({W} × {H}). Tap the cover to test the animation.</p>
+      <a href={backHref} style={{ position: "fixed", top: 14, left: 14, zIndex: 70, display: "inline-flex", alignItems: "center", gap: 8, minHeight: 44, padding: "0 20px", borderRadius: 999, background: "#2b2233", color: "#fff", font: "600 14px/1 system-ui, sans-serif", textDecoration: "none", boxShadow: "0 6px 18px rgba(40,30,40,.28)" }}>← Back to editor</a>
+      <p className="mb-4 mt-12 text-center text-sm">Private preview of your saved draft, shown on a {device} screen ({W} × {H}). Tap the cover to test the animation.</p>
       <div role="tablist" aria-label="Screen" style={{ display: "flex", justifyContent: "center", gap: 6, marginBottom: 16 }}>
         {(Object.keys(DEVICES) as Device[]).map((d) => (
           <button key={d} type="button" role="tab" aria-selected={device === d} onClick={() => setDevice(d)}
