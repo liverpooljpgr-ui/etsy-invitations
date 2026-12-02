@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { renderInvitationPdf } from "@/lib/invitation-pdf";
 import { templateOf } from "@/lib/template-of";
-import { isWebsiteTemplate } from "@/lib/templates";
+import { cozyVariant, isCozyTemplate, isWebsiteTemplate } from "@/lib/templates";
 
 export const runtime = "nodejs";
 export const maxDuration = 120; // starting the browser and taking the pictures takes a few seconds
@@ -30,8 +30,11 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ id: string 
     const { data: c } = await createAdminClient().from("invitation_content").select("published").eq("invitation_id", id).maybeSingle();
     const couple = (c?.published as { couple?: { first?: string; second?: string } } | null)?.couple;
     const names = [couple?.first, couple?.second].map((s) => (s ?? "").trim()).filter(Boolean).join(" & ");
-    const website = isWebsiteTemplate(await templateOf(id)); // a website-type design: one page with the main objects only
-    const pdf = await renderInvitationPdf(`${req.nextUrl.origin}/${inv.slug}`, names ? `${names} - ${website ? "website" : "invitation"}` : website ? "Website" : "Invitation", website);
+    const tpl = await templateOf(id);
+    const website = isWebsiteTemplate(tpl); // a website-type design: one page with the main objects only
+    // the cozy designs (Christmas Amsterdam, Paris, New York, Green Christmas Door): one page per screen, from their own still screens
+    const cozyScreens = isCozyTemplate(tpl) ? (cozyVariant(tpl) === "door" ? ["cover", "street", "reply"] : ["cover", "street", "place", "details", "reply"]) : undefined;
+    const pdf = await renderInvitationPdf(`${req.nextUrl.origin}/${inv.slug}`, names ? `${names} - ${website ? "website" : "invitation"}` : website ? "Website" : "Invitation", website, cozyScreens);
     return new NextResponse(Buffer.from(pdf), {
       headers: {
         "Content-Type": "application/pdf",

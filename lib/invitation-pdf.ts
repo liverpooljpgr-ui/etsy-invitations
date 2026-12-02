@@ -35,16 +35,43 @@ async function launch(): Promise<Browser> {
 }
 
 /**
+ * A cozy design (the present or the door, the street, the window...): one page per screen, taken from the invitation's /screen?s=<screen> page,
+ * which holds each screen still. The pictures move (snow, lights, people), so each is taken after the screen has settled.
+ */
+async function cozyPdf(page: import("puppeteer-core").Page, publicUrl: string, title: string, screens: string[]): Promise<Uint8Array> {
+  const shots: Buffer[] = [];
+  for (const s of screens) {
+    const res = await page.goto(`${publicUrl}/screen?s=${s}`, { waitUntil: "networkidle0", timeout: 45000 });
+    if (!res || !res.ok()) throw new Error("The invitation page could not be opened.");
+    await page.addStyleTag({ content: "nextjs-portal,.gx-music,.music-btn,.swipe-hint{display:none!important}" });
+    await page.evaluate(() => document.fonts.ready);
+    await new Promise((r) => setTimeout(r, 3200));
+    shots.push(await pack(await page.screenshot({ type: "png" })));
+  }
+  const pdf = await PDFDocument.create();
+  pdf.setTitle(title);
+  pdf.setAuthor("PIXELINVITE");
+  pdf.setSubject("Keepsake copy of the invitation");
+  pdf.setCreator("PIXELINVITE");
+  for (const jpg of shots) {
+    const img = await pdf.embedJpg(jpg);
+    pdf.addPage([W, H]).drawImage(img, { x: 0, y: 0, width: W, height: H });
+  }
+  return await pdf.save();
+}
+
+/**
  * Opens the PUBLISHED invitation (the public page, exactly what guests see) in a headless phone-sized browser and takes one picture per
  * screen. Reduced motion is switched on, so the envelope opens at once and every screen is already in its final state.
  * A website-type design (`website`) gives ONE page: the page with its main objects (the cards, the photos, the mirror with the secret photo
  * shown and the flowers) and the banner at the bottom (names and date, no countdown), without the envelope cover and the details pages.
  */
-export async function renderInvitationPdf(publicUrl: string, title: string, website = false): Promise<Uint8Array> {
+export async function renderInvitationPdf(publicUrl: string, title: string, website = false, cozyScreens?: string[]): Promise<Uint8Array> {
   const browser = await launch();
   try {
     const page = await browser.newPage();
     await page.setViewport({ width: W, height: H, deviceScaleFactor: SCALE, isMobile: true, hasTouch: true });
+    if (cozyScreens) return await cozyPdf(page, publicUrl, title, cozyScreens);
     await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
     const res = await page.goto(publicUrl, { waitUntil: "networkidle0", timeout: 45000 });
     if (!res || !res.ok()) throw new Error("The invitation page could not be opened.");
