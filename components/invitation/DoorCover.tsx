@@ -135,7 +135,8 @@ export function DoorWindow({ text, rsvp, calendarHref, card: cardProp, blocks = 
       const faces = Array.from(fl.children) as HTMLElement[];
       const nat = Math.max(...faces.map((f) => f.scrollHeight));
       const base = r.clientWidth < 560 || r.clientWidth < r.clientHeight * 0.6 ? 342 : 430; // the card's design width: a phone-shaped screen / a tablet-shaped one
-      const z = Math.min(1, (r.clientHeight - 128) / nat, (r.clientWidth - 48) / base);
+      const phoneShape = base === 342; // a phone fills more of its screen: its card may grow up to 10% (text included) when there is room
+      const z = Math.min(phoneShape ? 1.1 : 1, (r.clientHeight - 32) / nat, (r.clientWidth - 24) / base);
       fl.style.zoom = String(Math.max(0.5, z));
     };
     fit();
