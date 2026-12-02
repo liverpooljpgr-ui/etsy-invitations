@@ -1655,3 +1655,5 @@ body:has(.rsvp-bg) .gx-stage:has(.gx-door) .gx-music { display:grid; }
   .dw-text { gap:1.3cqw; }
   .dw-back .dw-turn, .dw-back:has(.rsvp-thanks) .dw-turn { margin-top:4.56cqw; }
 }
+/* the card fits the screen by scaling as a whole (DoorWindow measures it): no scroll inside it */
+.dw-flip[data-fit] > .dw-card { max-height:none !important; overflow:visible; }

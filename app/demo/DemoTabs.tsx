@@ -14,9 +14,23 @@ const TABS = [
 /** The demo gallery: a tab for each topic, and in it a card per design (a small picture of its cover, its name, one sentence). */
 export function DemoTabs({ items }: { items: DemoItem[] }) {
   const [tab, setTab] = useState<DemoItem["topic"]>("christmas");
-  // the chosen tab lives in the address (?tab=wedding), so going back from a demo returns to the same tab, not the first one
-  useLayoutEffect(() => { const q = new URLSearchParams(window.location.search).get("tab"); if (q === "wedding" || q === "christmas") setTab(q); }, []);
-  const choose = (id: DemoItem["topic"]) => { setTab(id); try { const u = new URL(window.location.href); u.searchParams.set("tab", id); window.history.replaceState(window.history.state, "", u); } catch { /* the tab still switches */ } };
+  // The chosen tab is remembered (in the address and for this visit), and so is the place on the page where a demo was opened:
+  // coming back (the browser's back, or "All demos") shows the same tab at the same place, not the first tab at the top.
+  const remember = (k: string, v: string) => { try { sessionStorage.setItem(k, v); } catch { /* it only helps to come back */ } };
+  const recall = (k: string) => { try { return sessionStorage.getItem(k); } catch { return null; } };
+  useLayoutEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("tab") ?? recall("demo-tab");
+    if (q === "wedding" || q === "christmas") setTab(q);
+    const y = Number(recall("demo-scroll"));
+    if (y > 0) {
+      try { sessionStorage.removeItem("demo-scroll"); } catch { /* ignore */ }
+      requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, y)));
+    }
+  }, []);
+  const choose = (id: DemoItem["topic"]) => {
+    setTab(id); remember("demo-tab", id);
+    try { const u = new URL(window.location.href); u.searchParams.set("tab", id); window.history.replaceState(window.history.state, "", u); } catch { /* the tab still switches */ }
+  };
   const list = items.filter((i) => i.topic === tab);
   return (
     <>
@@ -33,7 +47,7 @@ export function DemoTabs({ items }: { items: DemoItem[] }) {
           </button>
         ))}
       </div>
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" onClickCapture={(e) => { if ((e.target as HTMLElement).closest("a[href^=\"/demo/\"]")) { remember("demo-tab", tab); remember("demo-scroll", String(Math.round(window.scrollY))); } }}>
         {list.map((t) => (
           <li key={t.slug} className="flex items-center gap-5 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
             <Link href={t.href} className="block w-28 shrink-0 overflow-hidden rounded-xl border border-stone-200 shadow-sm transition hover:shadow-md" aria-label={`Open the ${t.name} demo`}>

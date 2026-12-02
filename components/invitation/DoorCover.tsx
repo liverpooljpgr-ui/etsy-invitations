@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { RsvpForm, type RsvpLabels } from "./RsvpForm";
 import type { StreetText } from "./GiftStreet";
 
@@ -124,10 +124,28 @@ export function DoorWindow({ text, rsvp, calendarHref, card: cardProp, blocks = 
   const [sent, setSent] = useState(false);
   useEffect(() => { try { if (rsvp?.slug && localStorage.getItem(sentKey)) setSent(true); } catch { /* no storage: it is only a reminder */ } }, [sentKey, rsvp?.slug]);
   const onSent = () => { setSent(true); try { if (rsvp?.slug) localStorage.setItem(sentKey, "1"); } catch { /* no storage */ } };
+  // the card always fits the screen, whatever its size: when the screen is too small for it, the whole card is scaled down (no scroll inside it)
+  const root = useRef<HTMLDivElement>(null);
+  const flipEl = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const r = root.current, fl = flipEl.current;
+    if (!r || !fl) return;
+    const fit = () => {
+      fl.style.zoom = "1"; fl.setAttribute("data-fit", "");
+      const faces = Array.from(fl.children) as HTMLElement[];
+      const nat = Math.max(...faces.map((f) => f.scrollHeight));
+      const natW = Math.min(430, r.clientWidth - 48);
+      const z = Math.min(1, (r.clientHeight - 128) / nat, (r.clientWidth - 48) / Math.max(natW, 1));
+      fl.style.zoom = String(Math.max(0.5, z));
+    };
+    fit();
+    const ro = new ResizeObserver(fit); ro.observe(r);
+    return () => ro.disconnect();
+  }, [flip, sent, card, blocks.length, text.place, text.address]);
   const intro = text.intro;
   /* eslint-disable @next/next/no-img-element */
   return (
-    <div className="dw" data-card={card ? "open" : undefined} data-cardonly={cardOnly ? "" : undefined}>
+    <div ref={root} className="dw" data-card={card ? "open" : undefined} data-cardonly={cardOnly ? "" : undefined}>
       <div className="dw-pic dw-pic-p">
         <img className="dw-img" src={`${DIMG}/window-m2.webp`} alt="" draggable={false} />
         <WindowSnow />
@@ -161,7 +179,7 @@ export function DoorWindow({ text, rsvp, calendarHref, card: cardProp, blocks = 
       {/* the invitation card over the window */}
       <div className="dw-card-bg" onClick={close} aria-hidden={!card}>
         {/* the card turns round on "Reply now": the details on the front, the reply form on the back (both the same size) */}
-        <div className="dw-flip" data-flip={flip ? "back" : undefined} onClick={(e) => e.stopPropagation()}>
+        <div ref={flipEl} className="dw-flip" data-flip={flip ? "back" : undefined} onClick={(e) => e.stopPropagation()}>
         <section className="dw-card dw-front" role="dialog" aria-label={text.title} aria-hidden={flip}>
           <button type="button" className="dw-x" onClick={close} aria-label="Close">×</button>
           {/* the card: who hosts the dinner, when, where (with the map link), the host's own blocks (a heading and a paragraph), and the reply */}
