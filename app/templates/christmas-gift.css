@@ -1877,8 +1877,8 @@ body:has(.rsvp-bg) .gx-stage:has(.gx-door) .gx-music { display:grid; }
 
 /* ── Christmas Brown Door: the invitation card dressed for the feast (BrownCard.tsx): cream paper, ribbons, lamps, ornaments, the
    room's own tree, record player and glasses ── */
-.dw.br .dw-flip > .dw-card { background:#f8ecd2; box-shadow:0 0 0 2px #4a2a1e, 0 0 0 7px #f8ecd2, 0 0 0 9px #4a2a1e, 0 22px 50px rgba(10,16,10,.5); }
-.dw.br .dw-flip > .dw-card.dw-front.bf { padding:46px 40px 62px; justify-content:center; color:#33231c; }
+.dw.fc .dw-flip > .dw-card { background:#f8ecd2; box-shadow:0 0 0 2px #4a2a1e, 0 0 0 7px #f8ecd2, 0 0 0 9px #4a2a1e, 0 22px 50px rgba(10,16,10,.5); }
+.dw.fc .dw-flip > .dw-card.dw-front.bf { padding:46px 40px 62px; justify-content:center; color:#33231c; }
 .bf-deco { position:absolute; inset:0; overflow:hidden; border-radius:inherit; pointer-events:none; }
 .bf-ribbon { position:absolute; width:104px; height:82px; }
 .bf-tl { left:0; top:0; } .bf-tr { right:0; top:0; transform:scaleX(-1); } .bf-bl { left:0; bottom:0; transform:scaleY(-1); } .bf-br { right:0; bottom:0; transform:scale(-1); }
@@ -1895,7 +1895,7 @@ body:has(.rsvp-bg) .gx-stage:has(.gx-door) .gx-music { display:grid; }
 .bf-body p { margin:0; }
 .bf-tree { display:block; width:70px; height:auto; margin:0 0 6px; }
 .bf-body .bf-intro { font-weight:700; font-size:14px; line-height:1.4; letter-spacing:.17em; text-transform:uppercase; color:#8c2a1f; text-wrap:balance; }
-.bf-body .bf-title { margin-top:8px; font-family:"ActionIs", var(--font-lora), serif; font-size:45px; line-height:1.02; color:#c22f26; text-shadow:2px 2px 0 #f0a23c, 4px 4px 0 rgba(122,36,24,.28); text-wrap:balance; }
+.bf-body .bf-title { margin-top:8px; font-family:var(--card-display, "ActionIs"), var(--font-lora), serif; font-size:45px; line-height:1.02; color:#c22f26; text-shadow:2px 2px 0 #f0a23c, 4px 4px 0 rgba(122,36,24,.28); text-wrap:balance; }
 .bf-body .bf-when { margin-top:20px; font-weight:700; font-size:15px; line-height:1.4; letter-spacing:.05em; text-transform:uppercase; }
 .bf-when span { color:#c22f26; padding:0 2px; }
 .bf-body .bf-host { margin-top:18px; font-weight:700; font-size:16px; color:#2f6b46; }
@@ -1903,20 +1903,20 @@ body:has(.rsvp-bg) .gx-stage:has(.gx-door) .gx-music { display:grid; }
 .bf-body .bf-addr { font-size:14.5px; line-height:1.35; text-wrap:balance; }
 .bf-map { margin-top:9px; font-weight:700; font-size:12.5px; letter-spacing:.16em; text-transform:uppercase; color:#2f6b46; text-decoration:underline; text-underline-offset:4px; }
 .bf-block { margin-top:19px; }
-.bf-body .bf-label { font-family:"ActionIs", var(--font-lora), serif; font-size:21px; line-height:1.15; color:#c22f26; }
+.bf-body .bf-label { font-family:var(--card-display, "ActionIs"), var(--font-lora), serif; font-size:21px; line-height:1.15; color:#c22f26; }
 .bf-body .bf-para { margin-top:4px; font-size:14.5px; line-height:1.38; text-wrap:balance; }
 .bf-body .bf-by { margin-top:20px; font-weight:700; font-size:14.5px; color:#2f6b46; }
 .bf-body .dw-c-reply-btn { margin:15px 0 0; padding:0; }
 .bf-body .dw-btn { background:#c22f26; box-shadow:0 3px 0 #7a1f18, 0 8px 18px rgba(80,25,15,.3); }
 .bf-body .dw-c-sent { margin-top:10px; font-size:13px; line-height:1.45; }
-.dw.br .dw-card > .dw-x { z-index:3; width:30px; height:30px; display:grid; place-items:center; padding:0; border-radius:50%; background:#f8ecd2; color:#8c2a1f; box-shadow:0 0 0 1.5px #4a2a1e; }
+.dw.fc .dw-card > .dw-x { z-index:3; width:30px; height:30px; display:grid; place-items:center; padding:0; border-radius:50%; background:#f8ecd2; color:#8c2a1f; box-shadow:0 0 0 1.5px #4a2a1e; }
 /* on a tablet the card is wider, with everything a size up */
 @container (min-aspect-ratio: 3 / 5) and (min-width: 560px) {
-  .dw.br .dw-flip { width:600px; }
-  .dw.br .dw-flip > .dw-card.dw-front.bf { padding:56px 100px 88px; }
-  .dw.br .bf-body .dw-btn { padding:17px 46px; font-size:15px; }
-  .dw.br .dw-flip > .dw-card.dw-back { justify-content:center; padding:48px 70px 36px; }
-  .dw.br .dw-flip > .dw-card.dw-back > :not(.dw-x) { zoom:1.32; }
+  .dw.fc .dw-flip { width:600px; }
+  .dw.fc .dw-flip > .dw-card.dw-front.bf { padding:56px 100px 88px; }
+  .dw.fc .bf-body .dw-btn { padding:17px 46px; font-size:15px; }
+  .dw.fc .dw-flip > .dw-card.dw-back { justify-content:center; padding:48px 70px 36px; }
+  .dw.fc .dw-flip > .dw-card.dw-back > :not(.dw-x) { zoom:1.32; }
   .bf-ribbon { width:170px; height:134px; }
   .bf-lights { left:12%; width:76%; }
   .bf-pink { left:28px; top:22%; width:56px; } .bf-snow { left:24px; top:39%; width:62px; } .bf-candy { left:22px; top:57%; width:66px; } .bf-pine { left:37px; top:72%; width:38px; }
@@ -1932,21 +1932,21 @@ body:has(.rsvp-bg) .gx-stage:has(.gx-door) .gx-music { display:grid; }
 @media (prefers-reduced-motion: reduce) { .bf-bulb { animation:none !important; } }
 
 /* the reply and the thank-you, in the same letters, colours and button as the details side */
-.dw.br .dw-back { color:#33231c; }
-.dw.br .dw-back .rsvp-sheet-title { font-family:"ActionIs", var(--font-lora), serif; font-weight:400; color:#c22f26; text-shadow:2px 2px 0 #f0a23c, 3px 3px 0 rgba(122,36,24,.28); }
-.dw.br .dw-back .rsvp-field > span { font-family:var(--font-lora), Georgia, serif; font-weight:700; letter-spacing:.17em; color:#8c2a1f; }
-.dw.br .dw-back .rsvp-field input, .dw.br .dw-back .rsvp-field textarea { border:1.5px solid rgba(74,42,30,.45); background:#fffaf0; color:#33231c; font-family:var(--font-lora), Georgia, serif; }
-.dw.br .dw-back .rsvp-field input:focus, .dw.br .dw-back .rsvp-field textarea:focus { outline:2px solid rgba(194,47,38,.35); border-color:#c22f26; }
-.dw.br .dw-back .rsvp-choice { border:1.5px solid rgba(74,42,30,.45); background:#fffaf0; color:#33231c; font-family:var(--font-lora), Georgia, serif; font-weight:600; }
-.dw.br .dw-back .rsvp-choice[aria-checked="true"] { background:#2f6b46; border-color:#2f6b46; color:#fbf0d8; }
-.dw.br .dw-back .rsvp-count button { border:1.5px solid rgba(74,42,30,.45); background:#fffaf0; color:#c22f26; }
-.dw.br .dw-back .rsvp-send { display:block; margin-left:auto; margin-right:auto; align-self:center; width:fit-content; min-width:200px; padding:15px 40px; border:0; border-radius:999px; background:#c22f26; color:#fff4dc; font-family:var(--font-lora), Georgia, serif; font-weight:700; font-size:13px; letter-spacing:.18em; text-transform:uppercase; box-shadow:0 3px 0 #7a1f18, 0 8px 18px rgba(80,25,15,.3); }
-.dw.br .dw-back .dw-turn, .dw.br .dw-back .rsvp-thanks .rsvp-cal { font-family:var(--font-lora), Georgia, serif; font-weight:700; color:#2f6b46; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px; }
-.dw.br .dw-back .rsvp-thanks p { font-family:var(--font-lora), Georgia, serif; }
-.dw.br .dw-back .rsvp-thanks .rsvp-sheet-title { font-family:"ActionIs", var(--font-lora), serif; }
+.dw.fc .dw-back { color:#33231c; }
+.dw.fc .dw-back .rsvp-sheet-title { font-family:var(--card-display, "ActionIs"), var(--font-lora), serif; font-weight:400; color:#c22f26; text-shadow:2px 2px 0 #f0a23c, 3px 3px 0 rgba(122,36,24,.28); }
+.dw.fc .dw-back .rsvp-field > span { font-family:var(--font-lora), Georgia, serif; font-weight:700; letter-spacing:.17em; color:#8c2a1f; }
+.dw.fc .dw-back .rsvp-field input, .dw.fc .dw-back .rsvp-field textarea { border:1.5px solid rgba(74,42,30,.45); background:#fffaf0; color:#33231c; font-family:var(--font-lora), Georgia, serif; }
+.dw.fc .dw-back .rsvp-field input:focus, .dw.fc .dw-back .rsvp-field textarea:focus { outline:2px solid rgba(194,47,38,.35); border-color:#c22f26; }
+.dw.fc .dw-back .rsvp-choice { border:1.5px solid rgba(74,42,30,.45); background:#fffaf0; color:#33231c; font-family:var(--font-lora), Georgia, serif; font-weight:600; }
+.dw.fc .dw-back .rsvp-choice[aria-checked="true"] { background:#2f6b46; border-color:#2f6b46; color:#fbf0d8; }
+.dw.fc .dw-back .rsvp-count button { border:1.5px solid rgba(74,42,30,.45); background:#fffaf0; color:#c22f26; }
+.dw.fc .dw-back .rsvp-send { display:block; margin-left:auto; margin-right:auto; align-self:center; width:fit-content; min-width:200px; padding:15px 40px; border:0; border-radius:999px; background:#c22f26; color:#fff4dc; font-family:var(--font-lora), Georgia, serif; font-weight:700; font-size:13px; letter-spacing:.18em; text-transform:uppercase; box-shadow:0 3px 0 #7a1f18, 0 8px 18px rgba(80,25,15,.3); }
+.dw.fc .dw-back .dw-turn, .dw.fc .dw-back .rsvp-thanks .rsvp-cal { font-family:var(--font-lora), Georgia, serif; font-weight:700; color:#2f6b46; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px; }
+.dw.fc .dw-back .rsvp-thanks p { font-family:var(--font-lora), Georgia, serif; }
+.dw.fc .dw-back .rsvp-thanks .rsvp-sheet-title { font-family:var(--card-display, "ActionIs"), var(--font-lora), serif; }
 /* its thank-you: no baubles, so no room is left for them */
-.dw.br .dw-flip > .dw-card.dw-back:has(.rsvp-thanks) { padding-top:56px; padding-bottom:40px; }
-.dw.br .dw-back .rsvp-thanks .rsvp-sheet-title { margin-top:0; }
+.dw.fc .dw-flip > .dw-card.dw-back:has(.rsvp-thanks) { padding-top:56px; padding-bottom:40px; }
+.dw.fc .dw-back .rsvp-thanks .rsvp-sheet-title { margin-top:0; }
 
 /* the editor's still preview (Christmas Brown Door): nothing moves; the cat's z z z stand where they would float */
 .gx-still *, .gx-still *::before, .gx-still *::after { animation:none !important; transition:none !important; }
@@ -1979,24 +1979,36 @@ body:has(.rsvp-bg) .gx-stage:has(.gx-door) .gx-music { display:grid; }
 .br-pic-p .br-beam { left:52%; top:39.6%; width:42%; height:20%; } .br-pic-t .br-beam { left:60.5%; top:36.8%; width:31%; height:22%; }
 
 /* the invitation card of Christmas Brown Door on a phone: less wall round it (DoorCover's fit gives it the width) */
-@container (max-aspect-ratio: 3 / 5) or (max-width: 559px) { .dw.br .dw-card-bg { padding:calc(env(safe-area-inset-top, 0px) + max(16px, 2.5cqh)) 3.5cqw calc(env(safe-area-inset-bottom, 0px) + max(16px, 2.5cqh)); } .dw.br .dw-flip > .dw-card { max-width:none; } }
+@container (max-aspect-ratio: 3 / 5) or (max-width: 559px) { .dw.fc .dw-card-bg { padding:calc(env(safe-area-inset-top, 0px) + max(16px, 2.5cqh)) 3.5cqw calc(env(safe-area-inset-bottom, 0px) + max(16px, 2.5cqh)); } .dw.fc .dw-flip > .dw-card { max-width:none; } }
 
-@container (max-aspect-ratio: 3 / 5) or (max-width: 559px) { .dw.br .bf-body .bf-addr, .dw.br .bf-body .bf-para { max-width:272px; } }
+@container (max-aspect-ratio: 3 / 5) or (max-width: 559px) { .dw.fc .bf-body .bf-addr, .dw.fc .bf-body .bf-para { max-width:272px; } }
 
 /* the reply on a phone's wide card: the fields stand in a narrower column in the middle of it, with air at the sides */
-@container (max-aspect-ratio: 3 / 5) or (max-width: 559px) { .dw.br .dw-flip > .dw-card.dw-back:not(:has(.rsvp-thanks)) { justify-content:center; padding-left:58px; padding-right:58px; } }
+@container (max-aspect-ratio: 3 / 5) or (max-width: 559px) { .dw.fc .dw-flip > .dw-card.dw-back:not(:has(.rsvp-thanks)) { justify-content:center; padding-left:58px; padding-right:58px; } }
 
 /* "Will you join us?": 4px bigger, 30px of air under it */
-.dw.br .dw-flip > .dw-card.dw-back:not(:has(.rsvp-thanks)) .rsvp-sheet-title { font-size:31px; margin-bottom:30px; }
-@container ((max-aspect-ratio: 3 / 5) or (max-width: 559px)) and (max-height: 720px) { .dw.br .dw-flip > .dw-card.dw-back:not(:has(.rsvp-thanks)) .rsvp-sheet-title { font-size:28px; } }
+.dw.fc .dw-flip > .dw-card.dw-back:not(:has(.rsvp-thanks)) .rsvp-sheet-title { font-size:31px; margin-bottom:30px; }
+@container ((max-aspect-ratio: 3 / 5) or (max-width: 559px)) and (max-height: 720px) { .dw.fc .dw-flip > .dw-card.dw-back:not(:has(.rsvp-thanks)) .rsvp-sheet-title { font-size:28px; } }
 
 /* "Send my reply" is the very size of "Reply now" (on a tablet the back of the card is enlarged 1.32 times, so its numbers are smaller) */
-.dw.br .dw-flip > .dw-card.dw-back .rsvp-send { box-sizing:border-box; width:160px; min-width:0; height:45px; padding:0; font-size:13px; letter-spacing:.1em; white-space:nowrap; }
-@container (min-aspect-ratio: 3 / 5) and (min-width: 560px) { .dw.br .dw-flip > .dw-card.dw-back .rsvp-send { width:157px; height:42.5px; font-size:11.4px; } }
+.dw.fc .dw-flip > .dw-card.dw-back .rsvp-send { box-sizing:border-box; width:160px; min-width:0; height:45px; padding:0; font-size:13px; letter-spacing:.1em; white-space:nowrap; }
+@container (min-aspect-ratio: 3 / 5) and (min-width: 560px) { .dw.fc .dw-flip > .dw-card.dw-back .rsvp-send { width:157px; height:42.5px; font-size:11.4px; } }
 /* 20px of air over it */
-.dw.br .dw-flip > .dw-card.dw-back .rsvp-send { margin-top:20px; }
-@container (min-aspect-ratio: 3 / 5) and (min-width: 560px) { .dw.br .dw-flip > .dw-card.dw-back .rsvp-send { margin-top:15px; } }
+.dw.fc .dw-flip > .dw-card.dw-back .rsvp-send { margin-top:20px; }
+@container (min-aspect-ratio: 3 / 5) and (min-width: 560px) { .dw.fc .dw-flip > .dw-card.dw-back .rsvp-send { margin-top:15px; } }
 
 /* the fruit bowl lies over the sleeping cat */
 .br-bowl { position:absolute; z-index:2; display:block; pointer-events:none; }
 .br-pic-p .br-bowl { left:0%; top:71.75%; width:14.044%; } .br-pic-t .br-bowl { left:9.8%; top:68.25%; width:13.4%; }
+
+/* ── Green Christmas Door: the same festive card, its titles in Spicy Rice; its thank-you keeps the baubles hanging at the top ── */
+.dw.gd { --card-display:var(--font-spicy); }
+.dw.gd .bf-body .bf-title { font-size:40px; line-height:1.14; text-transform:capitalize; }
+.dw.gd .bf-body .bf-label { font-size:19px; font-weight:400; }
+.dw.fc.gd .dw-flip > .dw-card.dw-back:not(:has(.rsvp-thanks)) .rsvp-sheet-title { font-size:28px; }
+.dw.fc.gd .dw-back .rsvp-thanks .rsvp-sheet-title { font-weight:400; font-size:27px; line-height:1.25; }
+.dw.fc.gd .dw-flip > .dw-card.dw-back:has(.rsvp-thanks) { padding-top:122px; }
+@container (min-aspect-ratio: 3 / 5) and (min-width: 560px) { .dw.gd .bf-body .bf-title { font-size:58px; } .dw.gd .bf-body .bf-label { font-size:24px; } }
+.dw.gd .bf-body .bf-title, .dw.gd .dw-back .rsvp-sheet-title { word-spacing:.1em; }
+/* ...and on the window page inside the house, the title over the window */
+.dw.gd .dw-title { font-family:var(--font-spicy), var(--font-lora), Georgia, serif; font-weight:400; text-transform:capitalize; word-spacing:.08em; line-height:1.2; }

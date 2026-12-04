@@ -137,11 +137,11 @@ export function DoorWindow({ text, rsvp, calendarHref, card: cardProp, blocks = 
       const faces = Array.from(fl.children) as HTMLElement[];
       const natural = () => Math.max(...faces.map((f) => f.scrollHeight));
       const nat = natural();
-      const base = r.clientWidth < 560 || r.clientWidth < r.clientHeight * 0.6 ? 342 : room ? 600 : 430; // the card's design width: a phone-shaped screen / a tablet-shaped one
+      const base = r.clientWidth < 560 || r.clientWidth < r.clientHeight * 0.6 ? 342 : 600; // the card's design width: a phone-shaped screen / a tablet-shaped one
       // some wall is left all round the card (6% of the width at the sides, 6% of the height above and below, at least 28 px: the same as the stylesheet)
       const z = Math.min(1, (r.clientHeight - 2 * Math.max(28, r.clientHeight * 0.06)) / nat, (r.clientWidth - 2 * r.clientWidth * 0.06) / base);
-      if (room && base === 342) {
-        // Christmas Brown Door on a phone: a wider card, nearly the whole screen across; on a short screen it is drawn wider still, so that
+      if (base === 342) {
+        // on a phone: a wider card, nearly the whole screen across; on a short screen it is drawn wider still, so that
         // scaled down to the height it keeps that width
         const avail = r.clientHeight - 2 * Math.max(16, r.clientHeight * 0.025), across = r.clientWidth * 0.93;
         fl.style.width = "366px";
@@ -159,7 +159,7 @@ export function DoorWindow({ text, rsvp, calendarHref, card: cardProp, blocks = 
   const intro = text.intro;
   /* eslint-disable @next/next/no-img-element */
   return (
-    <div ref={root} className={room ? "dw br" : "dw"} data-card={card ? "open" : undefined} data-cardonly={cardOnly ? "" : undefined}>
+    <div ref={root} className={room ? "dw fc br" : "dw fc gd"} data-card={card ? "open" : undefined} data-cardonly={cardOnly ? "" : undefined}>
       {room ? (
         <RoomScene words={text.find} onOpen={() => setCard(true)} />
       ) : (<>
@@ -203,38 +203,17 @@ export function DoorWindow({ text, rsvp, calendarHref, card: cardProp, blocks = 
       <div className="dw-card-bg" onClick={close} aria-hidden={!card}>
         {/* the card turns round on "Reply now": the details on the front, the reply form on the back (both the same size) */}
         <div ref={flipEl} className="dw-flip" data-flip={flip ? "back" : undefined} onClick={(e) => e.stopPropagation()}>
-        {room ? (
-          <section className="dw-card dw-front bf" role="dialog" aria-label={text.title} aria-hidden={flip}>
-            <button type="button" className="dw-x" onClick={close} aria-label="Close">×</button>
-            <BrownCardFace text={text} blocks={blocks}>
-              {sent ? (
-                <p className="dw-c-sent">Your answer was sent.{phone && <><br />If needed, contact the host {phone.includes("@") ? "by email" : "by number"} <a href={phone.includes("@") ? `mailto:${phone}` : `tel:${phone.replace(/[^+0-9]/g, "")}`}>{phone}</a></>}</p>
-              ) : (
-                <div className="dw-c-reply-btn"><button type="button" className="dw-btn" onClick={() => setFlip(true)}>{text.reply || "Reply now"}</button></div>
-              )}
-            </BrownCardFace>
-          </section>
-        ) : (
-        <section className="dw-card dw-front" role="dialog" aria-label={text.title} aria-hidden={flip}>
+        {/* the card dressed for the feast (BrownCard.tsx), in both door designs; each has its own display letters */}
+        <section className="dw-card dw-front bf" role="dialog" aria-label={text.title} aria-hidden={flip}>
           <button type="button" className="dw-x" onClick={close} aria-label="Close">×</button>
-          {/* the card: who hosts the dinner, when, where (with the map link), the host's own blocks (a heading and a paragraph), and the reply */}
-          {text.host && <p className="dw-c-host">Dinner is hosted by <b>{text.host.replace(/^Hosted by /, "")}</b></p>}
-          <p className="dw-c-when">{text.when}{text.time ? <> · {text.time.replace(/^at /, "")}</> : null}</p>
-          <span className="dw-rule" aria-hidden="true">✦</span>
-          {text.place && <p className="dw-c-place">{text.place}</p>}
-          {text.address && <p className="dw-c-addr">{text.address}</p>}
-          {(text.mapUrl || text.place) && <a className="dw-c-link" href={text.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([text.place, text.address].filter(Boolean).join(", "))}`} target="_blank" rel="noopener noreferrer">{text.directions || "Get location"}</a>}
-          {blocks.length > 0 && <span className="dw-rule" aria-hidden="true">✦</span>}
-          {blocks.map((d, i) => <div key={i} className="dw-c-detail">{d.label && <p className="dw-c-small">{d.label}</p>}<p className="dw-c-para">{d.text}</p></div>)}
-          <span className="dw-rule" aria-hidden="true">✦</span>
-          {text.replyBy && <p className="dw-c-by">Please RSVP until {text.replyBy.replace(/^by /, "")}</p>}
-          {sent ? (
-            <p className="dw-c-sent">Your answer was sent.{phone && <><br />If needed, contact the host {phone.includes("@") ? "by email" : "by number"} <a href={phone.includes("@") ? `mailto:${phone}` : `tel:${phone.replace(/[^+0-9]/g, "")}`}>{phone}</a></>}</p>
-          ) : (
-            <div className="dw-c-reply-btn"><button type="button" className="dw-btn" onClick={() => setFlip(true)}>{text.reply || "Reply now"}</button></div>
-          )}
+          <BrownCardFace text={text} blocks={blocks}>
+            {sent ? (
+              <p className="dw-c-sent">Your answer was sent.{phone && <><br />If needed, contact the host {phone.includes("@") ? "by email" : "by number"} <a href={phone.includes("@") ? `mailto:${phone}` : `tel:${phone.replace(/[^+0-9]/g, "")}`}>{phone}</a></>}</p>
+            ) : (
+              <div className="dw-c-reply-btn"><button type="button" className="dw-btn" onClick={() => setFlip(true)}>{text.reply || "Reply now"}</button></div>
+            )}
+          </BrownCardFace>
         </section>
-        )}
         <section className="dw-card dw-back" role="dialog" aria-label="Reply to the invitation" aria-hidden={!flip}>
           <button type="button" className="dw-x" onClick={close} aria-label="Close">×</button>
           <button type="button" className="dw-turn" onClick={() => setFlip(false)}>← Details</button>
