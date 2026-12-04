@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { BrownCardFace } from "./BrownCard";
+import { RoomScene } from "./RoomScene";
 import { RsvpForm, type RsvpLabels } from "./RsvpForm";
 import type { StreetText } from "./GiftStreet";
 
@@ -23,7 +25,7 @@ const BULBS_T: number[][] = [[2.39,20.9],[5.96,20.93],[8.7,20.6],[12.72,19.58],[
 const BULBS: number[][] = [[50.08,18.02],[48.97,18.33],[80.36,19.39],[54.72,19.81],[45.35,20.11],[22.15,20.44],[76.84,20.72],[59.08,21.33],[39.8,21.82],[27.53,21.94],[71.6,21.96],[33.49,22.28],[65.57,22.29]];
 
 /** two soft knocks on the door, made in the browser: a low wooden thump with a short click on top */
-function knock() {
+export function knock() {
   try {
     const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     if (!AC) return;
@@ -112,7 +114,7 @@ function Baubles() {
  * the title. The record turns, the paper star glows, the candle flickers. A button opens the invitation card over the window:
  * the hosts, the date and time, the place, the details and the reply (the same reply form as the other invitations).
  */
-export function DoorWindow({ text, rsvp, calendarHref, card: cardProp, blocks = [], phone = "", thanksPreview = false, rsvpPreview = false, thanksText, cardOnly = false }: { /** the editor's preview of the reply form (the card turned round) */ rsvpPreview?: boolean; /** the editor's preview of the card screens: the words on the wall behind are not repeated */ cardOnly?: boolean; blocks?: { label: string; text: string }[]; phone?: string; /** the editor's preview of the thank-you card */ thanksPreview?: boolean; thanksText?: { yes: string; no: string }; text: StreetText; rsvp?: { slug?: string; deadline: string; maxParty: number; email?: string; labels?: RsvpLabels }; calendarHref?: string; card?: boolean }) {
+export function DoorWindow({ text, rsvp, calendarHref, card: cardProp, blocks = [], phone = "", thanksPreview = false, rsvpPreview = false, thanksText, cardOnly = false, room = false }: { /** Christmas Brown Door: the living room behind the words, instead of the window */ room?: boolean; /** the editor's preview of the reply form (the card turned round) */ rsvpPreview?: boolean; /** the editor's preview of the card screens: the words on the wall behind are not repeated */ cardOnly?: boolean; blocks?: { label: string; text: string }[]; phone?: string; /** the editor's preview of the thank-you card */ thanksPreview?: boolean; thanksText?: { yes: string; no: string }; text: StreetText; rsvp?: { slug?: string; deadline: string; maxParty: number; email?: string; labels?: RsvpLabels }; calendarHref?: string; card?: boolean }) {
   const [card, setCard] = useState(!!cardProp);
   useEffect(() => { if (cardProp !== undefined) setCard(cardProp); }, [cardProp]);
   const [flip, setFlip] = useState(false); // the card turned round: the reply form on its back
@@ -134,7 +136,7 @@ export function DoorWindow({ text, rsvp, calendarHref, card: cardProp, blocks = 
       fl.style.zoom = "1"; fl.setAttribute("data-fit", "");
       const faces = Array.from(fl.children) as HTMLElement[];
       const nat = Math.max(...faces.map((f) => f.scrollHeight));
-      const base = r.clientWidth < 560 || r.clientWidth < r.clientHeight * 0.6 ? 342 : 430; // the card's design width: a phone-shaped screen / a tablet-shaped one
+      const base = r.clientWidth < 560 || r.clientWidth < r.clientHeight * 0.6 ? 342 : room ? 600 : 430; // the card's design width: a phone-shaped screen / a tablet-shaped one
       // some wall is left all round the card (6% of the width at the sides, 6% of the height above and below, at least 28 px: the same as the stylesheet)
       const z = Math.min(1, (r.clientHeight - 2 * Math.max(28, r.clientHeight * 0.06)) / nat, (r.clientWidth - 2 * r.clientWidth * 0.06) / base);
       fl.style.zoom = String(Math.max(0.5, z));
@@ -146,7 +148,10 @@ export function DoorWindow({ text, rsvp, calendarHref, card: cardProp, blocks = 
   const intro = text.intro;
   /* eslint-disable @next/next/no-img-element */
   return (
-    <div ref={root} className="dw" data-card={card ? "open" : undefined} data-cardonly={cardOnly ? "" : undefined}>
+    <div ref={root} className={room ? "dw br" : "dw"} data-card={card ? "open" : undefined} data-cardonly={cardOnly ? "" : undefined}>
+      {room ? (
+        <RoomScene words={text.find} onOpen={() => setCard(true)} />
+      ) : (<>
       {/* on a phone the picture sits in a band between the words above and the button below, so both always stand on the plain wall, never over the picture */}
       <div className="dw-band">
       <div className="dw-pic dw-pic-p">
@@ -171,6 +176,8 @@ export function DoorWindow({ text, rsvp, calendarHref, card: cardProp, blocks = 
         <span className="dw-glow dw-candle dw-candle-t3" aria-hidden="true" />
         <span className="dw-glow dw-candle dw-candle-t4" aria-hidden="true" />
       </div>
+      </>)}
+      {!room && (<>
       <div className="dw-text">
         {intro && <p className="dw-intro">{intro}</p>}
         {text.title && <p className="dw-title">{text.title}</p>}
@@ -180,10 +187,23 @@ export function DoorWindow({ text, rsvp, calendarHref, card: cardProp, blocks = 
       {/* on a tablet: the button under the title opens the card (on a phone the star does) */}
       {/* on a phone: the Details button on the wall under the window */}
       <button type="button" className="dw-more" onClick={() => setCard(true)}>{text.detailsTitle || "Details"}</button>
+      </>)}
       {/* the invitation card over the window */}
       <div className="dw-card-bg" onClick={close} aria-hidden={!card}>
         {/* the card turns round on "Reply now": the details on the front, the reply form on the back (both the same size) */}
         <div ref={flipEl} className="dw-flip" data-flip={flip ? "back" : undefined} onClick={(e) => e.stopPropagation()}>
+        {room ? (
+          <section className="dw-card dw-front bf" role="dialog" aria-label={text.title} aria-hidden={flip}>
+            <button type="button" className="dw-x" onClick={close} aria-label="Close">×</button>
+            <BrownCardFace text={text} blocks={blocks}>
+              {sent ? (
+                <p className="dw-c-sent">Your answer was sent.{phone && <><br />If needed, contact the host {phone.includes("@") ? "by email" : "by number"} <a href={phone.includes("@") ? `mailto:${phone}` : `tel:${phone.replace(/[^+0-9]/g, "")}`}>{phone}</a></>}</p>
+              ) : (
+                <div className="dw-c-reply-btn"><button type="button" className="dw-btn" onClick={() => setFlip(true)}>{text.reply || "Reply now"}</button></div>
+              )}
+            </BrownCardFace>
+          </section>
+        ) : (
         <section className="dw-card dw-front" role="dialog" aria-label={text.title} aria-hidden={flip}>
           <button type="button" className="dw-x" onClick={close} aria-label="Close">×</button>
           {/* the card: who hosts the dinner, when, where (with the map link), the host's own blocks (a heading and a paragraph), and the reply */}
@@ -203,10 +223,11 @@ export function DoorWindow({ text, rsvp, calendarHref, card: cardProp, blocks = 
             <div className="dw-c-reply-btn"><button type="button" className="dw-btn" onClick={() => setFlip(true)}>{text.reply || "Reply now"}</button></div>
           )}
         </section>
+        )}
         <section className="dw-card dw-back" role="dialog" aria-label="Reply to the invitation" aria-hidden={!flip}>
           <button type="button" className="dw-x" onClick={close} aria-label="Close">×</button>
           <button type="button" className="dw-turn" onClick={() => setFlip(false)}>← Details</button>
-          <RsvpForm inline noFood slug={rsvp?.slug} deadline={rsvp?.deadline ?? ""} maxParty={rsvp?.maxParty ?? 6} contactEmail={phone || rsvp?.email} party labels={{ ...rsvp?.labels, message: "A message to the host" }} thanks={{ calendarHref, decor: <Baubles />, onSent, yes: thanksText?.yes, no: thanksText?.no, demo: thanksPreview }} />
+          <RsvpForm inline noFood slug={rsvp?.slug} deadline={rsvp?.deadline ?? ""} maxParty={rsvp?.maxParty ?? 6} contactEmail={phone || rsvp?.email} party labels={{ ...rsvp?.labels, message: "A message to the host" }} thanks={{ calendarHref, decor: room ? undefined : <Baubles />, onSent, yes: thanksText?.yes, no: thanksText?.no, demo: thanksPreview }} />
         </section>
         </div>
       </div>

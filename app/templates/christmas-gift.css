@@ -1710,3 +1710,239 @@ body:has(.rsvp-bg) .gx-stage:has(.gx-door) .gx-music { display:grid; }
   .dw-band { top:calc(env(safe-area-inset-top, 0px) + 26cqw); -webkit-mask-image:none; mask-image:none; }
   .dw .dw-text { height:calc(env(safe-area-inset-top, 0px) + 26cqw); padding-top:calc(env(safe-area-inset-top, 0px) + 4cqw); }
 }
+
+/* ── Christmas Brown Door, the cover (components/invitation/BrownDoorCover.tsx): an arched double door; pictures 1125 x 2000 (phone) and 1500 x 2000 (tablet) ── */
+.dc.bd { background:#253032; }
+.bd-pic { position:absolute; left:50%; top:7cqh; width:max(100cqw, calc(93cqh * 1125 / 2000)); aspect-ratio:1125 / 2000; translate:-50% 0; padding:0; border:0; background:none; cursor:pointer; perspective:1400px; transform-origin:50% 57.6%; transition:transform 1.5s cubic-bezier(.55,0,.35,1) 1.45s; -webkit-tap-highlight-color:transparent; }
+.bd-pic::before { content:""; position:absolute; left:-60%; right:-60%; bottom:calc(100% - 1px); height:30cqh; background:#253032; pointer-events:none; } /* the night sky goes on above the picture */
+.bd-pic:disabled { cursor:default; }
+.bd-pic-t { display:none; }
+@container (min-aspect-ratio: 3 / 5) and (min-width: 560px) {
+  .bd-pic-p { display:none; }
+  .bd-pic-t { display:block; width:max(100cqw, calc(93cqh * 1500 / 2000)); aspect-ratio:1500 / 2000; transform-origin:50% 58.8%; }
+  .bd .dc-hint { font-size:2.9cqw; top:3.2cqh; }
+}
+.bd .dc-hint { top:3cqh; }
+.bd-scene { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; pointer-events:none; }
+.bd-pic-p .bd-inside, .bd-pic-p .bd-leaf { top:34.75%; height:45.75%; } .bd-pic-p .bd-inside { left:30.489%; width:39.111%; } .bd-pic-p .bd-leaf-l { left:30.489%; width:19.5556%; } .bd-pic-p .bd-leaf-r { left:50.0446%; width:19.5556%; }
+.bd-pic-t .bd-inside, .bd-pic-t .bd-leaf { top:35.4%; height:46.85%; } .bd-pic-t .bd-inside { left:34.8%; width:30.4%; } .bd-pic-t .bd-leaf-l { left:34.8%; width:15.2%; } .bd-pic-t .bd-leaf-r { left:50%; width:15.2%; }
+.bd-inside { position:absolute; z-index:0; background:radial-gradient(ellipse at 50% 45%, #fff3d6 0%, #ffd98f 40%, #e9a85a 80%, #b86f36 100%); }
+.bd-leaf { position:absolute; z-index:1; transition:transform 1.35s cubic-bezier(.45,0,.25,1) .45s; }
+.bd-leaf img { display:block; width:100%; height:100%; }
+.bd-leaf-l { transform-origin:0% 50%; } .bd-leaf-r { transform-origin:100% 50%; }
+.bd-shade { position:absolute; inset:0; background:rgba(25,10,4,0); transition:background 1.35s ease .45s; }
+.bd[data-phase="open"] .bd-leaf-l, .bd[data-phase="gone"] .bd-leaf-l { transform:rotateY(76deg); }
+.bd[data-phase="open"] .bd-leaf-r, .bd[data-phase="gone"] .bd-leaf-r { transform:rotateY(-76deg); }
+.bd[data-phase="open"] .bd-shade, .bd[data-phase="gone"] .bd-shade { background:rgba(25,10,4,.45); }
+.bd-glow { position:absolute; z-index:3; translate:-50% -50%; border-radius:50%; pointer-events:none; mix-blend-mode:screen; }
+.bd-lamp { aspect-ratio:1; background:radial-gradient(closest-side, rgba(255,232,160,.85), rgba(255,200,100,.35) 45%, rgba(255,180,80,0)); animation:dc-flicker 2.3s steps(1) infinite, dc-breath 3.1s ease-in-out infinite alternate; }
+.bd-pic-p .bd-lamp { left:20.3%; top:77%; width:34%; } .bd-pic-t .bd-lamp { left:26.9%; top:78%; width:26%; }
+.bd-side { height:24%; background:radial-gradient(closest-side, rgba(255,214,130,.55), rgba(255,190,100,.18) 55%, rgba(255,180,90,0)); animation:dc-breath 4.2s ease-in-out infinite alternate; }
+.bd-side-r { animation-delay:-2.1s; }
+.bd-pic-p .bd-side { top:47%; width:18%; } .bd-pic-p .bd-side-l { left:23.2%; } .bd-pic-p .bd-side-r { left:76.9%; }
+.bd-pic-t .bd-side { top:47.8%; width:13%; } .bd-pic-t .bd-side-l { left:29.3%; } .bd-pic-t .bd-side-r { left:70.8%; }
+.bd-bulbs { position:absolute; inset:0; z-index:3; pointer-events:none; }
+.bd-bulbs i { position:absolute; width:4%; aspect-ratio:1; translate:-50% -50%; border-radius:50%; background:radial-gradient(closest-side, rgba(255,248,200,1), rgba(255,214,110,.6) 45%, rgba(255,200,100,0)); animation:dc-twinkle 1.6s ease-in-out infinite alternate; }
+.bd-pic-t .bd-bulbs i { width:3%; }
+/* the bow at the top of the garland: it stirs in the wind; the bell under its knot swings a little, and now and then rings */
+.bd-bow { position:absolute; z-index:4; left:50%; translate:-50% 0; aspect-ratio:727 / 809; transform-origin:50% 8%; animation:bd-wind 4.8s ease-in-out infinite; pointer-events:none; filter:drop-shadow(0 5px 5px rgba(10,15,15,.35)); }
+.bd-pic-p .bd-bow { top:4.7%; width:23%; } .bd-pic-t .bd-bow { top:4.9%; width:18%; }
+.bd-bow-img { position:absolute; inset:0; width:100%; height:100%; display:block; }
+.bd-bell { position:absolute; left:38.1%; top:36.6%; width:23.93%; display:block; transform-origin:50% 3%; animation:bd-sway 2.6s ease-in-out infinite alternate; }
+.bd[data-ring] .bd-bell { animation:bd-ringing 1.6s ease-in-out; }
+.bd[data-ring] .bd-bow { animation:bd-gust 1.6s ease-in-out; }
+@keyframes bd-wind { 0%, 100% { rotate:0deg; } 25% { rotate:1.4deg; } 55% { rotate:-1.1deg; } 80% { rotate:.6deg; } }
+@keyframes bd-gust { 0%, 100% { rotate:0deg; } 20% { rotate:3deg; } 45% { rotate:-2.4deg; } 70% { rotate:1.2deg; } }
+@keyframes bd-sway { from { rotate:-3deg; } to { rotate:3deg; } }
+@keyframes bd-ringing { 0% { rotate:0deg; } 10% { rotate:18deg; } 24% { rotate:-17deg; } 38% { rotate:14deg; } 52% { rotate:-12deg; } 66% { rotate:8deg; } 80% { rotate:-5deg; } 100% { rotate:0deg; } }
+.bd-spill { position:absolute; z-index:3; left:50%; top:80%; width:62%; height:12%; translate:-50% 0; border-radius:50%; background:radial-gradient(ellipse at 50% 20%, rgba(255,220,150,.75), rgba(255,210,130,.3) 50%, rgba(255,200,120,0) 75%); opacity:0; pointer-events:none; transition:opacity 1.2s ease .7s; }
+.bd[data-phase="open"] .bd-spill, .bd[data-phase="gone"] .bd-spill { opacity:1; }
+.bd[data-phase="open"] .bd-pic, .bd[data-phase="gone"] .bd-pic { transform:scale(3.4); }
+.bd[data-phase="open"] .dc-flash { animation:dc-inflash 3s ease-in forwards; }
+.gx-stage:has(.gx-browndoor) .gx-music { top:max(14px, env(safe-area-inset-top)); bottom:auto; right:14px; animation:none; opacity:1; z-index:60; background:rgba(255,248,232,.92); border:1.5px solid #5a2f1e; color:#5a2f1e; }
+.gx-browndoor .gx-screen, .gx-screen.gx-browndoor { background:#fff3dc; }
+@media (prefers-reduced-motion: reduce) { .bd-bow, .bd-bell, .bd-glow, .bd-bulbs i { animation:none !important; } }
+
+/* ── Christmas Brown Door, page 2: the living room (components/invitation/RoomScene.tsx). Pictures 1125 x 2000 (phone) and 1500 x 2000 (tablet).
+   The words stand on a plain green wall above, the Details button on it below (phone) or under the title (tablet); the picture is between. ── */
+.dw.br { background:#364b38; }
+.br-room { position:absolute; left:0; right:0; overflow:hidden; top:calc(env(safe-area-inset-top, 0px) + 26cqw); bottom:calc(env(safe-area-inset-bottom, 0px) + 22cqw); }
+.br-pic { position:absolute; left:0; width:100cqw; }
+.br-pic-p { aspect-ratio:1125 / 2000; top:calc(-1 * min(5.6cqw, 177.78cqw - (100cqh - 48cqw))); }
+.br-pic-t { display:none; }
+.br-img { position:absolute; inset:0; width:100%; height:100%; display:block; }
+.br-moon, .br-flame { position:absolute; pointer-events:none; translate:-50% -50%; border-radius:50%; mix-blend-mode:screen; }
+.br-moon { aspect-ratio:1; background:radial-gradient(closest-side, rgba(255,222,130,.45), rgba(255,215,120,.14) 60%, rgba(255,210,110,0)); animation:dc-breath 4.5s ease-in-out infinite alternate; }
+.br-stars i { position:absolute; width:5%; aspect-ratio:1; translate:-50% -50%; border-radius:50%; mix-blend-mode:screen; background:radial-gradient(closest-side, rgba(255,250,225,.95), rgba(255,230,170,.35) 45%, rgba(255,220,150,0)); animation:dc-twinkle 1.8s ease-in-out infinite alternate; }
+/* the snow stays behind the arched window's glass */
+.br-snow { position:absolute; overflow:hidden; pointer-events:none; }
+.br-snow i { position:absolute; top:-4%; border-radius:50%; background:#fff; opacity:.9; animation:br-fall linear infinite; }
+@keyframes br-fall { from { top:-4%; translate:0 0; } 50% { translate:var(--dr) 0; } to { top:104%; translate:0 0; } }
+.br-disc { position:absolute; pointer-events:none; }
+.br-disc > span { position:absolute; left:0; top:50%; width:100%; aspect-ratio:1; }
+.br-disc img { display:block; width:100%; height:100%; animation:dw-spin 1.8s linear infinite; }
+.br-arm { position:absolute; display:block; pointer-events:none; }
+.br-flame { width:2.2%; aspect-ratio:1 / 1.9; border-radius:50% 50% 50% 50% / 62% 62% 38% 38%; mix-blend-mode:normal; translate:-50% -88%; transform-origin:50% 100%; background:radial-gradient(ellipse at 50% 68%, #fff7d6 0%, #ffd668 42%, #f08a2a 74%, rgba(230,100,30,0) 100%); box-shadow:0 0 14px 7px rgba(255,200,100,.4); animation:br-flicker 1.7s ease-in-out infinite alternate; }
+.br-flame-2 { animation-delay:-.8s; animation-duration:2.1s; }
+@keyframes br-flicker { 0% { scale:1 1; rotate:-3deg; } 35% { scale:.92 1.1; rotate:2deg; } 70% { scale:1.06 .93; rotate:-1deg; } 100% { scale:.96 1.06; rotate:3deg; } }
+/* the places, in each picture */
+.br-pic-p .br-moon { left:32.4%; top:12.5%; width:34%; }
+.br-pic-p .br-snow { left:10.844%; top:4.75%; width:46.13%; height:42.35%; border-radius:50% 50% 0 0 / 30.6% 30.6% 0 0; }
+.br-pic-p .br-disc { left:66.222%; top:51.5%; width:19.2%; height:4.15%; } .br-pic-p .br-disc > span { transform:translateY(-50%) scaleY(.38426); }
+.br-pic-p .br-arm { left:80.267%; top:51.3%; width:7.111%; height:3.6%; }
+.br-pic-p .br-flame-1 { left:35.6%; top:69.4%; width:2.6%; } .br-pic-p .br-flame-2 { left:7.6%; top:78.7%; width:2.6%; }
+.br-pic-t .br-moon { left:26.7%; top:13.5%; width:26%; }
+.br-pic-t .br-snow { left:10%; top:5.5%; width:35.73%; height:43.4%; border-radius:50% 50% 0 0 / 30.9% 30.9% 0 0; }
+.br-pic-t .br-disc { left:55.733%; top:46.6%; width:15.2%; height:4.4%; } .br-pic-t .br-disc > span { transform:translateY(-50%) scaleY(.38596); }
+.br-pic-t .br-arm { left:66.8%; top:46.35%; width:5.8%; height:3.85%; }
+.br-pic-t .br-flame-1 { left:39.9%; top:65%; } .br-pic-t .br-flame-2 { left:10%; top:75.5%; }
+.br-pic-t .br-stars i { width:3.8%; }
+@container (min-aspect-ratio: 3 / 5) and (min-width: 560px) {
+  .br-room { top:21cqh; bottom:0; }
+  .br-pic-p { display:none; }
+  .br-pic-t { display:block; aspect-ratio:1500 / 2000; top:calc(-1 * min(5cqw, 133.34cqw - 79cqh)); }
+  .dw.br .dw-text { left:0; top:0; height:21cqh; padding:0 8cqw; justify-content:center; }
+  .dw.br .dw-open { margin-top:1.6cqw; padding:2cqw 6cqw; }
+}
+/* the words and the buttons in the room's colours: cream on the green wall, a rust-red button like the armchair */
+.dw.br .dw-intro { color:#f1e3c2; }
+.dw.br .dw-title { color:#fff4dc; }
+.dw.br .dw-more, .dw.br .dw-open { background:#a4432c; color:#fff4dc; }
+.dw.br .dw-more:hover, .dw.br .dw-open:hover { background:#8c3623; }
+.dw.br[data-cardonly] .dw-text, .dw.br[data-cardonly] .dw-more, .dw.br[data-cardonly] .dw-open { visibility:hidden; }
+@media (prefers-reduced-motion: reduce) { .br-moon, .br-flame, .br-stars i, .br-snow i, .br-disc img { animation:none !important; } }
+
+/* ── Christmas Brown Door, page 2, with the arched card: the room fills the screen; where its window was, an arched card in the same wooden frame
+   carries the words (in Action Is) and the Details button ── */
+@font-face { font-family:"ActionIs"; src:url(/fonts/ActionIs.ttf) format("truetype"); font-display:swap; }
+.br-room { top:0; bottom:0; }
+.br-pic-p { width:max(100cqw, 56.25cqh); left:calc(-1 * min(max(100cqw, 56.25cqh) - 100cqw, max(100cqw, 56.25cqh) * .07)); top:calc(-1 * min(max(0px, max(100cqw, 56.25cqh) * 1.7778 - 100cqh), 3.2cqw)); }
+@container (min-aspect-ratio: 3 / 5) and (min-width: 560px) {
+  .br-room { top:0; bottom:0; }
+  .br-pic-t { --w:max(100cqw, 75cqh); --t:0px; width:var(--w); left:calc(-1 * min(var(--w) - 100cqw, var(--w) * .04)); top:0; }
+}
+/* the words at the top of the wall, under the music button */
+.br-find { position:absolute; z-index:3; left:50%; translate:-50% 0; top:calc(env(safe-area-inset-top, 0px) + 66px); width:86cqw; margin:0; text-align:center; text-wrap:balance; font-family:"ActionIs", var(--font-lora), serif; font-size:min(12cqw, 6.2cqh); line-height:1.14; color:#fbeed2; text-shadow:0 .07em 0 #3b231c, 0 0 .5em rgba(15,30,18,.75); pointer-events:none; animation:gx-rise .8s cubic-bezier(.2,.7,.3,1) .5s backwards; }
+@container (min-aspect-ratio: 11 / 20) and (max-width: 559px) { .br-find { top:calc(env(safe-area-inset-top, 0px) + 18px); width:calc(100cqw - 124px); font-size:min(7.5cqw, 4.4cqh); } }
+@container (min-aspect-ratio: 3 / 5) and (min-width: 560px) { .br-find { top:calc(env(safe-area-inset-top, 0px) + 50px); width:min(66cqw, calc(100cqw - 150px)); font-size:min(6.3cqw, 5.2cqh); } }
+/* the tree's lights: warm little lamps that twinkle, the star glowing bigger */
+.br-lights { position:absolute; inset:0; pointer-events:none; }
+.br-lights i { position:absolute; width:5.2%; aspect-ratio:1; translate:-50% -50%; border-radius:50%; mix-blend-mode:screen; background:radial-gradient(closest-side, #fffbe8 0 13%, rgba(255,214,110,.85) 24%, rgba(255,180,70,.32) 54%, rgba(255,170,60,0)); animation:br-twinkle ease-in-out infinite alternate; }
+.br-lights i:nth-child(3n) { background:radial-gradient(closest-side, #fff3ee 0 13%, rgba(255,140,120,.85) 24%, rgba(240,90,80,.3) 54%, rgba(240,80,70,0)); }
+.br-lights i:nth-child(4n) { background:radial-gradient(closest-side, #f2fbff 0 13%, rgba(170,225,255,.8) 24%, rgba(120,190,255,.28) 54%, rgba(110,180,255,0)); }
+.br-lights i.br-star { width:16%; background:radial-gradient(closest-side, rgba(255,246,205,.85), rgba(255,215,110,.38) 38%, rgba(255,200,90,0)); }
+.br-pic-t .br-lights i { width:3.6%; } .br-pic-t .br-lights i.br-star { width:11%; }
+@keyframes br-twinkle { from { opacity:.25; scale:.72; } to { opacity:1; scale:1.12; } }
+/* the cat asleep on the sofa: her back rises and sinks with her breath, her paws stay where they are */
+.br-cat { position:absolute; z-index:2; display:block; pointer-events:none; filter:drop-shadow(0 4px 3px rgba(20,30,25,.4)); }
+.br-cat img { display:block; width:100%; transform-origin:50% 94%; animation:br-breathe 3.8s ease-in-out infinite; }
+@keyframes br-breathe { 0%, 100% { transform:scale(1, 1); } 45% { transform:scale(1.014, 1.055); } 55% { transform:scale(1.014, 1.055); } }
+.br-pic-p .br-cat { left:0.978%; top:62.6%; width:28.267%; } .br-pic-t .br-cat { left:19.133%; top:63%; width:19.333%; }
+/* the sleeping cat's z z z: one after another they leave her head, grow and drift away */
+.br-zzz { position:absolute; z-index:2; width:0; height:0; pointer-events:none; }
+.br-zzz i { position:absolute; left:0; bottom:0; font-family:var(--font-lora), Georgia, serif; font-style:italic; font-weight:700; line-height:1; color:#fff3d6; text-shadow:0 1px 0 #3b231c, 0 0 6px rgba(15,30,18,.8); opacity:0; animation:br-zzz 4.5s linear infinite; }
+@keyframes br-zzz { 0% { opacity:0; translate:0 0; scale:.55; rotate:-8deg; } 15% { opacity:1; } 75% { opacity:.85; } 100% { opacity:0; translate:1.9em -3.6em; scale:1.35; rotate:12deg; } }
+.br-pic-p .br-zzz { left:21.5%; top:63.4%; font-size:calc(var(--w) * .045); } .br-pic-t .br-zzz { left:33.2%; top:63.8%; font-size:calc(var(--w) * .03); }
+/* the little envelope under the striped pillow: it glows softly and sparkles; tapped, it opens the invitation */
+.br-env { position:absolute; z-index:2; display:block; margin:0; padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.br-env::after { content:""; position:absolute; inset:-30% -22%; } /* an easy target for a finger */
+.br-env img { display:block; width:100%; animation:br-envglow 2.4s ease-in-out infinite alternate; transition:scale .3s ease; }
+.br-env:hover img, .br-env:focus-visible img { scale:1.08; }
+@keyframes br-envglow { from { filter:drop-shadow(0 0 3px rgba(255,225,140,.55)); } to { filter:drop-shadow(0 0 11px rgba(255,225,140,1)) brightness(1.06); } }
+.br-spark { position:absolute; width:30%; aspect-ratio:1; translate:-50% -50%; pointer-events:none; background:radial-gradient(closest-side, #fff 0 14%, #ffe9a6 40%, rgba(255,220,120,0)); clip-path:polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%); animation:br-spark 2.2s ease-in-out infinite; }
+.br-spark-1 { left:2%; top:4%; } .br-spark-2 { left:40%; top:-10%; width:22%; animation-delay:-.6s; } .br-spark-3 { left:8%; top:96%; width:20%; animation-delay:-1.2s; } .br-spark-4 { left:24%; top:48%; width:17%; animation-delay:-1.7s; }
+/* found: the envelope flies out from under the pillow and unfolds into the card (envelope-magic.ts) */
+.br-room[data-flying] .br-env { visibility:hidden; }
+.br-fly { position:absolute; inset:0; z-index:30; overflow:hidden; pointer-events:auto; }
+.br-fly-env { position:absolute; left:0; top:0; display:block; max-width:none; filter:drop-shadow(0 0 16px rgba(255,225,140,.95)); will-change:transform; }
+.br-fly-card { position:absolute; box-sizing:border-box; border-radius:22px; background:#fbf5ea; box-shadow:0 0 0 6px #fbf5ea, 0 0 0 7.5px #2f5a46, 0 0 60px 14px rgba(255,225,140,.65); opacity:0; will-change:transform; }
+.br-fly i { position:absolute; display:block; opacity:0; background:radial-gradient(closest-side, #fff 0 16%, #ffe49a 42%, rgba(255,215,110,0)); clip-path:polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%); }
+@keyframes br-spark { 0%, 100% { scale:0; rotate:0deg; opacity:0; } 50% { scale:1; rotate:45deg; opacity:1; } }
+.br-pic-p .br-env { left:30.933%; top:60.8%; width:16.533%; } .br-pic-t .br-env { left:41.333%; top:58.6%; width:11.133%; }
+@media (prefers-reduced-motion: reduce) { .br-lights i, .br-cat img, .br-env img, .br-spark, .br-zzz i { animation:none !important; } }
+.br-disc, .br-arm, .br-flame { z-index:2; }
+.dw.br[data-cardonly] .br-find { visibility:hidden; }
+/* the phone's room from a step back: more wallpaper above and floor below the original picture (a canvas 1125 x 2620); the room keeps its whole width */
+.br-pic-p { --w:max(100cqw, 42.94cqh); --t:max(100cqh - var(--w) * 1.76, min(26px, 100cqh - var(--w) * 1.6)); width:var(--w); left:calc((100cqw - var(--w)) / 2); top:var(--t); }
+@container (min-aspect-ratio: 11 / 20) and (max-width: 559px) { .br-pic-p { --t:max(100cqh - var(--w) * 1.76, min(44px, 100cqh - var(--w) * 1.56)); } }
+.br-pic-p .br-img { top:-30%; height:143%; }
+.dw.br { background:#364b38; }
+/* the record turns about the middle of its yellow label */
+.br-pic-p .br-disc { left:66.409%; top:51.5%; width:19.111%; height:3.66%; } .br-pic-p .br-disc > span { transform:translateY(-50%) scaleY(.34047); }
+.br-pic-t .br-disc { left:55.817%; top:46.587%; width:15.2%; height:3.9%; } .br-pic-t .br-disc > span { transform:translateY(-50%) scaleY(.34211); }
+/* the spindle in the middle of the record stays still */
+.br-pin { position:absolute; z-index:2; display:block; pointer-events:none; }
+.br-pic-p .br-pin { left:75.2%; top:52.5%; width:1.511%; height:1.1%; } .br-pic-t .br-pin { left:62.867%; top:47.65%; width:1.067%; height:1.15%; }
+
+/* ── Christmas Brown Door: the invitation card dressed for the feast (BrownCard.tsx): cream paper, ribbons, lamps, ornaments, the
+   room's own tree, record player and glasses ── */
+.dw.br .dw-flip > .dw-card { background:#f8ecd2; box-shadow:0 0 0 2px #4a2a1e, 0 0 0 7px #f8ecd2, 0 0 0 9px #4a2a1e, 0 22px 50px rgba(10,16,10,.5); }
+.dw.br .dw-flip > .dw-card.dw-front.bf { padding:46px 40px 62px; justify-content:center; color:#33231c; }
+.bf-deco { position:absolute; inset:0; overflow:hidden; border-radius:inherit; pointer-events:none; }
+.bf-ribbon { position:absolute; width:104px; height:82px; }
+.bf-tl { left:0; top:0; } .bf-tr { right:0; top:0; transform:scaleX(-1); } .bf-bl { left:0; bottom:0; transform:scaleY(-1); } .bf-br { right:0; bottom:0; transform:scale(-1); }
+.bf-lights { position:absolute; left:6%; top:0; width:88%; height:auto; }
+.bf-bulb { animation:bf-bulb 1.8s ease-in-out infinite alternate; }
+@keyframes bf-bulb { from { filter:brightness(.92); } to { filter:brightness(1.35) drop-shadow(0 0 4px rgba(255,190,70,.95)); } }
+.bf-hang { position:absolute; display:block; }
+.bf-hang img { display:block; width:100%; }
+.bf-pink { left:7px; top:21%; width:31px; } .bf-snow { left:6px; top:39%; width:33px; } .bf-candy { left:5px; top:57%; width:35px; } .bf-pine { left:12px; top:72%; width:22px; }
+.bf-gold { right:12px; top:19%; width:21px; } .bf-onion { right:6px; top:36%; width:31px; } .bf-teal { right:12px; top:54%; width:21px; } .bf-bell { right:9px; top:71%; width:26px; }
+.bf-holly { position:absolute; left:36px; top:62px; width:62px; rotate:-10deg; }
+.bf-bird { position:absolute; right:36px; top:66px; width:54px; }
+.bf-body { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; font-family:var(--font-lora), Georgia, serif; }
+.bf-body p { margin:0; }
+.bf-tree { display:block; width:70px; height:auto; margin:0 0 6px; }
+.bf-body .bf-intro { font-weight:700; font-size:12px; line-height:1.4; letter-spacing:.17em; text-transform:uppercase; color:#8c2a1f; text-wrap:balance; }
+.bf-body .bf-title { margin-top:8px; font-family:"ActionIs", var(--font-lora), serif; font-size:45px; line-height:1.02; color:#c22f26; text-shadow:2px 2px 0 #f0a23c, 4px 4px 0 rgba(122,36,24,.28); text-wrap:balance; }
+.bf-body .bf-when { margin-top:20px; font-weight:700; font-size:13px; line-height:1.4; letter-spacing:.05em; text-transform:uppercase; }
+.bf-when span { color:#c22f26; padding:0 2px; }
+.bf-body .bf-host { margin-top:18px; font-weight:700; font-size:14px; color:#2f6b46; }
+.bf-body .bf-place { margin-top:9px; font-weight:600; font-size:14px; line-height:1.3; }
+.bf-body .bf-addr { font-size:12.5px; line-height:1.35; text-wrap:balance; }
+.bf-map { margin-top:9px; font-weight:700; font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:#2f6b46; text-decoration:underline; text-underline-offset:4px; }
+.bf-block { margin-top:19px; }
+.bf-body .bf-label { font-family:"ActionIs", var(--font-lora), serif; font-size:19px; line-height:1.15; color:#c22f26; }
+.bf-body .bf-para { margin-top:4px; font-size:12.5px; line-height:1.38; text-wrap:balance; }
+.bf-body .bf-by { margin-top:20px; font-weight:700; font-size:12.5px; color:#2f6b46; }
+.bf-body .dw-c-reply-btn { margin:15px 0 0; padding:0; }
+.bf-body .dw-btn { background:#c22f26; box-shadow:0 3px 0 #7a1f18, 0 8px 18px rgba(80,25,15,.3); }
+.bf-body .dw-c-sent { margin-top:10px; font-size:13px; line-height:1.45; }
+.dw.br .dw-card > .dw-x { z-index:3; width:30px; height:30px; display:grid; place-items:center; padding:0; border-radius:50%; background:#f8ecd2; color:#8c2a1f; box-shadow:0 0 0 1.5px #4a2a1e; }
+/* on a tablet the card is wider, with everything a size up */
+@container (min-aspect-ratio: 3 / 5) and (min-width: 560px) {
+  .dw.br .dw-flip { width:600px; }
+  .dw.br .dw-flip > .dw-card.dw-front.bf { padding:56px 100px 88px; }
+  .dw.br .bf-body .dw-btn { padding:17px 46px; font-size:15px; }
+  .dw.br .dw-flip > .dw-card.dw-back { justify-content:center; padding:48px 70px 36px; }
+  .dw.br .dw-flip > .dw-card.dw-back > :not(.dw-x) { zoom:1.32; }
+  .bf-ribbon { width:170px; height:134px; }
+  .bf-lights { left:12%; width:76%; }
+  .bf-pink { left:28px; top:22%; width:56px; } .bf-snow { left:24px; top:39%; width:62px; } .bf-candy { left:22px; top:57%; width:66px; } .bf-pine { left:37px; top:72%; width:38px; }
+  .bf-gold { right:38px; top:20%; width:36px; } .bf-onion { right:24px; top:37%; width:58px; } .bf-teal { right:38px; top:55%; width:37px; } .bf-bell { right:30px; top:72%; width:46px; }
+  .bf-holly { left:98px; top:98px; width:100px; } .bf-bird { right:98px; top:106px; width:88px; }
+  .bf-tree { width:100px; margin-bottom:8px; }
+  .bf-body .bf-intro { font-size:15px; } .bf-body .bf-title { font-size:66px; text-shadow:3px 3px 0 #f0a23c, 6px 6px 0 rgba(122,36,24,.28); }
+  .bf-body .bf-title { margin-top:12px; }
+  .bf-body .bf-when { margin-top:28px; font-size:17px; } .bf-body .bf-host { font-size:18px; } .bf-body .bf-place { font-size:18px; } .bf-body .bf-addr { font-size:15px; } .bf-map { font-size:12.5px; }
+  .bf-body .bf-host { margin-top:24px; } .bf-body .bf-place { margin-top:12px; } .bf-body .bf-addr { margin-top:3px; } .bf-map { margin-top:12px; }
+  .bf-block { margin-top:26px; } .bf-body .bf-label { font-size:25px; } .bf-body .bf-para { font-size:15px; } .bf-body .bf-by { margin-top:28px; font-size:15px; } .bf-body .dw-c-reply-btn { margin-top:20px; } .bf-body .dw-c-sent { font-size:15px; }
+}
+@media (prefers-reduced-motion: reduce) { .bf-bulb { animation:none !important; } }
+
+/* the reply and the thank-you, in the same letters, colours and button as the details side */
+.dw.br .dw-back { color:#33231c; }
+.dw.br .dw-back .rsvp-sheet-title { font-family:"ActionIs", var(--font-lora), serif; font-weight:400; color:#c22f26; text-shadow:2px 2px 0 #f0a23c, 3px 3px 0 rgba(122,36,24,.28); }
+.dw.br .dw-back .rsvp-field > span { font-family:var(--font-lora), Georgia, serif; font-weight:700; letter-spacing:.17em; color:#8c2a1f; }
+.dw.br .dw-back .rsvp-field input, .dw.br .dw-back .rsvp-field textarea { border:1.5px solid rgba(74,42,30,.45); background:#fffaf0; color:#33231c; font-family:var(--font-lora), Georgia, serif; }
+.dw.br .dw-back .rsvp-field input:focus, .dw.br .dw-back .rsvp-field textarea:focus { outline:2px solid rgba(194,47,38,.35); border-color:#c22f26; }
+.dw.br .dw-back .rsvp-choice { border:1.5px solid rgba(74,42,30,.45); background:#fffaf0; color:#33231c; font-family:var(--font-lora), Georgia, serif; font-weight:600; }
+.dw.br .dw-back .rsvp-choice[aria-checked="true"] { background:#2f6b46; border-color:#2f6b46; color:#fbf0d8; }
+.dw.br .dw-back .rsvp-count button { border:1.5px solid rgba(74,42,30,.45); background:#fffaf0; color:#c22f26; }
+.dw.br .dw-back .rsvp-send { display:block; margin-left:auto; margin-right:auto; align-self:center; width:fit-content; min-width:200px; padding:15px 40px; border:0; border-radius:999px; background:#c22f26; color:#fff4dc; font-family:var(--font-lora), Georgia, serif; font-weight:700; font-size:13px; letter-spacing:.18em; text-transform:uppercase; box-shadow:0 3px 0 #7a1f18, 0 8px 18px rgba(80,25,15,.3); }
+.dw.br .dw-back .dw-turn, .dw.br .dw-back .rsvp-thanks .rsvp-cal { font-family:var(--font-lora), Georgia, serif; font-weight:700; color:#2f6b46; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px; }
+.dw.br .dw-back .rsvp-thanks p { font-family:var(--font-lora), Georgia, serif; }
+.dw.br .dw-back .rsvp-thanks .rsvp-sheet-title { font-family:"ActionIs", var(--font-lora), serif; }
+/* its thank-you: no baubles, so no room is left for them */
+.dw.br .dw-flip > .dw-card.dw-back:has(.rsvp-thanks) { padding-top:56px; padding-bottom:40px; }
+.dw.br .dw-back .rsvp-thanks .rsvp-sheet-title { margin-top:0; }

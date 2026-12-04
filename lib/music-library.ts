@@ -22,7 +22,7 @@ export const MUSIC_LIBRARY: readonly LibrarySong[] = [
 
 /** The songs a design offers: the Christmas party only its own songs, every other design the general ones. */
 export function songsFor(template: string | undefined): LibrarySong[] {
-  if (template === "green-christmas-door") return MUSIC_LIBRARY.filter((s) => s.only === "green-christmas-door"); // only its own two songs
+  if (template === "green-christmas-door" || template === "christmas-brown-door") return MUSIC_LIBRARY.filter((s) => s.only === "green-christmas-door"); // only the door designs' two songs
   if (template === "christmas-paris") return MUSIC_LIBRARY.filter((s) => s.only === "christmas-paris").concat(MUSIC_LIBRARY.filter((s) => s.only === "christmas-party"));
   return MUSIC_LIBRARY.filter((s) => (template === "christmas-party" || template === "christmas-velvet" || template === "christmas-amsterdam" || template === "christmas-paris" || template === "christmas-new-york" || template === "green-christmas-door" ? s.only === "christmas-party" : !s.only));
 }

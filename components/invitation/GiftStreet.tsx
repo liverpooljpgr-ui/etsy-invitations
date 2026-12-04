@@ -147,6 +147,8 @@ function NYOldMan() {
 }
 
 export type StreetText = {
+  /** Christmas Brown Door: the words on the wall over the hidden envelope */
+  find?: string;
   intro: string; title: string; host: string; when: string; time?: string; where: string;
   placeIntro?: string; place: string; address: string; mapUrl?: string; directions?: string; next: string;
   detailsTitle: string; details: { label: string; text: string }[]; detailsNext: string;

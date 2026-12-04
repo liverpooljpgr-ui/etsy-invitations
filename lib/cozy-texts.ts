@@ -5,6 +5,7 @@ export const CZ_DEFAULTS = {
   czCoverTop: "You have received",
   czCoverTitle: "a Christmas invitation",
   czCoverHint: "Tap the box",
+  czFind: "Find your Christmas invitation", // Christmas Brown Door: the words on the wall of the room with the hidden envelope
   // the street, first screen: the invitation
   czIntro: "You are invited to a",
   czTitle: "Christmas Dinner",

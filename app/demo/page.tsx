@@ -29,7 +29,7 @@ export const metadata: Metadata = { title: "Invitation demos", description: "Ope
 /** All designs with a link to a live demo of each: for showing customers what they get, without logging in and without any editing. */
 export default async function DemoGallery() {
   const { data } = await createAdminClient().from("templates").select("slug, name, description").eq("is_active", true).order("created_at");
-  const list = data ?? [];
+  const list = (data ?? []).filter((t) => t.slug !== "christmas-brown-door"); // its demo comes later
   const items: DemoItem[] = list.map((t) => ({ slug: t.slug, name: t.name, blurb: BLURB[t.slug] ?? t.description ?? "", href: demoPath(t.slug), topic: isPartyTemplate(t.slug) ? "christmas" : "wedding" }));
   return (
     <main className="mx-auto max-w-5xl px-5 py-12">

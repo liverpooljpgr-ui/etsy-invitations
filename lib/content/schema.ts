@@ -80,6 +80,7 @@ export const contentSchema = z.object({
     czReplyButton: text(30).default(""),
     czCalendar: text(40).default(""),
     czDown: text(40).default(""),
+    czFind: text(80).default(""), // Christmas Brown Door: the words on the wall over the hidden envelope
     czThanks: text(160).default(""), // Green Christmas Door: the warm sentence of the thank-you (a guest who comes)
     czThanksNo: text(160).default(""), // ...and for a guest who cannot come
     czPhone: text(40).default(""), // Green Christmas Door: the hosts' phone number, shown to a guest after they reply
@@ -171,7 +172,7 @@ export const defaultContent: Content = {
     czClosing: "",
     czReplyButton: "",
     czCalendar: "",
-    czDown: "", czPhone: "", czThanks: "", czThanksNo: "",
+    czDown: "", czFind: "", czPhone: "", czThanks: "", czThanksNo: "",
     czCleared: "",
     saveTheDate: "Save the Date",
     saveSubtitle: "to celebrate a big day",

@@ -15,7 +15,7 @@ import { MapPicker } from "@/components/MapPicker";
 import { PhotoArchThumb, PhotoCrop } from "@/components/PhotoCrop";
 import { SongPicker } from "@/components/SongPicker";
 import { RsvpReplies } from "@/components/RsvpReplies";
-import { coverBottomText, DEFAULT_TEMPLATE, PHOTO_FRAME, PHOTO_SHAPE, TEMPLATE_COVER, type TemplateSlug , PARTY_TEMPLATES, isWebsiteTemplate, isCozyTemplate } from "@/lib/templates";
+import { coverBottomText, DEFAULT_TEMPLATE, PHOTO_FRAME, PHOTO_SHAPE, TEMPLATE_COVER, type TemplateSlug , PARTY_TEMPLATES, isWebsiteTemplate, isCozyTemplate, isDoorTemplate } from "@/lib/templates";
 import { isMapsLink } from "@/lib/maps-link";
 import { lookupPlaceFromLink } from "@/lib/maps-lookup";
 import { createBrowserSupabase } from "@/lib/supabase/browser";
@@ -207,9 +207,9 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
   const [everSaved, setEverSaved] = useState(false); // "All changes saved" only means something after a real save in this session
   const website = isWebsiteTemplate(template); // a website-type design: its own order of screens and its own fields
   const cozy = isCozyTemplate(template); // Christmas Amsterdam: its own screens, every word editable
-  const door = template === "green-christmas-door"; // Green Christmas Door: the cozy words, on three screens
+  const door = isDoorTemplate(template); // Green Christmas Door and Christmas Brown Door: the cozy words, on their own screens
   const cozyScreens = door ? DOOR_SCREENS : COZY_SCREENS;
-  const baseSteps: readonly Step[] = website ? WEBSITE_STEPS : door ? DOOR_STEPS : cozy ? COZY_STEPS : STEPS;
+  const baseSteps: readonly Step[] = website ? WEBSITE_STEPS : door ? (template === "christmas-brown-door" ? DOOR_STEPS.map((x) => (x.n === 22 ? { ...x, label: "Room" } : x)) : DOOR_STEPS) : cozy ? COZY_STEPS : STEPS;
   const guestIdx = baseSteps.length; // the index of the Guest link tab (it appears after publishing)
   const [step, setStep] = useState(() => Math.max(0, Math.min((initialStep ?? 1) - 1, initialStatus === "published" ? guestIdx : guestIdx - 1))); // phone wizard
   const [typing, setTyping] = useState(false); // phone keyboard is up: fold the header away so the field stays visible
@@ -986,13 +986,22 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
             </div>
           </Section>
 
-          <Section n={22} mobileHidden={step !== 1} title="2 · Window · the star">
-            <Field label="Small line above the title"><input className={inputCls} maxLength={60} {...cz("czIntro")} /></Field>
-            <Field label="Title"><input className={inputCls} maxLength={60} {...cz("czTitle")} /></Field>
-            <Field label="Details button"><input className={inputCls} maxLength={20} {...cz("czDetailsTitle")} /></Field>
+          <Section n={22} mobileHidden={step !== 1} title={template === "christmas-brown-door" ? "2 · Room · the envelope" : "2 · Window · the star"}>
+            {template === "christmas-brown-door" ? (<>
+              <Field label="Words at the top of the room"><input className={inputCls} maxLength={80} {...cz("czFind")} /></Field>
+              <p className="ui-help">Your guest taps the sparkling envelope on the sofa to open the invitation card.</p>
+            </>) : (<>
+              <Field label="Small line above the title"><input className={inputCls} maxLength={60} {...cz("czIntro")} /></Field>
+              <Field label="Title"><input className={inputCls} maxLength={60} {...cz("czTitle")} /></Field>
+              <Field label="Details button"><input className={inputCls} maxLength={20} {...cz("czDetailsTitle")} /></Field>
+            </>)}
           </Section>
 
           <Section n={23} mobileHidden={step !== 2} title="3 · Invitation card">
+            {template === "christmas-brown-door" && (<>
+              <Field label="Small line above the title"><input className={inputCls} maxLength={60} {...cz("czIntro")} /></Field>
+              <Field label="Title"><input className={inputCls} maxLength={60} {...cz("czTitle")} /></Field>
+            </>)}
             <Field label="Dinner is hosted by (the hosts' name)"><input className={inputCls} maxLength={40} autoComplete="off" placeholder="The Martins" value={draft.couple.first} onChange={(e) => set("couple", { ...draft.couple, first: e.target.value })} /></Field>
             <div className="ui-two">
               <Field label="Date"><DateInput order={dateOrder} value={draft.event.date} onChange={(date) => set("event", { ...draft.event, date })} /></Field>
