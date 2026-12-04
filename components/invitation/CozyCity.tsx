@@ -107,8 +107,19 @@ export function CozyCity({ content, rsvpSlug, calendarHref, fill = true, startOp
     window.addEventListener("pi-sound", on);
     return () => window.removeEventListener("pi-sound", on);
   }, []);
+  // Christmas Brown Door on a computer or a wide tablet: the framed screen is a real tablet screen (768 x 1024, as in "Preview animation"),
+  // scaled down to fit the window, so the room and the card are laid out there exactly as on the tablet
+  const screenEl = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = screenEl.current;
+    if (!fill || variant !== "browndoor" || !el) return;
+    const fit = () => { el.style.zoom = window.innerWidth >= 820 ? String(Math.min(1, (window.innerHeight - 48) / 1052, (window.innerWidth - 32) / 796)) : ""; };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [fill, variant]);
   const view = (
-    <div className={`gx-screen gx-${variant}`}>
+    <div ref={screenEl} className={`gx-screen gx-${variant}`}>
       {!open ? (
         <div className="gx-page">{variant === "browndoor" ? <BrownDoorCover onOpen={() => setOpen(true)} onTap={startMusic} quiet={music === "off"} hint={czText(content.texts as unknown as Record<string, string>, "czCoverHint", "Tap the door")} /> : variant === "door" ? <DoorCover onOpen={() => setOpen(true)} onTap={startMusic} hint={czText(content.texts as unknown as Record<string, string>, "czCoverHint", "Tap the door")} /> : <GiftCover img={variant === "paris" ? "/templates/christmas-paris/v1/gift.webp" : variant === "newyork" ? `${NYIMG}/gift.webp` : variant === "chicago" ? `${CHIMG}/gift.webp` : `${IMG}/gift.webp`} bell={variant === "paris" ? "/templates/christmas-paris/v1/medal.webp" : variant === "newyork" ? `${NYIMG}/bell.webp` : variant === "chicago" ? `${CHIMG}/bell.webp` : `${IMG}/bell.webp`} onOpen={() => setOpen(true)} onTap={startMusic} starDots={variant === "paris"} jingle={variant === "newyork" || variant === "chicago"} top={czText(content.texts as unknown as Record<string, string>, "czCoverTop")} title={czText(content.texts as unknown as Record<string, string>, "czCoverTitle", variant === "paris" || variant === "newyork" || variant === "chicago" ? "a Christmas Invitation" : undefined)} hint={czText(content.texts as unknown as Record<string, string>, "czCoverHint")} />}</div>
       ) : (

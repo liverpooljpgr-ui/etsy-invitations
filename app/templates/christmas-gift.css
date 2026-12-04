@@ -1822,9 +1822,9 @@ body:has(.rsvp-bg) .gx-stage:has(.gx-door) .gx-music { display:grid; }
   .br-pic-t { --w:max(100cqw, 75cqh); --t:0px; width:var(--w); left:calc(-1 * min(var(--w) - 100cqw, var(--w) * .04)); top:0; }
 }
 /* the words at the top of the wall, under the music button */
-.br-find { position:absolute; z-index:3; left:50%; translate:-50% 0; top:calc(env(safe-area-inset-top, 0px) + 66px); width:86cqw; margin:0; text-align:center; text-wrap:balance; font-family:"ActionIs", var(--font-lora), serif; font-size:min(12cqw, 6.2cqh); line-height:1.14; color:#fbeed2; text-shadow:0 .07em 0 #3b231c, 0 0 .5em rgba(15,30,18,.75); pointer-events:none; animation:gx-rise .8s cubic-bezier(.2,.7,.3,1) .5s backwards; }
-@container (min-aspect-ratio: 11 / 20) and (max-width: 559px) { .br-find { top:calc(env(safe-area-inset-top, 0px) + 18px); width:calc(100cqw - 124px); font-size:min(7.5cqw, 4.4cqh); } }
-@container (min-aspect-ratio: 3 / 5) and (min-width: 560px) { .br-find { top:calc(env(safe-area-inset-top, 0px) + 50px); width:min(66cqw, calc(100cqw - 150px)); font-size:min(6.3cqw, 5.2cqh); } }
+.br-find { position:absolute; z-index:3; right:3cqw; top:calc(env(safe-area-inset-top, 0px) + 80px); width:54cqw; margin:0; text-align:center; text-wrap:balance; font-family:"ActionIs", var(--font-lora), serif; font-size:min(11cqw, 5.6cqh); line-height:1.14; color:#fbeed2; text-shadow:0 .07em 0 #3b231c, 0 0 .5em rgba(15,30,18,.75); pointer-events:none; animation:gx-rise .8s cubic-bezier(.2,.7,.3,1) .5s backwards; }
+@container (min-aspect-ratio: 11 / 20) and (max-width: 559px) { .br-find { top:calc(env(safe-area-inset-top, 0px) + 18px); right:62px; width:46cqw; font-size:min(8cqw, 4.9cqh); } }
+@container (min-aspect-ratio: 3 / 5) and (min-width: 560px) { .br-find { left:50%; right:auto; translate:-50% 0; top:calc(env(safe-area-inset-top, 0px) + 50px); width:min(66cqw, calc(100cqw - 150px)); font-size:min(6.3cqw, 5.2cqh); } }
 /* the tree's lights: warm little lamps that twinkle, the star glowing bigger */
 .br-lights { position:absolute; inset:0; pointer-events:none; }
 .br-lights i { position:absolute; width:5.2%; aspect-ratio:1; translate:-50% -50%; border-radius:50%; mix-blend-mode:screen; background:radial-gradient(closest-side, #fffbe8 0 13%, rgba(255,214,110,.85) 24%, rgba(255,180,70,.32) 54%, rgba(255,170,60,0)); animation:br-twinkle ease-in-out infinite alternate; }
@@ -1863,8 +1863,8 @@ body:has(.rsvp-bg) .gx-stage:has(.gx-door) .gx-music { display:grid; }
 .br-disc, .br-arm, .br-flame { z-index:2; }
 .dw.br[data-cardonly] .br-find { visibility:hidden; }
 /* the phone's room from a step back: more wallpaper above and floor below the original picture (a canvas 1125 x 2620); the room keeps its whole width */
-.br-pic-p { --w:max(100cqw, 42.94cqh); --t:max(100cqh - var(--w) * 1.76, min(26px, 100cqh - var(--w) * 1.6)); width:var(--w); left:calc((100cqw - var(--w)) / 2); top:var(--t); }
-@container (min-aspect-ratio: 11 / 20) and (max-width: 559px) { .br-pic-p { --t:max(100cqh - var(--w) * 1.76, min(44px, 100cqh - var(--w) * 1.56)); } }
+.br-pic-p { --w:max(100cqw, 42.94cqh); --t:max(100cqh - var(--w) * 1.911, 16px - var(--w) * .229); width:var(--w); left:calc((100cqw - var(--w)) / 2); top:var(--t); }
+/* the words on the wall: on a phone to the right of the tree */
 .br-pic-p .br-img { top:-30%; height:143%; }
 .dw.br { background:#364b38; }
 /* the record turns about the middle of its yellow label */
@@ -1951,3 +1951,6 @@ body:has(.rsvp-bg) .gx-stage:has(.gx-door) .gx-music { display:grid; }
 .gx-still *, .gx-still *::before, .gx-still *::after { animation:none !important; transition:none !important; }
 .gx-still .br-zzz i { opacity:.95; }
 .gx-still .br-zzz i:nth-child(1) { translate:0 0; scale:.6; } .gx-still .br-zzz i:nth-child(2) { translate:.45em -.8em; scale:.75; } .gx-still .br-zzz i:nth-child(3) { translate:.95em -1.65em; scale:.9; } .gx-still .br-zzz i:nth-child(4) { translate:1.45em -2.6em; scale:1.05; } .gx-still .br-zzz i:nth-child(5) { display:none; }
+
+/* Christmas Brown Door on a computer: the frame holds a whole 768 x 1024 tablet screen (plus its 14px rim); CozyCity scales it to the window */
+@media (min-width: 820px) { .gx-stage .gx-screen.gx-browndoor { width:796px; height:1052px; } }
