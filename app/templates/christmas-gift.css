@@ -1894,18 +1894,18 @@ body:has(.rsvp-bg) .gx-stage:has(.gx-door) .gx-music { display:grid; }
 .bf-body { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; font-family:var(--font-lora), Georgia, serif; }
 .bf-body p { margin:0; }
 .bf-tree { display:block; width:70px; height:auto; margin:0 0 6px; }
-.bf-body .bf-intro { font-weight:700; font-size:12px; line-height:1.4; letter-spacing:.17em; text-transform:uppercase; color:#8c2a1f; text-wrap:balance; }
+.bf-body .bf-intro { font-weight:700; font-size:14px; line-height:1.4; letter-spacing:.17em; text-transform:uppercase; color:#8c2a1f; text-wrap:balance; }
 .bf-body .bf-title { margin-top:8px; font-family:"ActionIs", var(--font-lora), serif; font-size:45px; line-height:1.02; color:#c22f26; text-shadow:2px 2px 0 #f0a23c, 4px 4px 0 rgba(122,36,24,.28); text-wrap:balance; }
-.bf-body .bf-when { margin-top:20px; font-weight:700; font-size:13px; line-height:1.4; letter-spacing:.05em; text-transform:uppercase; }
+.bf-body .bf-when { margin-top:20px; font-weight:700; font-size:15px; line-height:1.4; letter-spacing:.05em; text-transform:uppercase; }
 .bf-when span { color:#c22f26; padding:0 2px; }
-.bf-body .bf-host { margin-top:18px; font-weight:700; font-size:14px; color:#2f6b46; }
-.bf-body .bf-place { margin-top:9px; font-weight:600; font-size:14px; line-height:1.3; }
-.bf-body .bf-addr { font-size:12.5px; line-height:1.35; text-wrap:balance; }
-.bf-map { margin-top:9px; font-weight:700; font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:#2f6b46; text-decoration:underline; text-underline-offset:4px; }
+.bf-body .bf-host { margin-top:18px; font-weight:700; font-size:16px; color:#2f6b46; }
+.bf-body .bf-place { margin-top:9px; font-weight:600; font-size:16px; line-height:1.3; }
+.bf-body .bf-addr { font-size:14.5px; line-height:1.35; text-wrap:balance; }
+.bf-map { margin-top:9px; font-weight:700; font-size:12.5px; letter-spacing:.16em; text-transform:uppercase; color:#2f6b46; text-decoration:underline; text-underline-offset:4px; }
 .bf-block { margin-top:19px; }
-.bf-body .bf-label { font-family:"ActionIs", var(--font-lora), serif; font-size:19px; line-height:1.15; color:#c22f26; }
-.bf-body .bf-para { margin-top:4px; font-size:12.5px; line-height:1.38; text-wrap:balance; }
-.bf-body .bf-by { margin-top:20px; font-weight:700; font-size:12.5px; color:#2f6b46; }
+.bf-body .bf-label { font-family:"ActionIs", var(--font-lora), serif; font-size:21px; line-height:1.15; color:#c22f26; }
+.bf-body .bf-para { margin-top:4px; font-size:14.5px; line-height:1.38; text-wrap:balance; }
+.bf-body .bf-by { margin-top:20px; font-weight:700; font-size:14.5px; color:#2f6b46; }
 .bf-body .dw-c-reply-btn { margin:15px 0 0; padding:0; }
 .bf-body .dw-btn { background:#c22f26; box-shadow:0 3px 0 #7a1f18, 0 8px 18px rgba(80,25,15,.3); }
 .bf-body .dw-c-sent { margin-top:10px; font-size:13px; line-height:1.45; }
@@ -1923,11 +1923,11 @@ body:has(.rsvp-bg) .gx-stage:has(.gx-door) .gx-music { display:grid; }
   .bf-gold { right:38px; top:20%; width:36px; } .bf-onion { right:24px; top:37%; width:58px; } .bf-teal { right:38px; top:55%; width:37px; } .bf-bell { right:30px; top:72%; width:46px; }
   .bf-holly { left:98px; top:98px; width:100px; } .bf-bird { right:98px; top:106px; width:88px; }
   .bf-tree { width:100px; margin-bottom:8px; }
-  .bf-body .bf-intro { font-size:15px; } .bf-body .bf-title { font-size:66px; text-shadow:3px 3px 0 #f0a23c, 6px 6px 0 rgba(122,36,24,.28); }
+  .bf-body .bf-intro { font-size:17px; } .bf-body .bf-title { font-size:66px; text-shadow:3px 3px 0 #f0a23c, 6px 6px 0 rgba(122,36,24,.28); }
   .bf-body .bf-title { margin-top:12px; }
-  .bf-body .bf-when { margin-top:28px; font-size:17px; } .bf-body .bf-host { font-size:18px; } .bf-body .bf-place { font-size:18px; } .bf-body .bf-addr { font-size:15px; } .bf-map { font-size:12.5px; }
+  .bf-body .bf-when { margin-top:28px; font-size:19px; } .bf-body .bf-host { font-size:20px; } .bf-body .bf-place { font-size:20px; } .bf-body .bf-addr { font-size:17px; } .bf-map { font-size:14.5px; }
   .bf-body .bf-host { margin-top:24px; } .bf-body .bf-place { margin-top:12px; } .bf-body .bf-addr { margin-top:3px; } .bf-map { margin-top:12px; }
-  .bf-block { margin-top:26px; } .bf-body .bf-label { font-size:25px; } .bf-body .bf-para { font-size:15px; } .bf-body .bf-by { margin-top:28px; font-size:15px; } .bf-body .dw-c-reply-btn { margin-top:20px; } .bf-body .dw-c-sent { font-size:15px; }
+  .bf-block { margin-top:26px; } .bf-body .bf-label { font-size:27px; } .bf-body .bf-para { font-size:17px; } .bf-body .bf-by { margin-top:28px; font-size:17px; } .bf-body .dw-c-reply-btn { margin-top:20px; } .bf-body .dw-c-sent { font-size:15px; }
 }
 @media (prefers-reduced-motion: reduce) { .bf-bulb { animation:none !important; } }
 
@@ -1981,7 +1981,18 @@ body:has(.rsvp-bg) .gx-stage:has(.gx-door) .gx-music { display:grid; }
 /* the invitation card of Christmas Brown Door on a phone: less wall round it (DoorCover's fit gives it the width) */
 @container (max-aspect-ratio: 3 / 5) or (max-width: 559px) { .dw.br .dw-card-bg { padding:calc(env(safe-area-inset-top, 0px) + max(16px, 2.5cqh)) 3.5cqw calc(env(safe-area-inset-bottom, 0px) + max(16px, 2.5cqh)); } .dw.br .dw-flip > .dw-card { max-width:none; } }
 
-@container (max-aspect-ratio: 3 / 5) or (max-width: 559px) { .dw.br .bf-body .bf-addr, .dw.br .bf-body .bf-para { max-width:250px; } }
+@container (max-aspect-ratio: 3 / 5) or (max-width: 559px) { .dw.br .bf-body .bf-addr, .dw.br .bf-body .bf-para { max-width:272px; } }
 
 /* the reply on a phone's wide card: the fields stand in a narrower column in the middle of it, with air at the sides */
 @container (max-aspect-ratio: 3 / 5) or (max-width: 559px) { .dw.br .dw-flip > .dw-card.dw-back:not(:has(.rsvp-thanks)) { justify-content:center; padding-left:58px; padding-right:58px; } }
+
+/* "Will you join us?": 4px bigger, 30px of air under it */
+.dw.br .dw-flip > .dw-card.dw-back:not(:has(.rsvp-thanks)) .rsvp-sheet-title { font-size:31px; margin-bottom:30px; }
+@container ((max-aspect-ratio: 3 / 5) or (max-width: 559px)) and (max-height: 720px) { .dw.br .dw-flip > .dw-card.dw-back:not(:has(.rsvp-thanks)) .rsvp-sheet-title { font-size:28px; } }
+
+/* "Send my reply" is the very size of "Reply now" (on a tablet the back of the card is enlarged 1.32 times, so its numbers are smaller) */
+.dw.br .dw-flip > .dw-card.dw-back .rsvp-send { box-sizing:border-box; width:160px; min-width:0; height:45px; padding:0; font-size:13px; letter-spacing:.1em; white-space:nowrap; }
+@container (min-aspect-ratio: 3 / 5) and (min-width: 560px) { .dw.br .dw-flip > .dw-card.dw-back .rsvp-send { width:157px; height:42.5px; font-size:11.4px; } }
+/* 20px of air over it */
+.dw.br .dw-flip > .dw-card.dw-back .rsvp-send { margin-top:20px; }
+@container (min-aspect-ratio: 3 / 5) and (min-width: 560px) { .dw.br .dw-flip > .dw-card.dw-back .rsvp-send { margin-top:15px; } }
