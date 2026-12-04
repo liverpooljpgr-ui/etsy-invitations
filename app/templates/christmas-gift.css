@@ -1982,3 +1982,6 @@ body:has(.rsvp-bg) .gx-stage:has(.gx-door) .gx-music { display:grid; }
 @container (max-aspect-ratio: 3 / 5) or (max-width: 559px) { .dw.br .dw-card-bg { padding:calc(env(safe-area-inset-top, 0px) + max(16px, 2.5cqh)) 3.5cqw calc(env(safe-area-inset-bottom, 0px) + max(16px, 2.5cqh)); } .dw.br .dw-flip > .dw-card { max-width:none; } }
 
 @container (max-aspect-ratio: 3 / 5) or (max-width: 559px) { .dw.br .bf-body .bf-addr, .dw.br .bf-body .bf-para { max-width:250px; } }
+
+/* the reply on a phone's wide card: the fields stand in a narrower column in the middle of it, with air at the sides */
+@container (max-aspect-ratio: 3 / 5) or (max-width: 559px) { .dw.br .dw-flip > .dw-card.dw-back:not(:has(.rsvp-thanks)) { justify-content:center; padding-left:58px; padding-right:58px; } }
