@@ -1,6 +1,7 @@
 "use client";
 
 import type { Content } from "@/lib/content/schema";
+import { defaultSong } from "@/lib/music-library";
 import { BrownDoorCover } from "./BrownDoorCover";
 import { DoorCover, DoorWindow } from "./DoorCover";
 import { GiftCover } from "./GiftCover";
@@ -76,13 +77,14 @@ export function CozyCity({ content, rsvpSlug, calendarHref, fill = true, startOp
   useEffect(() => { if (screen) setOpen(screen !== "cover"); }, [screen]);
   // the host's music (one of the Christmas songs or their own MP3): browsers allow sound only after a tap, so it starts with the tap on the present
   const audio = useRef<HTMLAudioElement | null>(null);
+  const song = content.music ?? defaultSong(variant === "browndoor" ? "christmas-brown-door" : undefined); // none chosen: the design's own, if it has one
   // the music button is always on the guest's screen when the invitation has music (from the cover on): before the tap it shows "on"
   // (the music will start with the tap on the present); turned off then, the music does not start at all
-  const [music, setMusic] = useState<"none" | "on" | "off">(fill && content.music ? "on" : "none");
+  const [music, setMusic] = useState<"none" | "on" | "off">(fill && song ? "on" : "none");
   const mutedRef = useRef(false);
   const startMusic = () => {
-    if (!fill || !content.music || audio.current) return; // a guest's page only (not the editor's preview)
-    const a = new Audio(content.music.url);
+    if (!fill || !song || audio.current) return; // a guest's page only (not the editor's preview)
+    const a = new Audio(song.url);
     a.loop = true; a.volume = 0.6;
     a.addEventListener("error", () => { audio.current = null; setMusic("none"); });
     audio.current = a;
@@ -95,8 +97,8 @@ export function CozyCity({ content, rsvpSlug, calendarHref, fill = true, startOp
       // before the present is tapped: "off" means the music will not start; "on" again starts it right away (this tap lets the browser play)
       if (!mutedRef.current) { mutedRef.current = true; setMusic("off"); return; }
       mutedRef.current = false;
-      if (!content.music) return;
-      const b = new Audio(content.music.url); b.loop = true; b.volume = 0.6; audio.current = b;
+      if (!song) return;
+      const b = new Audio(song.url); b.loop = true; b.volume = 0.6; audio.current = b;
       b.play().then(() => setMusic("on")).catch(() => setMusic("off"));
       return;
     } if (a.paused) a.play().then(() => setMusic("on")).catch(() => setMusic("off")); else { a.pause(); setMusic("off"); } };
@@ -121,7 +123,7 @@ export function CozyCity({ content, rsvpSlug, calendarHref, fill = true, startOp
   const view = (
     <div ref={screenEl} className={`gx-screen gx-${variant}`}>
       {!open ? (
-        <div className="gx-page">{variant === "browndoor" ? <BrownDoorCover onOpen={() => setOpen(true)} onTap={startMusic} quiet={music === "off"} hint={czText(content.texts as unknown as Record<string, string>, "czCoverHint", "Tap the door")} /> : variant === "door" ? <DoorCover onOpen={() => setOpen(true)} onTap={startMusic} hint={czText(content.texts as unknown as Record<string, string>, "czCoverHint", "Tap the door")} /> : <GiftCover img={variant === "paris" ? "/templates/christmas-paris/v1/gift.webp" : variant === "newyork" ? `${NYIMG}/gift.webp` : variant === "chicago" ? `${CHIMG}/gift.webp` : `${IMG}/gift.webp`} bell={variant === "paris" ? "/templates/christmas-paris/v1/medal.webp" : variant === "newyork" ? `${NYIMG}/bell.webp` : variant === "chicago" ? `${CHIMG}/bell.webp` : `${IMG}/bell.webp`} onOpen={() => setOpen(true)} onTap={startMusic} starDots={variant === "paris"} jingle={variant === "newyork" || variant === "chicago"} top={czText(content.texts as unknown as Record<string, string>, "czCoverTop")} title={czText(content.texts as unknown as Record<string, string>, "czCoverTitle", variant === "paris" || variant === "newyork" || variant === "chicago" ? "a Christmas Invitation" : undefined)} hint={czText(content.texts as unknown as Record<string, string>, "czCoverHint")} />}</div>
+        <div className="gx-page">{variant === "browndoor" ? <BrownDoorCover onOpen={() => setOpen(true)} onTap={startMusic} quiet={music === "off"} silent={!fill} hint={czText(content.texts as unknown as Record<string, string>, "czCoverHint", "Tap the door")} /> : variant === "door" ? <DoorCover onOpen={() => setOpen(true)} onTap={startMusic} hint={czText(content.texts as unknown as Record<string, string>, "czCoverHint", "Tap the door")} /> : <GiftCover img={variant === "paris" ? "/templates/christmas-paris/v1/gift.webp" : variant === "newyork" ? `${NYIMG}/gift.webp` : variant === "chicago" ? `${CHIMG}/gift.webp` : `${IMG}/gift.webp`} bell={variant === "paris" ? "/templates/christmas-paris/v1/medal.webp" : variant === "newyork" ? `${NYIMG}/bell.webp` : variant === "chicago" ? `${CHIMG}/bell.webp` : `${IMG}/bell.webp`} onOpen={() => setOpen(true)} onTap={startMusic} starDots={variant === "paris"} jingle={variant === "newyork" || variant === "chicago"} top={czText(content.texts as unknown as Record<string, string>, "czCoverTop")} title={czText(content.texts as unknown as Record<string, string>, "czCoverTitle", variant === "paris" || variant === "newyork" || variant === "chicago" ? "a Christmas Invitation" : undefined)} hint={czText(content.texts as unknown as Record<string, string>, "czCoverHint")} />}</div>
       ) : (
         <div className="gx-page gx-in">
           {variant === "door" || variant === "browndoor" ? <DoorWindow room={variant === "browndoor"} cardOnly={screen === "reply" || screen === "thanks" || screen === "rsvp"} thanksPreview={screen === "thanks"} rsvpPreview={screen === "rsvp"} thanksText={{ yes: czText(content.texts as unknown as Record<string, string>, "czThanks"), no: czText(content.texts as unknown as Record<string, string>, "czThanksNo") }} phone={czText(content.texts as unknown as Record<string, string>, "czPhone")} text={{ ...cozyCityText(content), directions: czText(content.texts as unknown as Record<string, string>, "czDirections", "Get location") }} blocks={[{ label: content.texts.detailsExtraTitle, text: content.texts.detailsExtraText }, { label: content.texts.detailsDressCode || "Dress code", text: content.dressCode.note }].map((b) => ({ label: (b.label ?? "").trim(), text: (b.text ?? "").trim() })).filter((b) => b.text)} calendarHref={calendarHref} card={screen ? screen !== "street" : undefined} rsvp={{ slug: rsvpSlug, deadline: content.rsvp.deadline, maxParty: content.rsvp.maxParty, email: content.rsvp.email, labels: { food: content.texts.rsvpFoodLabel } }} /> : <GiftStreet variant={variant === "chicago" ? "amsterdam" : variant} text={cozyCityText(content)} calendarHref={calendarHref} page={screen && screen !== "cover" ? PAGE_OF[screen] : undefined} rsvp={{ slug: rsvpSlug, deadline: content.rsvp.deadline, maxParty: content.rsvp.maxParty, email: content.rsvp.email, labels: { food: content.texts.rsvpFoodLabel } }} />}

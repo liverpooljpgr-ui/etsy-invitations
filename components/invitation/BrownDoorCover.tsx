@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { knock } from "./DoorCover";
+import { winterEvening } from "./winter-sounds";
 
 const BIMG = "/templates/christmas-brown-door/v1";
 /** the little lights in the garland over the door, in percent of the picture (the phone's 1125 x 2000, the tablet's 1500 x 2000) */
@@ -22,7 +23,7 @@ function jingle(ac: AudioContext, elapsed = 0) {
     [2093, 3136, 4186].forEach((f, k) => {
       const o = ac.createOscillator(), g = ac.createGain();
       o.type = "sine"; o.frequency.value = f * (1 + (i % 2) * 0.012);
-      g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime((0.036 - k * 0.009) * force, at + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.32);
+      g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime((0.026 - k * 0.0065) * force, at + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.32);
       o.connect(g).connect(ac.destination); o.start(at); o.stop(at + 0.34);
     });
   });
@@ -31,27 +32,49 @@ function jingle(ac: AudioContext, elapsed = 0) {
 /**
  * Christmas Brown Door, the cover: an arched double door at night filling the screen. Snow falls; the lights in the garland twinkle,
  * the gas lamp on the step and the tall windows beside the door glow; a red bow with a little bell hangs at the top of the garland,
- * stirring in the wind, and now and then the bell swings and rings softly (a browser lets it be heard once the guest has touched the page).
+ * stirring in the wind, and now and then the bell swings and rings softly. The evening is heard too: a light wind and steps in the snow.
+ * A browser lets sound start only after a touch, so until then a small button offers it (a touch on the door itself opens the door).
  * "Tap the door": two knocks, both leaves swing into the house, warm light, the view moves in, and `onOpen` is called.
  */
-export function BrownDoorCover({ onOpen, onTap, hint = "Tap the door", quiet = false }: { onOpen?: () => void; onTap?: () => void; hint?: string; quiet?: boolean }) {
+export function BrownDoorCover({ onOpen, onTap, hint = "Tap the door", quiet = false, silent = false }: { onOpen?: () => void; onTap?: () => void; hint?: string; quiet?: boolean; /** a picture only (the editor's preview): no sound and no sound button */ silent?: boolean }) {
   const [phase, setPhase] = useState<"idle" | "open" | "gone">("idle");
   const [ring, setRing] = useState(false);
   const done = useRef(false);
   const ac = useRef<AudioContext | null>(null);
   const quietNow = useRef(quiet);
   quietNow.current = quiet;
+  const [heard, setHeard] = useState(false); // the sound is running
+  const wake = useRef(() => {});
   useEffect(() => {
-    const wake = () => {
+    if (silent) return;
+    wake.current = () => {
       try {
         const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-        ac.current ??= new AC();
-        void ac.current.resume();
+        if (!ac.current) {
+          const made = new AC();
+          made.onstatechange = () => setHeard(made.state === "running");
+          ac.current = made;
+        }
+        const c = ac.current;
+        void c.resume().then(() => setHeard(c.state === "running")).catch(() => {});
+        setHeard(c.state === "running");
       } catch { /* no sound on this browser: the bell still swings */ }
     };
-    window.addEventListener("pointerdown", wake);
-    return () => { window.removeEventListener("pointerdown", wake); void ac.current?.close().catch(() => {}); ac.current = null; };
-  }, []);
+    const touch = () => wake.current();
+    const away = () => { if (document.hidden) void ac.current?.suspend(); else void ac.current?.resume(); };
+    wake.current(); // some browsers allow it at once
+    window.addEventListener("pointerdown", touch);
+    document.addEventListener("visibilitychange", away);
+    return () => { window.removeEventListener("pointerdown", touch); document.removeEventListener("visibilitychange", away); void ac.current?.close().catch(() => {}); ac.current = null; };
+  }, [silent]);
+  // the wind and the steps: while the closed door is on the screen and the sound is not switched off; they die away as the door opens
+  const evening = useRef<((fade?: number) => void) | null>(null);
+  useEffect(() => {
+    const muted = quiet || silent || (window as Window & { __piSoundOff?: boolean }).__piSoundOff;
+    if (phase === "idle" && heard && !muted && ac.current) evening.current ??= winterEvening(ac.current);
+    else { evening.current?.(phase === "open" ? 2.4 : 0.4); evening.current = null; }
+  }, [phase, heard, quiet, silent]);
+  useEffect(() => () => { evening.current?.(0.1); evening.current = null; }, []);
   useEffect(() => {
     if (phase !== "idle") return;
     let off: ReturnType<typeof setTimeout>;
@@ -107,6 +130,7 @@ export function BrownDoorCover({ onOpen, onTap, hint = "Tap the door", quiet = f
         {Array.from({ length: 42 }, (_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `-${(i * 1.7) % 9}s`, animationDuration: `${7 + (i % 5)}s`, width: `${3 + (i % 3)}px`, height: `${3 + (i % 3)}px` }} />)}
       </span>
       {hint && <p className="dc-hint">{hint}</p>}
+      {!silent && !quiet && !heard && phase === "idle" && <button type="button" className="bd-hear" onClick={() => wake.current()}>♪ Hear the winter evening</button>}
       <span className="dc-flash" aria-hidden="true" />
     </div>
   );

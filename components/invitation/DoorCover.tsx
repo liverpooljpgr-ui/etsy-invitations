@@ -133,12 +133,23 @@ export function DoorWindow({ text, rsvp, calendarHref, card: cardProp, blocks = 
     const r = root.current, fl = flipEl.current;
     if (!r || !fl) return;
     const fit = () => {
-      fl.style.zoom = "1"; fl.setAttribute("data-fit", "");
+      fl.style.zoom = "1"; fl.style.width = ""; fl.setAttribute("data-fit", "");
       const faces = Array.from(fl.children) as HTMLElement[];
-      const nat = Math.max(...faces.map((f) => f.scrollHeight));
+      const natural = () => Math.max(...faces.map((f) => f.scrollHeight));
+      const nat = natural();
       const base = r.clientWidth < 560 || r.clientWidth < r.clientHeight * 0.6 ? 342 : room ? 600 : 430; // the card's design width: a phone-shaped screen / a tablet-shaped one
       // some wall is left all round the card (6% of the width at the sides, 6% of the height above and below, at least 28 px: the same as the stylesheet)
       const z = Math.min(1, (r.clientHeight - 2 * Math.max(28, r.clientHeight * 0.06)) / nat, (r.clientWidth - 2 * r.clientWidth * 0.06) / base);
+      if (room && base === 342) {
+        // Christmas Brown Door on a phone: a wider card, nearly the whole screen across; on a short screen it is drawn wider still, so that
+        // scaled down to the height it keeps that width
+        const avail = r.clientHeight - 2 * Math.max(16, r.clientHeight * 0.025), across = r.clientWidth * 0.93;
+        fl.style.width = "366px";
+        const wide = Math.min(450, Math.max(366, across / Math.min(1, avail / natural())));
+        fl.style.width = `${wide}px`;
+        fl.style.zoom = String(Math.max(0.5, Math.min(1, avail / natural(), across / wide)));
+        return;
+      }
       fl.style.zoom = String(Math.max(0.5, z));
     };
     fit();

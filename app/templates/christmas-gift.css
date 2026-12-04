@@ -1834,8 +1834,9 @@ body:has(.rsvp-bg) .gx-stage:has(.gx-door) .gx-music { display:grid; }
 .br-pic-t .br-lights i { width:3.6%; } .br-pic-t .br-lights i.br-star { width:11%; }
 @keyframes br-twinkle { from { opacity:.25; scale:.72; } to { opacity:1; scale:1.12; } }
 /* the cat asleep on the sofa: her back rises and sinks with her breath, her paws stay where they are */
-.br-cat { position:absolute; z-index:2; display:block; pointer-events:none; filter:drop-shadow(0 4px 3px rgba(20,30,25,.4)); }
-.br-cat img { display:block; width:100%; transform-origin:50% 94%; animation:br-breathe 3.8s ease-in-out infinite; }
+.br-cat { position:absolute; z-index:2; display:block; margin:0; padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; filter:drop-shadow(0 4px 3px rgba(20,30,25,.4)); }
+.br-breath { position:relative; display:block; transform-origin:50% 94%; animation:br-breathe 3.8s ease-in-out infinite; }
+.br-breath img { display:block; width:100%; }
 @keyframes br-breathe { 0%, 100% { transform:scale(1, 1); } 45% { transform:scale(1.014, 1.055); } 55% { transform:scale(1.014, 1.055); } }
 .br-pic-p .br-cat { left:0.978%; top:62.6%; width:28.267%; } .br-pic-t .br-cat { left:19.133%; top:63%; width:19.333%; }
 /* the sleeping cat's z z z: one after another they leave her head, grow and drift away */
@@ -1859,7 +1860,7 @@ body:has(.rsvp-bg) .gx-stage:has(.gx-door) .gx-music { display:grid; }
 .br-fly i { position:absolute; display:block; opacity:0; background:radial-gradient(closest-side, #fff 0 16%, #ffe49a 42%, rgba(255,215,110,0)); clip-path:polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%); }
 @keyframes br-spark { 0%, 100% { scale:0; rotate:0deg; opacity:0; } 50% { scale:1; rotate:45deg; opacity:1; } }
 .br-pic-p .br-env { left:30.933%; top:60.8%; width:16.533%; } .br-pic-t .br-env { left:41.333%; top:58.6%; width:11.133%; }
-@media (prefers-reduced-motion: reduce) { .br-lights i, .br-cat img, .br-env img, .br-spark, .br-zzz i { animation:none !important; } }
+@media (prefers-reduced-motion: reduce) { .br-lights i, .br-breath, .br-env img, .br-spark, .br-zzz i { animation:none !important; } }
 .br-disc, .br-arm, .br-flame { z-index:2; }
 .dw.br[data-cardonly] .br-find { visibility:hidden; }
 /* the phone's room from a step back: more wallpaper above and floor below the original picture (a canvas 1125 x 2620); the room keeps its whole width */
@@ -1954,3 +1955,30 @@ body:has(.rsvp-bg) .gx-stage:has(.gx-door) .gx-music { display:grid; }
 
 /* Christmas Brown Door on a computer: the frame holds a whole 768 x 1024 tablet screen (plus its 14px rim); CozyCity scales it to the window */
 @media (min-width: 820px) { .gx-stage .gx-screen.gx-browndoor { width:796px; height:1052px; } }
+
+/* the cover's sound button, shown until the browser lets the evening be heard */
+.bd-hear { position:absolute; z-index:20; left:50%; translate:-50% 0; bottom:calc(env(safe-area-inset-bottom, 0px) + 22px); padding:11px 20px; border:1px solid rgba(255,236,200,.55); border-radius:999px; background:rgba(28,22,24,.62); backdrop-filter:blur(4px); color:#ffefd2; font-family:var(--font-lora), Georgia, serif; font-size:12px; letter-spacing:.14em; text-transform:uppercase; white-space:nowrap; cursor:pointer; box-shadow:0 8px 20px rgba(0,0,0,.35); animation:bd-hear 2.6s ease-in-out infinite alternate; }
+@keyframes bd-hear { from { box-shadow:0 8px 20px rgba(0,0,0,.35); } to { box-shadow:0 8px 20px rgba(0,0,0,.35), 0 0 14px 3px rgba(255,214,140,.45); } }
+
+/* tapped, the cat wakes for a moment: her z z z stop, the lids part slowly and the eyes look out; then they close and she snores again */
+.br-eyes { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
+.br-fur { opacity:0; transition:opacity .15s linear .95s; }
+.br-eye { transform:scaleY(0); opacity:0; transition:transform .9s cubic-bezier(.45,0,.55,1), opacity .1s linear .9s; }
+.br-room[data-awake] .br-fur { opacity:1; transition:opacity .35s ease; }
+.br-room[data-awake] .br-eye { transform:scaleY(1); opacity:1; transition:transform 1.15s cubic-bezier(.45,0,.4,1) .15s, opacity .1s linear .15s; }
+.br-zzz { transition:opacity .6s ease 1s; }
+.br-room[data-awake] .br-zzz { opacity:0; transition:opacity .25s ease; }
+/* the floor lamp: a tap on its shade switches the light */
+.br-switch { position:absolute; z-index:3; margin:0; padding:0; border:0; border-radius:50%; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.br-shine, .br-beam { position:absolute; z-index:2; pointer-events:none; opacity:0; mix-blend-mode:screen; transition:opacity .35s ease; }
+.br-shine { aspect-ratio:1; translate:-50% -50%; border-radius:50%; background:radial-gradient(closest-side, rgba(255,236,180,.8), rgba(255,215,130,.38) 36%, rgba(255,200,110,.12) 70%, rgba(255,200,110,0)); }
+.br-beam { background:radial-gradient(52% 78% at 50% 18%, rgba(255,224,145,.4), rgba(255,212,122,.17) 52%, rgba(255,205,115,0) 100%); }
+.br-room[data-lamp] .br-shine, .br-room[data-lamp] .br-beam { opacity:1; }
+.br-pic-p .br-switch { left:63.5%; top:31%; width:22%; height:11.2%; } .br-pic-t .br-switch { left:68%; top:27%; width:18.5%; height:12.6%; }
+.br-pic-p .br-shine { left:74.5%; top:37.6%; width:62%; } .br-pic-t .br-shine { left:76.8%; top:34.4%; width:46%; }
+.br-pic-p .br-beam { left:52%; top:39.6%; width:42%; height:20%; } .br-pic-t .br-beam { left:60.5%; top:36.8%; width:31%; height:22%; }
+
+/* the invitation card of Christmas Brown Door on a phone: less wall round it (DoorCover's fit gives it the width) */
+@container (max-aspect-ratio: 3 / 5) or (max-width: 559px) { .dw.br .dw-card-bg { padding:calc(env(safe-area-inset-top, 0px) + max(16px, 2.5cqh)) 3.5cqw calc(env(safe-area-inset-bottom, 0px) + max(16px, 2.5cqh)); } .dw.br .dw-flip > .dw-card { max-width:none; } }
+
+@container (max-aspect-ratio: 3 / 5) or (max-width: 559px) { .dw.br .bf-body .bf-addr, .dw.br .bf-body .bf-para { max-width:250px; } }

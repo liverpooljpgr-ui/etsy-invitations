@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { songsFor, type LibrarySong } from "@/lib/music-library";
+import { defaultSong, songsFor, type LibrarySong } from "@/lib/music-library";
 
 const Play = () => (
   <svg width="14" height="16" viewBox="0 0 13 14" fill="currentColor" aria-hidden="true"><path d="M1.5 1.3v11.4a.8.8 0 0 0 1.2.7l9.2-5.7a.8.8 0 0 0 0-1.4L2.7.6a.8.8 0 0 0-1.2.7z" /></svg>
@@ -33,7 +33,7 @@ export function SongPicker({ currentUrl, onPick, template }: { currentUrl: strin
   return (
     <ul className="ui-group" style={{ listStyle: "none", margin: 0, padding: 0 }} aria-label="Songs to choose from">
       {songsFor(template).map((s, i) => {
-        const chosen = currentUrl === s.url;
+        const chosen = (currentUrl ?? defaultSong(template)?.url) === s.url; // none chosen: the design's own song is the one that plays
         return (
           <li key={s.id} style={{ display: "flex", alignItems: "center", gap: 12, padding: "8px 12px", borderTop: i ? ".5px solid var(--ui-hair)" : 0 }}>
             <button type="button" className="ui-icon-btn" onClick={() => toggle(s)} aria-label={playing === s.id ? `Pause ${s.name}` : `Play ${s.name}`}

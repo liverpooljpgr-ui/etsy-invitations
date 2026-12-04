@@ -982,7 +982,7 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
                   <audio controls preload="none" src={draft.music.url} className="ui-audio" />
                 </>
               )}
-              <p className="ui-help">Plays when your guest taps the door. Your own MP3 can be up to 4 MB; please use music you have the right to share.</p>
+              <p className="ui-help">Plays when your guest taps the door.{template === "christmas-brown-door" ? " If you choose no song, The Crooner's Christmas Serenade plays." : ""} Your own MP3 can be up to 4 MB; please use music you have the right to share.</p>
             </div>
           </Section>
 
