@@ -91,6 +91,8 @@ export function RoomScene({ words, onOpen }: { words?: string; onOpen?: () => vo
               </svg>
             </span>
           </button>
+          {/* the fruit bowl once more, over the cat: her tail goes behind it */}
+          <img className="br-bowl" src={`${RIMG}/bowl-${v}.webp`} alt="" draggable={false} />
           <span className="br-shine" aria-hidden="true" />
           <span className="br-beam" aria-hidden="true" />
           <button type="button" className="br-switch" onClick={() => { click(); setLamp((on) => !on); }} aria-label={lamp ? "Turn the lamp off" : "Turn the lamp on"} aria-pressed={lamp} />

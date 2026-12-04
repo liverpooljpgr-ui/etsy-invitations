@@ -1996,3 +1996,7 @@ body:has(.rsvp-bg) .gx-stage:has(.gx-door) .gx-music { display:grid; }
 /* 20px of air over it */
 .dw.br .dw-flip > .dw-card.dw-back .rsvp-send { margin-top:20px; }
 @container (min-aspect-ratio: 3 / 5) and (min-width: 560px) { .dw.br .dw-flip > .dw-card.dw-back .rsvp-send { margin-top:15px; } }
+
+/* the fruit bowl lies over the sleeping cat */
+.br-bowl { position:absolute; z-index:2; display:block; pointer-events:none; }
+.br-pic-p .br-bowl { left:0%; top:71.75%; width:14.044%; } .br-pic-t .br-bowl { left:9.8%; top:68.25%; width:13.4%; }
