@@ -71,6 +71,7 @@ export function demoContent(now = new Date(), template?: string): Content {
     ...(template === "christmas-amsterdam" ? christmasAmsterdamDemo(now) : {}),
     ...(template === "christmas-new-york" ? christmasAmsterdamDemo(now) : {}),
     ...(template === "green-christmas-door" ? { ...christmasAmsterdamDemo(now), music: { url: "/music/holiday-christmas-music-1.mp3", name: "Holiday Christmas Music I" } } : {}), // the same words as Christmas Amsterdam, its own song // the same words as Christmas Amsterdam
+    ...(template === "christmas-brown-door" ? { ...christmasAmsterdamDemo(now), music: { url: "/music/christmas-serenade.mp3", name: "The Crooner's Christmas Serenade" } } : {}), // the same words, its own serenade
     ...(template === "christmas-paris" ? christmasAmsterdamDemo(now) : {}), // the same words and the same song as Christmas Amsterdam
   };
 }

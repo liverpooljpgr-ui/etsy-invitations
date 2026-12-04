@@ -21,6 +21,7 @@ const BLURB: Record<string, string> = {
   "christmas-amsterdam": "An illustrated animated invitation for a Christmas party, in snowy winter blues.",
   "christmas-paris": "An illustrated animated invitation for a Christmas party, in Paris evening colours.",
   "christmas-new-york": "An illustrated animated invitation for a Christmas party, in New York at blue hour.",
+  "christmas-brown-door": "A snowy front door, then a cozy room with a Christmas tree, a sleeping cat and a hidden invitation.",
 };
 
 export const dynamic = "force-dynamic";
@@ -29,7 +30,7 @@ export const metadata: Metadata = { title: "Invitation demos", description: "Ope
 /** All designs with a link to a live demo of each: for showing customers what they get, without logging in and without any editing. */
 export default async function DemoGallery() {
   const { data } = await createAdminClient().from("templates").select("slug, name, description").eq("is_active", true).order("created_at");
-  const list = (data ?? []).filter((t) => t.slug !== "christmas-brown-door"); // its demo comes later
+  const list = data ?? [];
   const items: DemoItem[] = list.map((t) => ({ slug: t.slug, name: t.name, blurb: BLURB[t.slug] ?? t.description ?? "", href: demoPath(t.slug), topic: isPartyTemplate(t.slug) ? "christmas" : "wedding" }));
   return (
     <main className="mx-auto max-w-5xl px-5 py-12">
