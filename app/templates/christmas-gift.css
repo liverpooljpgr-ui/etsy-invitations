@@ -1946,3 +1946,8 @@ body:has(.rsvp-bg) .gx-stage:has(.gx-door) .gx-music { display:grid; }
 /* its thank-you: no baubles, so no room is left for them */
 .dw.br .dw-flip > .dw-card.dw-back:has(.rsvp-thanks) { padding-top:56px; padding-bottom:40px; }
 .dw.br .dw-back .rsvp-thanks .rsvp-sheet-title { margin-top:0; }
+
+/* the editor's still preview (Christmas Brown Door): nothing moves; the cat's z z z stand where they would float */
+.gx-still *, .gx-still *::before, .gx-still *::after { animation:none !important; transition:none !important; }
+.gx-still .br-zzz i { opacity:.95; }
+.gx-still .br-zzz i:nth-child(1) { translate:0 0; scale:.6; } .gx-still .br-zzz i:nth-child(2) { translate:.45em -.8em; scale:.75; } .gx-still .br-zzz i:nth-child(3) { translate:.95em -1.65em; scale:.9; } .gx-still .br-zzz i:nth-child(4) { translate:1.45em -2.6em; scale:1.05; } .gx-still .br-zzz i:nth-child(5) { display:none; }

@@ -126,5 +126,7 @@ export function CozyCity({ content, rsvpSlug, calendarHref, fill = true, startOp
       </svg>
     </button>
   );
-  return fill ? <main className="gx-stage">{view}{musicBtn}</main> : <div className="gx-embed">{view}</div>;
+  // Christmas Brown Door beside the editor: every screen as a still picture (nothing to tap, nothing moving); the page still scrolls over it
+  const still = !fill && variant === "browndoor";
+  return fill ? <main className="gx-stage">{view}{musicBtn}</main> : <div className={still ? "gx-embed gx-still" : "gx-embed"} inert={still}>{view}</div>;
 }
