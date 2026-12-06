@@ -1,7 +1,7 @@
 "use client";
 
 import { Anton, Courier_Prime, Nothing_You_Could_Do } from "next/font/google";
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { crackerSound } from "./birthday-sounds";
 
 // the fonts belong to this design only, so they load only where it is shown
@@ -27,6 +27,7 @@ const el = (cls: string, name: string) => <img className={`bc-el ${cls}`} src={`
  * Tap anywhere: a holiday cracker pops, confetti flies, and `onOpen` is called.
  */
 export function BirthdayCover({ intro = "you're invited, bestie", title = "I'M GETTING OLD", hint = "tap to start the party", onOpen, onTap }: { intro?: string; title?: string; hint?: string; onOpen?: () => void; onTap?: () => void }) {
+  const uid = useId().replace(/:/g, ""); // the editor shows a design several times on one page: every svg needs ids of its own
   const [burst, setBurst] = useState(0);
   const done = useRef(false);
   const tap = () => {
@@ -61,16 +62,16 @@ export function BirthdayCover({ intro = "you're invited, bestie", title = "I'M G
             <img className="bc-dogimg" src={`${BIMG}/dog.webp`} alt="" draggable={false} />
             <svg className="bc-fx" viewBox="0 0 1196 1539" aria-hidden="true">
               <defs>
-                <clipPath id="bcSurface"><ellipse cx="165" cy="518" rx="118" ry="24" /></clipPath>
-                <clipPath id="bcLens"><path d={LENS} /></clipPath>
-                <linearGradient id="bcGlint" x1="0" x2="1"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset=".5" stopColor="#fff" stopOpacity=".85" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
+                <clipPath id={`${uid}S`}><ellipse cx="165" cy="518" rx="118" ry="24" /></clipPath>
+                <clipPath id={`${uid}L`}><path d={LENS} /></clipPath>
+                <linearGradient id={`${uid}G`} x1="0" x2="1"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset=".5" stopColor="#fff" stopOpacity=".85" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
               </defs>
               {/* the wine moves in the glass */}
-              <g clipPath="url(#bcSurface)"><g className="bc-wave"><path d="M-300 518 q30 -13 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V560 H-300 Z" fill="#ee9ca4" opacity=".7" /></g></g>
+              <g clipPath={`url(#${uid}S)`}><g className="bc-wave"><path d="M-300 518 q30 -13 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V560 H-300 Z" fill="#ee9ca4" opacity=".7" /></g></g>
               {/* and splashes */}
               {DROPS.map(([x, r, h, d], i) => <g key={i} className="bc-drop" style={{ "--h": `${h}px`, "--dx": `${(i % 2 ? 1 : -1) * (10 + (i * 7) % 28)}px`, animationDelay: `${d}s` } as React.CSSProperties}><circle cx={x} cy="505" r={r * 2} fill="#d96b7d" /><circle cx={x - r * .4} cy={505 - r * .4} r={r * .6} fill="#fff" opacity=".7" /></g>)}
               {/* a sweep of light across the sunglasses */}
-              <g clipPath="url(#bcLens)"><rect className="bc-glint" x="300" y="250" width="110" height="260" fill="url(#bcGlint)" transform="skewX(-22)" /></g>
+              <g clipPath={`url(#${uid}L)`}><rect className="bc-glint" x="300" y="250" width="110" height="260" fill={`url(#${uid}G)`} transform="skewX(-22)" /></g>
             </svg>
           </div>
           <img className="bc-crown" src={`${BIMG}/crown.webp`} alt="" draggable={false} />

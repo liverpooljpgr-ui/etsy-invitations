@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { chatter, sentSound, tapSound, typeSound } from "./birthday-sounds";
 import { BirthdayCover, BIRTHDAY_FONTS } from "./BirthdayCover";
 
@@ -41,7 +41,8 @@ const star = (s: number) => `M0 ${-s} L${s * .16} ${-s * .16} L${s} 0 L${s * .16
  * and the date and the rules are pasted over the chains on a scrap of paper.
  */
 export function BirthdayDetails({ date = "25th of December", time = "at 9:00 pm", rules = "one night. good vibes. no rules.", label = "save the date", button = "what's the place?", onNext }: { date?: string; time?: string; rules?: string; label?: string; button?: string; onNext?: () => void }) {
-  return (
+   const uid = useId().replace(/:/g, "");
+ return (
     <div className={`bc bd ${BIRTHDAY_FONTS}`}>
       <div className="bcs"><div className="bci">
         {BALLS.map((b) => (
@@ -50,11 +51,11 @@ export function BirthdayDetails({ date = "25th of December", time = "at 9:00 pm"
               <img src={`${BIMG}/ball-${b.n}.webp`} alt="" draggable={false} />
               <svg className="bd-fx" viewBox={b.vb} preserveAspectRatio="none" aria-hidden="true">
                 <defs>
-                  <clipPath id={`bdG${b.n}`}><path d={GLASSES} /></clipPath>
-                  <linearGradient id={`bdL${b.n}`} x1="0" x2="1"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset=".5" stopColor="#fff" stopOpacity=".9" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
+                  <clipPath id={`${uid}G${b.n}`}><path d={GLASSES} /></clipPath>
+                  <linearGradient id={`${uid}L${b.n}`} x1="0" x2="1"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset=".5" stopColor="#fff" stopOpacity=".9" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
                 </defs>
                 {/* a blink runs across the sunglasses */}
-                <g clipPath={`url(#bdG${b.n})`}><rect className="bd-glint" x="300" y="1100" width="46" height="130" fill={`url(#bdL${b.n})`} style={{ animationDelay: `${b.d}s` }} /></g>
+                <g clipPath={`url(#${uid}G${b.n})`}><rect className="bd-glint" x="300" y="1100" width="46" height="130" fill={`url(#${uid}L${b.n})`} style={{ animationDelay: `${b.d}s` }} /></g>
                 {/* the mirror ball sparkles */}
                 {BALL_SPARKS.map(([x, y, s, d], i) => <g key={i} transform={`translate(${x} ${y})`}><g className="bd-star" style={{ animationDelay: `${d + b.d * 0.7}s` }}><path d={star(s)} fill="#fff" /></g></g>)}
               </svg>
@@ -135,10 +136,11 @@ function RsvpModal({ onClose, onReply, thanks, start }: { onClose: () => void; o
  * Birthday Maltipoo, the third page: where the party is. The place, its address, a link to the directions, the three maltipoos at the table
  * under a chandelier, and the button that leads on.
  */
-export function BirthdayPlace({ label = "the place", place = "The Velvet Room", address = "27 Mercer Street, New York", link = "get directions", directionsUrl, button = "one more thing", onNext }: { label?: string; place?: string; address?: string; link?: string; directionsUrl?: string; button?: string; onNext?: () => void }) {
-  const href = directionsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place}, ${address}`)}`;
+export function BirthdayPlace({ label = "the place", place = "The Velvet Room", address = "27 Mercer Street, New York", link = "get directions", directionsUrl, button = "one more thing", onNext, silent }: { label?: string; place?: string; address?: string; link?: string; directionsUrl?: string; button?: string; onNext?: () => void; /** no sounds (the editor's still previews) */ silent?: boolean }) {
+   const uid = useId().replace(/:/g, "");
+ const href = directionsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place}, ${address}`)}`;
   // the maltipoos at the table are texting
-  useEffect(() => chatter(), []);
+  useEffect(() => (silent ? undefined : chatter()), [silent]);
   return (
     <div className={`bc bd ${BIRTHDAY_FONTS}`}>
       <div className="bcs"><div className="bci">
@@ -153,10 +155,10 @@ export function BirthdayPlace({ label = "the place", place = "The Velvet Room", 
           <img src={`${BIMG}/place.webp`} alt="" draggable={false} />
           <svg className="bd-fx" viewBox="24 1034 1476 846" preserveAspectRatio="none" aria-hidden="true">
             <defs>
-              <linearGradient id="bpL" x1="0" x2="1"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset=".5" stopColor="#fff" stopOpacity=".9" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
-              {TABLE_GLASSES.map((g, i) => <clipPath key={i} id={`bpG${i}`}><path d={g.path} /></clipPath>)}
+              <linearGradient id={`${uid}L`} x1="0" x2="1"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset=".5" stopColor="#fff" stopOpacity=".9" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
+              {TABLE_GLASSES.map((g, i) => <clipPath key={i} id={`${uid}G${i}`}><path d={g.path} /></clipPath>)}
             </defs>
-            {TABLE_GLASSES.map((g, i) => <g key={i} clipPath={`url(#bpG${i})`}><rect className="bd-glint bp-glint" x={g.x} y="1240" width="48" height="130" fill="url(#bpL)" style={{ animationDelay: `${g.d}s` }} /></g>)}
+            {TABLE_GLASSES.map((g, i) => <g key={i} clipPath={`url(#${uid}G${i})`}><rect className="bd-glint bp-glint" x={g.x} y="1240" width="48" height="130" fill={`url(#${uid}L)`} style={{ animationDelay: `${g.d}s` }} /></g>)}
           </svg>
         </div>
         <button type="button" className="bd-go" onClick={onNext}>{button}</button>
@@ -170,7 +172,8 @@ export function BirthdayPlace({ label = "the place", place = "The Velvet Room", 
  * three maltipoos lie on the floor after the party to come, and the button asks for the reply.
  */
 export function BirthdayLegend({ promise = "i promise", line = "a legendary night", rsvp = "rsvp now", onReply, thanks, startModal }: { promise?: string; line?: string; rsvp?: string; onReply?: BirthdayOnReply; thanks?: BirthdayThanks; startModal?: "form" | "thanks" }) {
-  const [open, setOpen] = useState(!!startModal);
+   const uid = useId().replace(/:/g, "");
+ const [open, setOpen] = useState(!!startModal);
   return (
     <div className={`bc bd ${BIRTHDAY_FONTS}`}>
       <div className="bcs"><div className="bci">
@@ -192,10 +195,10 @@ export function BirthdayLegend({ promise = "i promise", line = "a legendary nigh
           })}
           <svg className="bd-fx" viewBox={LEG_VB} preserveAspectRatio="none" aria-hidden="true">
             <defs>
-              <linearGradient id="blL" x1="0" x2="1"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset=".5" stopColor="#fff" stopOpacity=".9" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
-              {LEG_GLASSES.map((g, i) => <clipPath key={i} id={`blG${i}`}><path d={g.path} /></clipPath>)}
+              <linearGradient id={`${uid}L`} x1="0" x2="1"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset=".5" stopColor="#fff" stopOpacity=".9" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
+              {LEG_GLASSES.map((g, i) => <clipPath key={i} id={`${uid}G${i}`}><path d={g.path} /></clipPath>)}
             </defs>
-            {LEG_GLASSES.map((g, i) => <g key={i} clipPath={`url(#blG${i})`}><rect className="bd-glint bp-glint" x={g.x} y="660" width="52" height="200" fill="url(#blL)" style={{ animationDelay: `${g.d}s` }} /></g>)}
+            {LEG_GLASSES.map((g, i) => <g key={i} clipPath={`url(#${uid}G${i})`}><rect className="bd-glint bp-glint" x={g.x} y="660" width="52" height="200" fill={`url(#${uid}L)`} style={{ animationDelay: `${g.d}s` }} /></g>)}
           </svg>
         </div>
         <button type="button" className="bd-go" onClick={() => setOpen(true)}>{rsvp}</button>
@@ -374,11 +377,11 @@ export function BirthdayInvitation({ onOpen, onNext, musicSrc, words: wordsProp 
   const [covering, setCovering] = useState(0); // counts the confetti showers, so each starts anew
   const w = calendarHref ? { ...wordsProp, thanks: { ...wordsProp.thanks, calendarHref } } : wordsProp;
   return (
-    <div className="bcf" inert={!!screen} onPointerDown={() => { if (stage !== "cover") tapSound(); }}>
+    <div className="bcf" inert={!!screen} onPointerDown={() => { if (stage !== "cover" && !screen) tapSound(); }}>
       {musicSrc && <><audio ref={audio} src={musicSrc} loop preload="auto" /><button type="button" className="bcf-music" aria-label={playing ? "music off" : "music on"} onClick={(e) => { e.stopPropagation(); toggle(); }}>{playing ? "♪" : "♪̸"}</button></>}
       {stage === "cover" && <BirthdayCover intro={w.cover.intro} title={w.cover.title} hint={w.cover.hint} onTap={() => { onTap?.(); setCovering((n) => n + 1); }} onOpen={() => { setStage("details"); onOpen?.(); const a = audio.current; if (a && a.paused) { a.volume = 0.8; if (a.currentTime < 10.5) a.currentTime = 10.5; void a.play().then(() => setPlaying(true)).catch(() => {}); } }} />}
       {stage === "details" && <BirthdayDetails date={w.date.date} time={w.date.time} rules={w.date.rules} label={w.date.label} button={w.date.next} onNext={() => { setCovering((n) => n + 1); setTimeout(() => setStage("place"), 1500); onNext?.(); }} />}
-      {stage === "place" && <BirthdayPlace label={w.place.label} place={w.place.place} address={w.place.address} link={w.place.link} directionsUrl={w.place.directionsUrl} button={w.place.next} onNext={() => { setCovering((n) => n + 1); setTimeout(() => setStage("legend"), 1500); }} />}
+      {stage === "place" && <BirthdayPlace label={w.place.label} place={w.place.place} address={w.place.address} link={w.place.link} directionsUrl={w.place.directionsUrl} button={w.place.next} onNext={() => { setCovering((n) => n + 1); setTimeout(() => setStage("legend"), 1500); }} silent={!!screen} />}
       {stage === "legend" && <BirthdayLegend promise={w.legend.promise} line={w.legend.line} rsvp={w.legend.rsvp} onReply={onReply} thanks={w.thanks} startModal={screen === "form" ? "form" : screen === "thanks" ? "thanks" : undefined} />}
       {covering > 0 && <Confetti key={covering} onDone={() => setCovering(0)} />}
     </div>
