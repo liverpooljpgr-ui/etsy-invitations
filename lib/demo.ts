@@ -72,7 +72,24 @@ export function demoContent(now = new Date(), template?: string): Content {
     ...(template === "christmas-new-york" ? christmasAmsterdamDemo(now) : {}),
     ...(template === "green-christmas-door" ? { ...christmasAmsterdamDemo(now), music: { url: "/music/holiday-christmas-music-1.mp3", name: "Holiday Christmas Music I" } } : {}), // the same words as Christmas Amsterdam, its own song // the same words as Christmas Amsterdam
     ...(template === "christmas-brown-door" ? { ...christmasAmsterdamDemo(now), music: { url: "/music/christmas-serenade.mp3", name: "The Crooner's Christmas Serenade" } } : {}), // the same words, its own serenade
+    ...(template === "disco-maltipu-birthday" ? discoDemo(now) : {}), // a girls' birthday: its own words and song
     ...(template === "christmas-paris" ? christmasAmsterdamDemo(now) : {}), // the same words and the same song as Christmas Amsterdam
+  };
+}
+
+/** The Disco Maltipu Birthday demo: the design's own words (the cozy fields stay empty), a party on a Saturday about five weeks ahead, the reply a week before. */
+function discoDemo(now: Date): Partial<Content> {
+  const d = new Date(now); d.setDate(d.getDate() + 35);
+  while (d.getDay() !== 6) d.setDate(d.getDate() + 1);
+  const r = new Date(d); r.setDate(r.getDate() - 7);
+  const iso = (x: Date) => x.toISOString().slice(0, 10);
+  return {
+    couple: { first: "", second: "" },
+    texts: { ...defaultContent.texts, coverTop: "Birthday", headline: "party" },
+    event: { date: iso(d), time: "9:00 PM", venue: "The Velvet Room", address: "27 Mercer Street\nNew York, NY", mapUrl: "https://maps.google.com" },
+    rsvp: { ...defaultContent.rsvp, deadline: iso(r), maxParty: 1 },
+    hidden: [],
+    music: { url: "/music/epic-piano-movie-ballad.mp3", name: "Epic Piano Movie Ballad" },
   };
 }
 

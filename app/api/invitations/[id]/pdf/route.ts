@@ -33,7 +33,7 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ id: string 
     const tpl = await templateOf(id);
     const website = isWebsiteTemplate(tpl); // a website-type design: one page with the main objects only
     // the cozy designs (Christmas Amsterdam, Paris, New York, Green Christmas Door): one page per screen, from their own still screens
-    const cozyScreens = isCozyTemplate(tpl) ? (cozyVariant(tpl) === "door" || cozyVariant(tpl) === "browndoor" ? ["cover", "street", "reply"] : ["cover", "street", "place", "details", "reply"]) : undefined;
+    const cozyScreens = isCozyTemplate(tpl) ? (cozyVariant(tpl) === "door" || cozyVariant(tpl) === "browndoor" ? ["cover", "street", "reply"] : cozyVariant(tpl) === "disco" ? ["cover", "street", "place", "details"] : ["cover", "street", "place", "details", "reply"]) : undefined;
     const pdf = await renderInvitationPdf(`${req.nextUrl.origin}/${inv.slug}`, names ? `${names} - ${website ? "website" : "invitation"}` : website ? "Website" : "Invitation", website, cozyScreens);
     return new NextResponse(Buffer.from(pdf), {
       headers: {

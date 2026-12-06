@@ -12,6 +12,7 @@ import "./templates/burgundy-olive-website.css";
 import "./templates/chandelier-garden-website.css";
 import "./templates/country-dahlia-wedding-website.css";
 import "./templates/christmas-gift.css";
+import "./templates/birthday-maltipu.css";
 
 const serif = Oranienbaum({ variable: "--font-serif", subsets: ["latin", "latin-ext", "cyrillic"], weight: "400" });
 const script = Pinyon_Script({ variable: "--font-script", subsets: ["latin"], weight: "400" });

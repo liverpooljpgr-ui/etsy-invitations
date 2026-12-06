@@ -15,7 +15,7 @@ import { MapPicker } from "@/components/MapPicker";
 import { PhotoArchThumb, PhotoCrop } from "@/components/PhotoCrop";
 import { SongPicker } from "@/components/SongPicker";
 import { RsvpReplies } from "@/components/RsvpReplies";
-import { coverBottomText, DEFAULT_TEMPLATE, PHOTO_FRAME, PHOTO_SHAPE, TEMPLATE_COVER, type TemplateSlug , PARTY_TEMPLATES, isWebsiteTemplate, isCozyTemplate, isDoorTemplate } from "@/lib/templates";
+import { coverBottomText, DEFAULT_TEMPLATE, PHOTO_FRAME, PHOTO_SHAPE, TEMPLATE_COVER, type TemplateSlug , PARTY_TEMPLATES, isWebsiteTemplate, isCozyTemplate, isDoorTemplate, isDiscoTemplate } from "@/lib/templates";
 import { isMapsLink } from "@/lib/maps-link";
 import { lookupPlaceFromLink } from "@/lib/maps-lookup";
 import { createBrowserSupabase } from "@/lib/supabase/browser";
@@ -74,6 +74,15 @@ const DOOR_STEPS: readonly Step[] = [
 /** The cozy screen the preview shows for each step (Green Christmas Door: the card is one screen; "reply" opens it). */
 const DOOR_SCREENS = ["cover", "street", "reply", "rsvp", "thanks"] as const;
 const COZY_SCREENS = ["cover", "street", "place", "details", "reply"] as const;
+// Disco Maltipu Birthday: the cover, the date, the place, the last page with the reply button and the reply window (the form and its thank-you)
+const DISCO_STEPS: readonly Step[] = [
+  { n: 21, label: "Cover" },
+  { n: 22, label: "Date" },
+  { n: 23, label: "Place" },
+  { n: 24, label: "Last page" },
+  { n: 25, label: "Reply" },
+];
+const DISCO_SCREENS = ["cover", "street", "place", "details", "rsvp"] as const;
 const GUEST_STEP = { n: 8, label: "Guest link" } as const; // appears only after the invitation is published (its index is the number of the other steps)
 /** The part of the website a preview area (data-pv name) lives on. */
 const pvPageOf = (k: string): "cover" | "home" | "details" => (k === "cover" ? "cover" : k.startsWith("d-") ? "details" : "home");
@@ -207,9 +216,10 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
   const [everSaved, setEverSaved] = useState(false); // "All changes saved" only means something after a real save in this session
   const website = isWebsiteTemplate(template); // a website-type design: its own order of screens and its own fields
   const cozy = isCozyTemplate(template); // Christmas Amsterdam: its own screens, every word editable
+  const disco = isDiscoTemplate(template); // Disco Maltipu Birthday: the cozy words, on its own pages
   const door = isDoorTemplate(template); // Green Christmas Door and Christmas Brown Door: the cozy words, on their own screens
-  const cozyScreens = door ? DOOR_SCREENS : COZY_SCREENS;
-  const baseSteps: readonly Step[] = website ? WEBSITE_STEPS : door ? (template === "christmas-brown-door" ? DOOR_STEPS.map((x) => (x.n === 22 ? { ...x, label: "Room" } : x)) : DOOR_STEPS) : cozy ? COZY_STEPS : STEPS;
+  const cozyScreens = disco ? DISCO_SCREENS : door ? DOOR_SCREENS : COZY_SCREENS;
+  const baseSteps: readonly Step[] = website ? WEBSITE_STEPS : disco ? DISCO_STEPS : door ? (template === "christmas-brown-door" ? DOOR_STEPS.map((x) => (x.n === 22 ? { ...x, label: "Room" } : x)) : DOOR_STEPS) : cozy ? COZY_STEPS : STEPS;
   const guestIdx = baseSteps.length; // the index of the Guest link tab (it appears after publishing)
   const [step, setStep] = useState(() => Math.max(0, Math.min((initialStep ?? 1) - 1, initialStatus === "published" ? guestIdx : guestIdx - 1))); // phone wizard
   const [typing, setTyping] = useState(false); // phone keyboard is up: fold the header away so the field stays visible
@@ -469,9 +479,9 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
       const body = [
         "Dear friend,",
         "",
-        `${host ? `${host} would` : "We would"} love to have you at our Christmas dinner party${when ? ` on ${when}` : ""}.`,
+        `${host ? `${host} would` : "We would"} love to have you at our ${disco ? "birthday party" : "Christmas dinner party"}${when ? ` on ${when}` : ""}.`,
         "",
-        "Everything you need to know is in a small invitation page made just for our guests: the date, the time and the place, the dress code and how to let us know that you are coming. There is nothing to download and nothing to sign up for. Just tap the link and open the envelope.",
+        `Everything you need to know is in a small invitation page made just for our guests: the date, the time and the place${disco ? "" : ", the dress code"} and how to let us know that you are coming. There is nothing to download and nothing to sign up for. Just tap the link and ${disco ? "join the party" : "open the envelope"}.`,
         "",
         publicUrl,
         "",
@@ -479,10 +489,10 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
         "",
         "We are waiting for you to have fun!",
         "",
-        "Merry Christmas,",
+        disco ? "See you there, bestie," : "Merry Christmas,",
         host || "Your friends",
       ].join("\r\n");
-      return { subject: host ? `You are invited to ${host}'s Christmas party` : "You are invited to our Christmas party", body };
+      return { subject: disco ? (host ? `You are invited to ${host}'s birthday party` : "You are invited to my birthday party") : host ? `You are invited to ${host}'s Christmas party` : "You are invited to our Christmas party", body };
     }
     const body = [
       "Dear friend,",
@@ -962,6 +972,73 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
                 </div>
               </div>
             
+          </Section>
+          </>
+          ) : disco ? (<>
+          {/* Disco Maltipu Birthday: one step per page, in the order guests see them. Every line can be written (an empty field shows the design's own words, in grey). */}
+          <Section n={21} mobileHidden={step !== 0} title="1 · Cover · the maltipoo with the wine">
+            <Field label="Small line at the top"><input className={inputCls} maxLength={60} {...cz("czCoverTop", "you're invited, bestie")} /></Field>
+            <Field label="Loud title"><input className={inputCls} maxLength={40} {...cz("czCoverTitle", "I'M GETTING OLD")} /></Field>
+            <Field label="Line at the bottom"><input className={inputCls} maxLength={40} {...cz("czCoverHint", "tap to start the party")} /></Field>
+            <div className="ui-field">
+              <span className="ui-label">Background music (optional)</span>
+              <SongPicker currentUrl={draft.music?.url ?? null} template={template} onPick={(song) => set("music", { url: song.url, name: song.name })} />
+              <span className="ui-help">Or use your own song:</span>
+              <div className="ui-media">
+                <FilePick accept="audio/mpeg,.mp3" label={draft.music ? "Change song" : "Choose an MP3"} onFile={(f) => void onMusic(f)} />
+                {draft.music && <button type="button" onClick={() => set("music", null)} className="ui-btn ui-btn-danger ui-btn-sm">Remove</button>}
+              </div>
+              {draft.music && (
+                <>
+                  <p className="ui-help" style={{ color: "var(--ui-label)" }}>{draft.music.name || "Your song"}</p>
+                  <audio controls preload="none" src={draft.music.url} className="ui-audio" />
+                </>
+              )}
+              <p className="ui-help">Plays when your guest taps the cover. If you choose no song, “Epic Piano Movie Ballad” plays. Your own MP3 can be up to 4 MB; please use music you have the right to share.</p>
+            </div>
+          </Section>
+
+          <Section n={22} mobileHidden={step !== 1} title="2 · Date · the wrecking balls">
+            <Field label="Small line above the date"><input className={inputCls} maxLength={40} {...cz("czIntro", "save the date")} /></Field>
+            <div className="ui-two">
+              <Field label="Date"><DateInput order={dateOrder} value={draft.event.date} onChange={(date) => set("event", { ...draft.event, date })} /></Field>
+              <Field label="Time"><TimeInput value={draft.event.time} onChange={(time) => set("event", { ...draft.event, time })} /></Field>
+            </div>
+            <Field label="Line under the time"><input className={inputCls} maxLength={80} {...cz("czTitle", "one night. good vibes. no rules.")} /></Field>
+            <Field label="Button"><input className={inputCls} maxLength={30} {...cz("czDetailsButton", "what's the place?")} /></Field>
+          </Section>
+
+          <Section n={23} mobileHidden={step !== 2} title="3 · Place · the table under the chandelier">
+            <Field label="Small line above the place"><input className={inputCls} maxLength={40} {...cz("czPlaceIntro", "the place")} /></Field>
+            <PlaceSearch label="Find the place" placeholder="Restaurant, bar or home, an address or a Google Maps link" onPick={pickVenue} />
+            <MapPicker query={[draft.event.venue, draft.event.address].filter(Boolean).join(", ")} center={venuePos} onPick={pickVenue} />
+            <Field label="Name of the place"><input className={inputCls} maxLength={120} value={draft.event.venue} onChange={(e) => set("event", { ...draft.event, venue: e.target.value })} /></Field>
+            <Field label="Full address (Enter starts a new line)">
+              <textarea className={inputCls} rows={3} maxLength={300} value={draft.event.address} onChange={(e) => set("event", { ...draft.event, address: e.target.value })} />
+            </Field>
+            <Field label="Map link (https://…)">
+              <input className={inputCls} inputMode="url" maxLength={500} value={draft.event.mapUrl} onChange={(e) => set("event", { ...draft.event, mapUrl: e.target.value })}
+                onPaste={(e) => { const t = e.clipboardData.getData("text"); if (isMapsLink(t)) void fillVenueFromLink(t); }} onBlur={(e) => void fillVenueFromLink(e.target.value)} />
+              {mapNote && <span className="ui-help">{mapNote}</span>}
+            </Field>
+            <div className="ui-two">
+              <Field label="Map link text"><input className={inputCls} maxLength={40} {...cz("czDirections", "get directions")} /></Field>
+              <Field label="Button"><input className={inputCls} maxLength={30} {...cz("czComeButton", "one more thing")} /></Field>
+            </div>
+          </Section>
+
+          <Section n={24} mobileHidden={step !== 3} title="4 · Last page · the disco floor">
+            <Field label="Small line above the title"><input className={inputCls} maxLength={40} {...cz("czReplyTitle", "i promise")} /></Field>
+            <Field label="Title"><input className={inputCls} maxLength={40} {...cz("czClosing", "a legendary night")} /></Field>
+            <Field label="Reply button"><input className={inputCls} maxLength={30} {...cz("czReplyButton", "rsvp now")} /></Field>
+          </Section>
+
+          <Section n={25} mobileHidden={step !== 4} title="5 · Reply · the form and the thank-you">
+            <Field label="Reply by"><DateInput order={dateOrder} value={draft.rsvp.deadline} onChange={(deadline) => set("rsvp", { ...draft.rsvp, deadline })} /></Field>
+            <Field label="Thank-you for a guest who is coming"><textarea className={inputCls} rows={2} maxLength={160} {...cz("czThanks", "bring the good vibes, bestie")} /></Field>
+            <Field label="Thank-you for a guest who cannot come"><textarea className={inputCls} rows={2} maxLength={160} {...cz("czThanksNo", "we'll regret it too, bestie")} /></Field>
+            <Switch on={draft.showCalendar} onChange={(v) => set("showCalendar", v)} label="Show Add to calendar link" />
+            <p className="ui-help">The reply window has two buttons: “i am totally in 100%” and “i can&apos;t and will regret the rest of my life”, then a name and notes to the host. Guests reply until the “Reply by” date; you will see every reply in the Guest link tab once the invitation is published.</p>
           </Section>
           </>
           ) : door ? (<>

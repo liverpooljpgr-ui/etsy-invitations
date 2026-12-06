@@ -4,11 +4,12 @@ import Link from "next/link";
 import { useLayoutEffect, useState } from "react";
 import { CopyLink } from "./CopyLink";
 
-export type DemoItem = { slug: string; name: string; blurb: string; href: string; topic: "christmas" | "wedding" };
+export type DemoItem = { slug: string; name: string; blurb: string; href: string; topic: "christmas" | "wedding" | "birthday" };
 
 const TABS = [
   { id: "christmas", label: "Christmas" },
   { id: "wedding", label: "Wedding" },
+  { id: "birthday", label: "Birthday" },
 ] as const;
 
 /** The demo gallery: a tab for each topic, and in it a card per design (a small picture of its cover, its name, one sentence). */
@@ -20,7 +21,7 @@ export function DemoTabs({ items }: { items: DemoItem[] }) {
   const recall = (k: string) => { try { return sessionStorage.getItem(k); } catch { return null; } };
   useLayoutEffect(() => {
     const q = new URLSearchParams(window.location.search).get("tab") ?? recall("demo-tab");
-    if (q === "wedding" || q === "christmas") setTab(q);
+    if (q === "wedding" || q === "christmas" || q === "birthday") setTab(q);
     const y = Number(recall("demo-scroll"));
     if (y > 0) {
       try { sessionStorage.removeItem("demo-scroll"); } catch { /* ignore */ }

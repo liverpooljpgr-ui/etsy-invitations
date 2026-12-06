@@ -16,10 +16,11 @@ export async function GET(request: NextRequest, ctx: { params: Promise<{ id: str
   const { data: inv } = await supabase.from("invitations").select("slug").eq("id", id).maybeSingle(); // RLS: owner or admin only
   if (!inv) return new Response("Not found", { status: 404 });
   const { data: row } = await supabase.from("invitation_content").select("draft").eq("invitation_id", id).maybeSingle();
-  const party = isPartyTemplate(await templateOf(id));
+  const tpl = await templateOf(id);
+  const party = isPartyTemplate(tpl);
   const ics = buildIcs(parseContent(row?.draft), `${inv.slug}@${party ? "party" : "wedding"}-invitation`, `${origin}/${inv.slug}`, party);
   if (!ics) return new Response("Add the event date first.", { status: 404 });
   return new Response(ics, {
-    headers: { "Content-Type": "text/calendar; charset=utf-8", "Content-Disposition": `inline; filename="${party ? "christmas-party" : "wedding"}.ics"`, "Cache-Control": "private, no-store" },
+    headers: { "Content-Type": "text/calendar; charset=utf-8", "Content-Disposition": `inline; filename="${party ? (tpl === "disco-maltipu-birthday" ? "birthday-party" : "christmas-party") : "wedding"}.ics"`, "Cache-Control": "private, no-store" },
   });
 }

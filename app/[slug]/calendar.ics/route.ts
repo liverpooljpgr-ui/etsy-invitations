@@ -19,7 +19,7 @@ export async function GET(request: Request, ctx: { params: Promise<{ slug: strin
   return new Response(ics, {
     headers: {
       "Content-Type": "text/calendar; charset=utf-8",
-      "Content-Disposition": `inline; filename="${party ? "christmas-party" : "wedding"}.ics"`,
+      "Content-Disposition": `inline; filename="${party ? (template === "disco-maltipu-birthday" ? "birthday-party" : "christmas-party") : "wedding"}.ics"`,
       "Cache-Control": "public, max-age=300",
     },
   });

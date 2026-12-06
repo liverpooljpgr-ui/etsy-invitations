@@ -19,16 +19,19 @@ export const MUSIC_LIBRARY: readonly LibrarySong[] = [
   { id: "holiday-christmas-music-8", name: "Holiday Christmas Music II", url: "/music/holiday-christmas-music-8.mp3", only: "green-christmas-door" },
   // Christmas Brown Door: its own serenade (Pixabay, "The Crooner's Christmas Serenade" by Djovan), first in its list and played when the host chooses nothing
   { id: "christmas-serenade", name: "The Crooner's Christmas Serenade", url: "/music/christmas-serenade.mp3", only: "christmas-brown-door" },
+  // Birthday Maltipoo: its own song (Pixabay, "Epic Piano Movie Ballad" by JuliusH, free under the Pixabay Content License), first in its list and played when the host chooses nothing
+  { id: "epic-piano-movie-ballad", name: "Epic Piano Movie Ballad", url: "/music/epic-piano-movie-ballad.mp3", only: "disco-maltipu-birthday" },
   { id: "en-route-pour-noel", name: "En route pour Noël", url: "/music/en-route-pour-noel.mp3", only: "christmas-paris" },
 ];
 
-/** The song a design plays when the host has chosen none (only Christmas Brown Door has one). */
-export const defaultSong = (template: string | undefined): LibrarySong | null => (template === "christmas-brown-door" ? MUSIC_LIBRARY.find((s) => s.id === "christmas-serenade") ?? null : null);
+/** The song a design plays when the host has chosen none (Christmas Brown Door and Birthday Maltipoo have one). */
+export const defaultSong = (template: string | undefined): LibrarySong | null => (template === "christmas-brown-door" ? MUSIC_LIBRARY.find((s) => s.id === "christmas-serenade") ?? null : template === "disco-maltipu-birthday" ? MUSIC_LIBRARY.find((s) => s.id === "epic-piano-movie-ballad") ?? null : null);
 
 /** The songs a design offers: the Christmas party only its own songs, every other design the general ones. */
 export function songsFor(template: string | undefined): LibrarySong[] {
   if (template === "green-christmas-door") return MUSIC_LIBRARY.filter((s) => s.only === "green-christmas-door"); // only its own two songs
   if (template === "christmas-brown-door") return MUSIC_LIBRARY.filter((s) => s.only === "christmas-brown-door").concat(MUSIC_LIBRARY.filter((s) => s.only === "green-christmas-door")); // its serenade and the door songs
+  if (template === "disco-maltipu-birthday") return MUSIC_LIBRARY.filter((s) => s.only === "disco-maltipu-birthday").concat(MUSIC_LIBRARY.filter((s) => !s.only)); // its own song and the general ones
   if (template === "christmas-paris") return MUSIC_LIBRARY.filter((s) => s.only === "christmas-paris").concat(MUSIC_LIBRARY.filter((s) => s.only === "christmas-party"));
   return MUSIC_LIBRARY.filter((s) => (template === "christmas-party" || template === "christmas-velvet" || template === "christmas-amsterdam" || template === "christmas-paris" || template === "christmas-new-york" || template === "green-christmas-door" ? s.only === "christmas-party" : !s.only));
 }

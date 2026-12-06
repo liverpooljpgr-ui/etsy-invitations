@@ -6,6 +6,7 @@ import { BrownDoorCover } from "./BrownDoorCover";
 import { DoorCover, DoorWindow } from "./DoorCover";
 import { GiftCover } from "./GiftCover";
 import { GiftStreet, type StreetText } from "./GiftStreet";
+import { DiscoBirthday } from "./DiscoBirthday"; // Disco Maltipu Birthday
 import { useEffect, useRef, useState } from "react";
 import { czText, type CzKey } from "@/lib/cozy-texts";
 
@@ -64,12 +65,12 @@ export function cozyCityText(c: Content): StreetText {
  */
 export type CozyScreen = "cover" | "street" | "place" | "details" | "reply" | "thanks" | "rsvp";
 const PAGE_OF: Record<Exclude<CozyScreen, "cover">, 2 | 3 | 5 | 4> = { street: 2, place: 3, details: 5, reply: 4, thanks: 4, rsvp: 4 };
-export function CozyCity({ content, rsvpSlug, calendarHref, fill = true, startOpen = false, screen, variant = "amsterdam" }: { variant?: "amsterdam" | "paris" | "newyork" | "chicago" | "door" | "browndoor"; content: Content; rsvpSlug?: string; calendarHref?: string; fill?: boolean; startOpen?: boolean; screen?: CozyScreen }) {
+export function CozyCity({ content, rsvpSlug, calendarHref, fill = true, startOpen = false, screen, variant = "amsterdam" }: { variant?: "amsterdam" | "paris" | "newyork" | "chicago" | "door" | "browndoor" | "disco"; content: Content; rsvpSlug?: string; calendarHref?: string; fill?: boolean; startOpen?: boolean; screen?: CozyScreen }) {
   const [open, setOpen] = useState(startOpen || (!!screen && screen !== "cover"));
   // the street's houses are fetched while the cover is on the screen, so that the second screen shows the whole street at once (not house by house as they load)
   const warm = useRef<HTMLImageElement[]>([]);
   useEffect(() => {
-    if (variant === "door" || variant === "browndoor") return;
+    if (variant === "door" || variant === "browndoor" || variant === "disco") return;
     const [dir, n] = variant === "paris" ? ["/templates/christmas-paris/v1", 8] : variant === "newyork" ? [NYIMG, 6] : [IMG, 7];
     warm.current = Array.from({ length: n }, (_, i) => { const im = new Image(); im.decoding = "async"; im.src = `${dir}/house${i + 1}.webp`; return im; });
   }, [variant]);
@@ -77,7 +78,7 @@ export function CozyCity({ content, rsvpSlug, calendarHref, fill = true, startOp
   useEffect(() => { if (screen) setOpen(screen !== "cover"); }, [screen]);
   // the host's music (one of the Christmas songs or their own MP3): browsers allow sound only after a tap, so it starts with the tap on the present
   const audio = useRef<HTMLAudioElement | null>(null);
-  const song = content.music ?? defaultSong(variant === "browndoor" ? "christmas-brown-door" : undefined); // none chosen: the design's own, if it has one
+  const song = content.music ?? defaultSong(variant === "browndoor" ? "christmas-brown-door" : variant === "disco" ? "disco-maltipu-birthday" : undefined); // none chosen: the design's own, if it has one
   // the music button is always on the guest's screen when the invitation has music (from the cover on): before the tap it shows "on"
   // (the music will start with the tap on the present); turned off then, the music does not start at all
   const [music, setMusic] = useState<"none" | "on" | "off">(fill && song ? "on" : "none");
@@ -122,7 +123,10 @@ export function CozyCity({ content, rsvpSlug, calendarHref, fill = true, startOp
   }, [fill, variant]);
   const view = (
     <div ref={screenEl} className={`gx-screen gx-${variant}`}>
-      {!open ? (
+      {variant === "disco" ? (
+        // Disco Maltipu Birthday has its own pages and taps (the cover, the date, the place, the last page with the reply); the music starts with the first tap
+        <DiscoBirthday content={content} rsvpSlug={rsvpSlug} calendarHref={calendarHref} onTap={startMusic} screen={screen ? ({ cover: "cover", street: "date", place: "place", details: "legend", reply: "legend", rsvp: "form", thanks: "thanks" } as const)[screen] : undefined} />
+      ) : !open ? (
         <div className="gx-page">{variant === "browndoor" ? <BrownDoorCover onOpen={() => setOpen(true)} onTap={startMusic} quiet={music === "off"} silent={!fill} hint={czText(content.texts as unknown as Record<string, string>, "czCoverHint", "Tap the door")} /> : variant === "door" ? <DoorCover onOpen={() => setOpen(true)} onTap={startMusic} hint={czText(content.texts as unknown as Record<string, string>, "czCoverHint", "Tap the door")} /> : <GiftCover img={variant === "paris" ? "/templates/christmas-paris/v1/gift.webp" : variant === "newyork" ? `${NYIMG}/gift.webp` : variant === "chicago" ? `${CHIMG}/gift.webp` : `${IMG}/gift.webp`} bell={variant === "paris" ? "/templates/christmas-paris/v1/medal.webp" : variant === "newyork" ? `${NYIMG}/bell.webp` : variant === "chicago" ? `${CHIMG}/bell.webp` : `${IMG}/bell.webp`} onOpen={() => setOpen(true)} onTap={startMusic} starDots={variant === "paris"} jingle={variant === "newyork" || variant === "chicago"} top={czText(content.texts as unknown as Record<string, string>, "czCoverTop")} title={czText(content.texts as unknown as Record<string, string>, "czCoverTitle", variant === "paris" || variant === "newyork" || variant === "chicago" ? "a Christmas Invitation" : undefined)} hint={czText(content.texts as unknown as Record<string, string>, "czCoverHint")} />}</div>
       ) : (
         <div className="gx-page gx-in">

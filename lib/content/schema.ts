@@ -264,6 +264,10 @@ export function applyPlan(c: Content, f: PlanFeatures): Content {
  */
 export function defaultContentFor(slug: string | null | undefined): Content {
   if (!isPartyTemplate(slug)) return defaultContent;
+  if (slug === "disco-maltipu-birthday") {
+    // a girls' birthday: the words come from the design itself (the cozy fields stay empty); "Birthday party" is only the name of the calendar event
+    return { ...defaultContent, couple: { first: "", second: "" }, hidden: [], texts: { ...defaultContent.texts, coverTop: "Birthday", headline: "party" }, rsvp: { ...defaultContent.rsvp, note: "", maxParty: 1 } };
+  }
   return {
     ...defaultContent,
     couple: { first: "", second: "" },
