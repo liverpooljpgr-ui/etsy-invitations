@@ -1,5 +1,5 @@
 /** Songs every customer can pick without uploading their own (files live in public/music). */
-export type LibrarySong = { id: string; name: string; url: string; /** only offered for this design (the Christmas party has its own songs) */ only?: string };
+export type LibrarySong = { id: string; name: string; url: string; /** seconds: the guest's page starts the song here (and goes back here when it ends), skipping a slow beginning */ start?: number; /** only offered for this design (the Christmas party has its own songs) */ only?: string };
 
 export const MUSIC_LIBRARY: readonly LibrarySong[] = [
   { id: "wildflower", name: "Wildflower", url: "/music/wildflower.mp3" },
@@ -20,7 +20,7 @@ export const MUSIC_LIBRARY: readonly LibrarySong[] = [
   // Christmas Brown Door: its own serenade (Pixabay, "The Crooner's Christmas Serenade" by Djovan), first in its list and played when the host chooses nothing
   { id: "christmas-serenade", name: "The Crooner's Christmas Serenade", url: "/music/christmas-serenade.mp3", only: "christmas-brown-door" },
   // Birthday Maltipoo: its own song (Pixabay, "Epic Piano Movie Ballad" by JuliusH, free under the Pixabay Content License), first in its list and played when the host chooses nothing
-  { id: "epic-piano-movie-ballad", name: "Epic Piano Movie Ballad", url: "/music/epic-piano-movie-ballad.mp3", only: "disco-maltipu-birthday" },
+  { id: "epic-piano-movie-ballad", name: "Epic Piano Movie Ballad", url: "/music/epic-piano-movie-ballad.mp3", start: 10.5, only: "disco-maltipu-birthday" },
   { id: "en-route-pour-noel", name: "En route pour Noël", url: "/music/en-route-pour-noel.mp3", only: "christmas-paris" },
 ];
 
@@ -35,3 +35,6 @@ export function songsFor(template: string | undefined): LibrarySong[] {
   if (template === "christmas-paris") return MUSIC_LIBRARY.filter((s) => s.only === "christmas-paris").concat(MUSIC_LIBRARY.filter((s) => s.only === "christmas-party"));
   return MUSIC_LIBRARY.filter((s) => (template === "christmas-party" || template === "christmas-velvet" || template === "christmas-amsterdam" || template === "christmas-paris" || template === "christmas-new-york" || template === "green-christmas-door" ? s.only === "christmas-party" : !s.only));
 }
+
+/** Where a song of the library starts on a guest's page (0 for an uploaded song or one that plays from its beginning). */
+export const songStart = (url: string): number => MUSIC_LIBRARY.find((s) => s.url === url)?.start ?? 0;

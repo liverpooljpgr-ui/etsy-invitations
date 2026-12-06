@@ -244,3 +244,10 @@
 .bd-swing, .bd-wob { transform-origin:var(--pv) calc(var(--p) * 200); }
 .bd-wob img { clip-path:inset(calc(var(--p) * 200) 0 0 0); }
 .bd-info { min-height:calc(var(--p) * 182); box-sizing:border-box; }
+
+/* a tablet held upright: the party spreads to the sides, so what bleeds over the edge of the phone's column (the disco balls, the dogs on the wrecking balls) is shown whole, not cut by a straight line */
+@container (min-aspect-ratio: 62/100) and (max-aspect-ratio: 1/1) { .bcs { overflow:visible; } }
+
+/* the disco floor and the moving lights fill the whole screen, also on a tablet where the page is wider than the phone's column (the column clips them on a phone) */
+.bl-lights { left:-90%; right:-90%; }
+.bl-floor-wrap { left:-90%; right:-90%; }

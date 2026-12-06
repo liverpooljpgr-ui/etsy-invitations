@@ -30,8 +30,9 @@ export function BirthdayCover({ intro = "you're invited, bestie", title = "I'M G
   const [burst, setBurst] = useState(0);
   const done = useRef(false);
   const tap = () => {
-    crackerSound(); onTap?.(); setBurst((n) => n + 1);
-    if (!done.current) { done.current = true; setTimeout(() => onOpen?.(), 1500); }
+    crackerSound(); // the crack first...
+    setTimeout(() => { onTap?.(); setBurst((n) => n + 1); }, 130); // ...and the confetti right after it
+    if (!done.current) { done.current = true; setTimeout(() => onOpen?.(), 1630); }
   };
   return (
     <div className={`bc ${BIRTHDAY_FONTS}`} data-burst={burst} onClick={tap} role="button" tabIndex={0} aria-label={hint} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") tap(); }}>

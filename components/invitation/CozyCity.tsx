@@ -1,7 +1,7 @@
 "use client";
 
 import type { Content } from "@/lib/content/schema";
-import { defaultSong } from "@/lib/music-library";
+import { defaultSong, songStart } from "@/lib/music-library";
 import { BrownDoorCover } from "./BrownDoorCover";
 import { DoorCover, DoorWindow } from "./DoorCover";
 import { GiftCover } from "./GiftCover";
@@ -9,6 +9,19 @@ import { GiftStreet, type StreetText } from "./GiftStreet";
 import { DiscoBirthday } from "./DiscoBirthday"; // Disco Maltipu Birthday
 import { useEffect, useRef, useState } from "react";
 import { czText, type CzKey } from "@/lib/cozy-texts";
+
+/** A song of a guest's page: it starts where its active part starts (a slow beginning is skipped) and goes back there when it ends. */
+function songAudio(url: string): HTMLAudioElement {
+  const a = new Audio(url);
+  a.volume = 0.6;
+  const st = songStart(url);
+  if (st > 0) {
+    a.currentTime = st;
+    a.addEventListener("loadedmetadata", () => { if (a.currentTime < st) a.currentTime = st; }, { once: true });
+    a.addEventListener("ended", () => { a.currentTime = st; void a.play(); });
+  } else a.loop = true;
+  return a;
+}
 
 const IMG = "/templates/christmas-gift/v1";
 const NYIMG = "/templates/christmas-new-york/v1";
@@ -85,8 +98,7 @@ export function CozyCity({ content, rsvpSlug, calendarHref, fill = true, startOp
   const mutedRef = useRef(false);
   const startMusic = () => {
     if (!fill || !song || audio.current) return; // a guest's page only (not the editor's preview)
-    const a = new Audio(song.url);
-    a.loop = true; a.volume = 0.6;
+    const a = songAudio(song.url);
     a.addEventListener("error", () => { audio.current = null; setMusic("none"); });
     audio.current = a;
     if (mutedRef.current || (window as Window & { __piSoundOff?: boolean }).__piSoundOff) { setMusic("off"); return; } // turned off before the tap, or the preview's sound switch is off
@@ -99,7 +111,7 @@ export function CozyCity({ content, rsvpSlug, calendarHref, fill = true, startOp
       if (!mutedRef.current) { mutedRef.current = true; setMusic("off"); return; }
       mutedRef.current = false;
       if (!song) return;
-      const b = new Audio(song.url); b.loop = true; b.volume = 0.6; audio.current = b;
+      const b = songAudio(song.url); audio.current = b;
       b.play().then(() => setMusic("on")).catch(() => setMusic("off"));
       return;
     } if (a.paused) a.play().then(() => setMusic("on")).catch(() => setMusic("off")); else { a.pause(); setMusic("off"); } };
