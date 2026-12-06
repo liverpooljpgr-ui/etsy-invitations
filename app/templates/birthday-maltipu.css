@@ -235,3 +235,12 @@
 
 .bp-err { position:relative; margin:calc(var(--p) * 12) 0 0; font-size:calc(var(--p) * 12); letter-spacing:.04em; line-height:1.4; color:#c0305a; text-align:center; }
 .bp-cal { display:inline-block; margin-top:calc(var(--p) * 14); opacity:1; animation:none; }
+
+/* the thank-you: "add to calendar" is a black-tape button, "close" a quiet link under it */
+.bp-cal { display:block; width:max-content; margin:calc(var(--p) * 18) auto 0; text-decoration:none; font-size:calc(var(--p) * 14); padding:calc(var(--p) * 12) calc(var(--p) * 22); opacity:1; animation:none; }
+.bp-close { position:relative; display:block; margin:calc(var(--p) * 14) auto 0; appearance:none; border:0; background:none; cursor:pointer; font:inherit; font-size:calc(var(--p) * 12); letter-spacing:.16em; text-transform:uppercase; color:#141113; text-decoration:underline; text-decoration-color:#e56f93; text-decoration-thickness:calc(var(--p) * 2); text-underline-offset:calc(var(--p) * 5); }
+
+/* the date page: the chains start under the card and are not seen above it (the pictures are cut at the card's lower edge and swing from there) */
+.bd-swing, .bd-wob { transform-origin:var(--pv) calc(var(--p) * 200); }
+.bd-wob img { clip-path:inset(calc(var(--p) * 200) 0 0 0); }
+.bd-info { min-height:calc(var(--p) * 182); box-sizing:border-box; }

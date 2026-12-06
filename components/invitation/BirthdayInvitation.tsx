@@ -121,8 +121,8 @@ function RsvpModal({ onClose, onReply, thanks, start }: { onClose: () => void; o
               <p className="bd-save"><span>✦</span> reply sent <span>✦</span></p>
               <h2 className="bp-title">{sent ? "SEE YOU THERE" : "WE'LL MISS YOU"}</h2>
               <p className="bd-time">{sent ? (thanks?.yes ?? "bring the good vibes, bestie") : (thanks?.no ?? "we'll regret it too, bestie")}</p>
-              {sent && thanks?.calendarHref && <a className="bp-link bp-cal" href={thanks.calendarHref}>Add to calendar</a>}
-              <button type="button" className="bd-go bp-send" onClick={onClose}>close</button>
+              {sent && thanks?.calendarHref && <a className="bd-go bp-send bp-cal" href={thanks.calendarHref}>add to calendar</a>}
+              <button type="button" className="bp-close" onClick={onClose}>close</button>
             </div>
           )}
         </div>
@@ -366,13 +366,13 @@ export const BIRTHDAY_WORDS: BirthdayWords = {
 /** the screens a preview can stand on (the guest goes through them with taps) */
 export type BirthdayScreen = "cover" | "date" | "place" | "legend" | "form" | "thanks";
 
-export function BirthdayInvitation({ onOpen, onNext, musicSrc, words = BIRTHDAY_WORDS, onReply, screen, onTap }: { onOpen?: () => void; onNext?: () => void; /** a song for a preview that has no player of its own: it starts on the second page, with a button to switch it off */ musicSrc?: string; words?: BirthdayWords; onReply?: BirthdayOnReply; /** stand on one screen, as the editor's preview does (nothing to tap) */ screen?: BirthdayScreen; /** the guest's first tap on the cover (the page's own music starts with it) */ onTap?: () => void }) {
+export function BirthdayInvitation({ onOpen, onNext, musicSrc, words: wordsProp = BIRTHDAY_WORDS, calendarHref, onReply, screen, onTap }: { onOpen?: () => void; onNext?: () => void; /** a song for a preview that has no player of its own: it starts on the second page, with a button to switch it off */ musicSrc?: string; words?: BirthdayWords; /** where "Add to calendar" leads (shown in the thank-you of a guest who is coming) */ calendarHref?: string; onReply?: BirthdayOnReply; /** stand on one screen, as the editor's preview does (nothing to tap) */ screen?: BirthdayScreen; /** the guest's first tap on the cover (the page's own music starts with it) */ onTap?: () => void }) {
   const audio = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const toggle = () => { const a = audio.current; if (!a) return; if (a.paused) void a.play().then(() => setPlaying(true)).catch(() => {}); else { a.pause(); setPlaying(false); } };
   const [stage, setStage] = useState<"cover" | "details" | "place" | "legend">(screen === "date" ? "details" : screen === "place" ? "place" : screen === "legend" || screen === "form" || screen === "thanks" ? "legend" : "cover");
   const [covering, setCovering] = useState(0); // counts the confetti showers, so each starts anew
-  const w = words;
+  const w = calendarHref ? { ...wordsProp, thanks: { ...wordsProp.thanks, calendarHref } } : wordsProp;
   return (
     <div className="bcf" inert={!!screen} onPointerDown={() => { if (stage !== "cover") tapSound(); }}>
       {musicSrc && <><audio ref={audio} src={musicSrc} loop preload="auto" /><button type="button" className="bcf-music" aria-label={playing ? "music off" : "music on"} onClick={(e) => { e.stopPropagation(); toggle(); }}>{playing ? "♪" : "♪̸"}</button></>}
