@@ -43,7 +43,7 @@ async function cozyPdf(page: import("puppeteer-core").Page, publicUrl: string, t
   for (const s of screens) {
     const res = await page.goto(`${publicUrl}/screen?s=${s}`, { waitUntil: "networkidle0", timeout: 45000 });
     if (!res || !res.ok()) throw new Error("The invitation page could not be opened.");
-    await page.addStyleTag({ content: "nextjs-portal,.gx-music,.music-btn,.swipe-hint{display:none!important}" });
+    await page.addStyleTag({ content: "nextjs-portal,.gx-music,.music-btn,.swipe-hint,.bd-hear,.dw-x{display:none!important}" });
     await page.evaluate(() => document.fonts.ready);
     await new Promise((r) => setTimeout(r, 3200));
     shots.push(await pack(await page.screenshot({ type: "png" })));

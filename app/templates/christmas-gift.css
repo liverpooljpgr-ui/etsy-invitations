@@ -2012,3 +2012,7 @@ body:has(.rsvp-bg) .gx-stage:has(.gx-door) .gx-music { display:grid; }
 .dw.gd .bf-body .bf-title, .dw.gd .dw-back .rsvp-sheet-title { word-spacing:.1em; }
 /* ...and on the window page inside the house, the title over the window */
 .dw.gd .dw-title { font-family:var(--font-spicy), var(--font-lora), Georgia, serif; font-weight:400; text-transform:capitalize; word-spacing:.08em; line-height:1.2; }
+
+/* Christmas Brown Door, the cover on a phone with the browser's bars (a short screen): the wider picture, so the whole door is seen, down to
+   the steps with the lantern and the presents, as on a tall phone */
+@container (min-aspect-ratio: 11 / 20) and (max-width: 559px) { .bd-pic-p { display:none; } .bd-pic-t { display:block; width:max(100cqw, calc(93cqh * 1500 / 2000)); aspect-ratio:1500 / 2000; transform-origin:50% 58.8%; } }
