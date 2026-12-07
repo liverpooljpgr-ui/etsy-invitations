@@ -21,7 +21,7 @@ export const MUSIC_LIBRARY: readonly LibrarySong[] = [
   { id: "christmas-serenade", name: "The Crooner's Christmas Serenade", url: "/music/christmas-serenade.mp3", only: "christmas-brown-door" },
   // Birthday Maltipoo: its own song (Pixabay, "Epic Piano Movie Ballad" by JuliusH, free under the Pixabay Content License), first in its list and played when the host chooses nothing
   { id: "epic-piano-movie-ballad", name: "Epic Piano Movie Ballad", url: "/music/epic-piano-movie-ballad.mp3", start: 10.5, only: "disco-maltipu-birthday" },
-  { id: "emotional-cinematic-piano-slow-build", name: "Emotional Cinematic Piano (Slow Build)", url: "/music/emotional-cinematic-piano-slow-build.mp3", start: 30, only: "disco-maltipu-birthday" }, // Pixabay, RibhavAgrawal
+  { id: "celestial-freedom", name: "Celestial Freedom", url: "/music/celestial-freedom.mp3", start: 28, only: "disco-maltipu-birthday" }, // Pixabay, Djovan (the file Tamara chose)
   { id: "emotional-piano-epic-strings", name: "Emotional Piano Epic Strings", url: "/music/emotional-piano-epic-strings.mp3", start: 12, only: "disco-maltipu-birthday" }, // Pixabay, _musicdream_
   { id: "en-route-pour-noel", name: "En route pour Noël", url: "/music/en-route-pour-noel.mp3", only: "christmas-paris" },
 ];
