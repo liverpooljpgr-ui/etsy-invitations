@@ -6,6 +6,7 @@ import { partyAnimals } from "@/lib/designs/postcard";
 import type { CozyScreen } from "@/components/invitation/CozyCity";
 import { RsvpForm } from "@/components/invitation/RsvpForm";
 import { songStart } from "@/lib/music-library";
+import { flipSound } from "./flip-sound";
 
 type Props = {
   content: Content;
@@ -188,6 +189,8 @@ export function Postcard({ content, mode = "public", calendarHref, rsvpSlug, fil
   function flip() {
     if (flipped) return;
     setFlipped(true);
+    const quiet = !sound || !!(window as Window & { __piSoundOff?: boolean }).__piSoundOff; // the guest's button or the preview's sound switch
+    if (!quiet) flipSound();
     if (!music) return;
     const a = new Audio(music.url); // browsers only allow sound after a tap, so it starts with the flip
     const start = songStart(music.url);
@@ -195,7 +198,7 @@ export function Postcard({ content, mode = "public", calendarHref, rsvpSlug, fil
     a.volume = 0.6;
     if (start) { a.currentTime = start; a.addEventListener("ended", () => { a.currentTime = start; void a.play(); }); }
     audio.current = a;
-    if (sound && !(window as Window & { __piSoundOff?: boolean }).__piSoundOff) play();
+    if (!quiet) play();
     else setSound(false);
   }
   function toggleSound() {
