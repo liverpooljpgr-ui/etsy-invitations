@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { isPartyTemplate } from "@/lib/templates";
+import { postcardDesign } from "@/lib/designs/postcard";
 
 const text = (max: number) => z.string().trim().max(max);
 const httpsUrl = z
@@ -264,12 +265,14 @@ export function applyPlan(c: Content, f: PlanFeatures): Content {
  */
 export function defaultContentFor(slug: string | null | undefined): Content {
   if (!isPartyTemplate(slug)) return defaultContent;
-  if (slug === "party-animals-birthday") {
+  const postcard = postcardDesign(slug);
+  if (postcard) {
     // a postcard: the words of the card itself, all written in the fields so the host edits them in place (an emptied line is not shown)
+    const w = postcard.words;
     return {
       ...defaultContent,
       couple: { first: "", second: "" },
-      texts: { ...defaultContent.texts, coverTop: "", coverBottom: "You've got party mail!", venueIntro: "a very special party animal", czCoverHint: "Tap to flip", coverIntro: "Calling all", headline: "Party Animals", saveTheDate: "Join us for a wild party celebrating", closing: "turning 3!" },
+      texts: { ...defaultContent.texts, coverTop: "", coverBottom: w.mailTitle, venueIntro: w.to, czCoverHint: w.hint, coverIntro: w.kicker, headline: w.title, saveTheDate: w.join, closing: w.age },
       rsvp: { ...defaultContent.rsvp, note: "", maxParty: 6 },
     };
   }

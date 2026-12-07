@@ -23,6 +23,6 @@ export default async function CozyScreenPage({ params, searchParams }: { params:
   const inv = await load(slug);
   const tpl = await templateOfSlug(slug);
   if (!inv || inv.status !== "published" || !screen || !(isCozyTemplate(tpl) || isPostcardTemplate(tpl))) notFound();
-  if (isPostcardTemplate(tpl)) return <Postcard content={parseContent(inv.content)} screen={screen} />;
+  if (isPostcardTemplate(tpl)) return <Postcard template={tpl} content={parseContent(inv.content)} screen={screen} />;
   return <CozyCity variant={cozyVariant(tpl)} content={parseContent(inv.content)} rsvpSlug={slug} calendarHref={`/${slug}/calendar.ics`} screen={screen} />;
 }

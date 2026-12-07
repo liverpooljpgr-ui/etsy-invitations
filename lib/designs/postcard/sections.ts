@@ -1,0 +1,52 @@
+import type { SectionDef } from "@/lib/designs/fields";
+import type { PostcardDesign } from "./types";
+
+/**
+ * The editor of a postcard, screen by screen; the grey hints are the design's own words.
+ * Where the words are kept (the stored content has fixed places, lib/content/schema.ts):
+ *   stamp side: texts.coverBottom (title), texts.venueIntro (the "To:" line), texts.czCoverHint (button)
+ *   party side: texts.coverIntro, texts.headline (the big title), texts.saveTheDate, couple.first (the child), texts.closing (the age line)
+ */
+export const sectionsOf = ({ words: w, demo, occasion }: PostcardDesign): readonly SectionDef[] => [
+  {
+    screen: "cover", step: "Stamp side", title: "The stamp side",
+    fields: [
+      { type: "text", key: "coverBottom", label: "Title", max: 40, placeholder: w.mailTitle },
+      { type: "text", key: "venueIntro", label: "After “To:”", max: 60, placeholder: w.to },
+      { type: "text", key: "czCoverHint", label: "Button", max: 60, placeholder: w.hint },
+      { type: "music", help: "Optional. Plays when your guest flips the card. Your own MP3 can be up to 4 MB; please use music you have the right to share." },
+    ],
+  },
+  {
+    screen: "street", step: "Party side", title: "The party side",
+    fields: [
+      { type: "text", key: "coverIntro", label: "Small line at the top", max: 40, placeholder: w.kicker },
+      { type: "text", key: "headline", label: "Big title", max: 40, placeholder: w.title },
+      { type: "text", key: "saveTheDate", label: "Line above the name", max: 40, placeholder: w.join },
+      { type: "host", label: occasion === "birthday" ? "Birthday child's name" : "Hosted by", max: 20, placeholder: demo.child },
+      { type: "text", key: "closing", label: "Line under the name", max: 40, placeholder: w.age },
+      { type: "dateTime" },
+      { type: "venue", searchPlaceholder: "A home, a play centre, an address or a Google Maps link" },
+      { type: "help", text: "“Get directions” opens the map link, or searches the address when there is no link." },
+    ],
+  },
+  {
+    screen: "rsvp", step: "RSVP", title: "The reply form",
+    fields: [
+      { type: "rsvpDeadline", label: "Reply by" },
+      { type: "text", key: "czPhone", label: "Or reply by phone (optional)", max: 40, placeholder: "999.999.9999" },
+      { type: "rsvpEmail", label: "Reply to (email)" },
+      { type: "maxParty", label: "Most guests in one reply" },
+      { type: "text", key: "rsvpFoodLabel", label: "Food question", max: 60, placeholder: "Food allergy, if any" },
+      { type: "help", text: "Guests reply on the card until the “Reply by” date. You will see every reply in the Guest link tab once the card is published." },
+    ],
+  },
+  {
+    screen: "thanks", step: "Thank you", title: "The thank-you card",
+    fields: [
+      { type: "text", key: "czThanks", label: "Thank-you for a guest who is coming", max: 160, placeholder: w.thanksYes, rows: 2 },
+      { type: "text", key: "czThanksNo", label: "...and for a guest who cannot come", max: 160, placeholder: w.thanksNo, rows: 2 },
+      { type: "help", text: "A guest sees this after replying. The preview shows the card of a guest who is coming, with a sample name." },
+    ],
+  },
+];

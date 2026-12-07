@@ -1,6 +1,7 @@
 import { defaultContent, defaultContentFor, type Content } from "@/lib/content/schema";
 import { isPartyTemplate } from "@/lib/templates";
 import { cityDesign } from "@/lib/designs/city";
+import { postcardDesign, type PostcardDesign } from "@/lib/designs/postcard";
 
 /** The address of a demo is the name of the design as customers know it ("Pure Jasmin" is /demo/pure-jasmin), not its internal name (which stays "white-roses", because guest links and files use it). The old addresses go to the new ones. */
 const DEMO_ADDRESS: Record<string, string> = {
@@ -76,24 +77,26 @@ export function demoContent(now = new Date(), template?: string): Content {
     ...(template === "green-christmas-door" ? { ...christmasAmsterdamDemo(now), music: { url: "/music/holiday-christmas-music-1.mp3", name: "Holiday Christmas Music I" } } : {}), // the same words as Christmas Amsterdam, its own song // the same words as Christmas Amsterdam
     ...(template === "christmas-brown-door" ? { ...christmasAmsterdamDemo(now), music: { url: "/music/christmas-serenade.mp3", name: "The Crooner's Christmas Serenade" } } : {}), // the same words, its own serenade
     ...(template === "disco-maltipu-birthday" ? discoDemo(now) : {}), // a girls' birthday: its own words and song
-    ...(template === "party-animals-birthday" ? partyAnimalsDemo(now) : {}), // a children's birthday postcard
+    ...(postcardDesign(template) ? postcardDemo(now, postcardDesign(template)!) : {}), // a postcard: what its design file says
   };
 }
 
-/** The Party Animals postcard demo: Caroline turns 3 on a Saturday about five weeks ahead. */
-function partyAnimalsDemo(now: Date): Partial<Content> {
+/** A postcard demo: a party on a Saturday about five weeks ahead, the reply a week before. */
+function postcardDemo(now: Date, design: PostcardDesign): Partial<Content> {
   const d = new Date(now); d.setDate(d.getDate() + 35);
   while (d.getDay() !== 6) d.setDate(d.getDate() + 1);
   const r = new Date(d); r.setDate(r.getDate() - 7);
   const iso = (x: Date) => x.toISOString().slice(0, 10);
-  const base = defaultContentFor("party-animals-birthday");
+  const base = defaultContentFor(design.slug);
+  const { child, time, venue, address, song } = design.demo;
+  const music = design.songs.find((s) => s.id === song);
   return {
-    couple: { first: "Caroline", second: "" },
+    couple: { first: child, second: "" },
     texts: base.texts,
-    event: { date: iso(d), time: "11:00 AM", venue: "Jungle Play House", address: "123 Anywhere Street, Springfield", mapUrl: "https://maps.google.com" },
+    event: { date: iso(d), time, venue, address, mapUrl: "https://maps.google.com" },
     rsvp: { ...base.rsvp, deadline: iso(r) },
     hidden: [],
-    music: { url: "/music/safari-star.mp3", name: "Safari Star" },
+    music: music ? { url: `/music/${music.id}.mp3`, name: music.name } : null,
   };
 }
 

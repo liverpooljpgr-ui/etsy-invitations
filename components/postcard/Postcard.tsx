@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Content } from "@/lib/content/schema";
-import { partyAnimals } from "@/lib/designs/postcard";
+import { POSTCARD_DESIGNS, postcardDesign, SLOTS, type Motion, type PostcardDesign, type SlotPiece } from "@/lib/designs/postcard";
 import type { CozyScreen } from "@/components/invitation/CozyCity";
 import { RsvpForm } from "@/components/invitation/RsvpForm";
 import { songStart } from "@/lib/music-library";
@@ -17,22 +17,43 @@ type Props = {
   fill?: boolean;
   /** hold one screen still (editor preview, PDF) */
   screen?: CozyScreen;
+  /** which postcard to paint */
+  template?: string;
 };
 
-const ART = partyAnimals.art;
-const art = (name: string) => `${ART}/${name}.webp`;
 /** a decoration: never read out, never in the way of a tap */
-// eslint-disable-next-line @next/next/no-img-element
-const Pic = ({ name, cls }: { name: string; cls: string }) => <img className={`pc-art ${cls}`} src={art(name)} alt="" aria-hidden="true" draggable={false} />;
-
-/** the parrot in three layers, so its wings can flap behind the body */
-const Parrot = ({ cls }: { cls: string }) => (
-  <span className={`pc-art pc-bird ${cls}`}>
-    <Pic name="parrot-wing-left" cls="pc-wing pc-wing-l" />
-    <Pic name="parrot-wing-right" cls="pc-wing pc-wing-r" />
-    <Pic name="parrot-body" cls="pc-bird-body" />
-  </span>
+const Img = ({ src, cls, style }: { src: string; cls: string; style?: React.CSSProperties }) => (
+  // eslint-disable-next-line @next/next/no-img-element
+  <img className={`pc-art ${cls}`} src={src} style={style} alt="" aria-hidden="true" draggable={false} />
 );
+const art = (d: PostcardDesign, name: string) => `${d.art}/${name}.webp`;
+
+/** a movement as a class and the numbers it reads (postcard.css) */
+const motion = (m?: Motion) => ({
+  cls: m ? `pc-m-${m.type}` : "",
+  style: m ? ({ transformOrigin: m.origin, "--dur": m.seconds && `${m.seconds}s`, "--delay": m.delay && `${m.delay}s`, "--from": m.from !== undefined ? `${m.from}deg` : undefined, "--to": m.to !== undefined ? `${m.to}deg` : undefined } as React.CSSProperties) : undefined,
+});
+
+/** one picture or a stack of layers, put in its slot */
+function Art({ design, piece, cls }: { design: PostcardDesign; piece: SlotPiece; cls: string }) {
+  const m = motion(piece.motion);
+  const classes = `${cls} ${m.cls}${piece.flip ? " pc-flip" : ""}`;
+  const style = { ...m.style, "--k": piece.size, translate: piece.x || piece.y ? `${piece.x ?? 0}px ${piece.y ?? 0}px` : undefined } as React.CSSProperties;
+  if (!("layers" in piece)) return <Img src={art(design, piece.pic)} cls={classes} style={style} />;
+  return (
+    <span className={`pc-art ${classes}`} style={{ ...style, aspectRatio: piece.ratio }}>
+      {piece.layers.map((l) => { const lm = motion(l.motion); return <Img key={l.pic} src={art(design, l.pic)} cls={`pc-layer ${lm.cls}`} style={lm.style} />; })}
+    </span>
+  );
+}
+
+/** the colours and fonts of the design, for the stylesheet */
+const look = ({ colors: c, fonts, sprinkles }: PostcardDesign) => ({
+  "--accent": c.accent, "--second": c.second, "--line": c.line, "--mark": c.mark, "--ink": c.ink, "--paper": c.paper, "--card": c.card, "--backdrop": c.backdrop, "--stamp": c.stamp,
+  ...Object.fromEntries(c.letters.map((v, i) => [`--l${i}`, v])),
+  "--f-display": fonts.display, "--f-hand": fonts.hand, "--f-body": fonts.body,
+  "--sprinkles": sprinkles ? `url(${sprinkles})` : "none",
+}) as React.CSSProperties;
 
 const parseDate = (iso: string) => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
@@ -61,18 +82,18 @@ function Name({ text }: { text: string }) {
 /** the same "random" numbers on the server and in the browser */
 const rnd = (i: number, k: number) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
 
-function Confetti() {
+function Confetti({ design }: { design: PostcardDesign }) {
   return (
     <div className="pc-confetti" aria-hidden="true">
-      {Array.from({ length: 42 }, (_, i) => (
+      {Array.from({ length: design.confetti.count }, (_, i) => (
         // eslint-disable-next-line @next/next/no-img-element
-        <img key={i} src={art(`confetti-${i + 1}`)} alt="" style={{ left: `${rnd(i, 1) * 94}%`, width: `calc(${12 + rnd(i, 2) * 18} * var(--u))`, animationDelay: `${0.35 + rnd(i, 3) * 0.9}s`, animationDuration: `${2.2 + rnd(i, 4) * 1.8}s`, "--spin": `${(rnd(i, 5) - 0.5) * 720}deg` } as React.CSSProperties} />
+        <img key={i} src={`${design.confetti.base}${i + 1}.webp`} alt="" style={{ left: `${rnd(i, 1) * 94}%`, width: `calc(${12 + rnd(i, 2) * 18} * var(--u))`, animationDelay: `${0.35 + rnd(i, 3) * 0.9}s`, animationDuration: `${2.2 + rnd(i, 4) * 1.8}s`, "--spin": `${(rnd(i, 5) - 0.5) * 720}deg` } as React.CSSProperties} />
       ))}
     </div>
   );
 }
 
-function StampSide({ content: c, mode, onFlip }: { content: Content; mode: "public" | "preview"; onFlip?: () => void }) {
+function StampSide({ design, content: c, mode, onFlip }: { design: PostcardDesign; content: Content; mode: "public" | "preview"; onFlip?: () => void }) {
   const t = c.texts;
   const date = parseDate(c.event.date);
   const name = c.couple.first.trim() || (mode === "preview" ? "Name" : "");
@@ -82,28 +103,28 @@ function StampSide({ content: c, mode, onFlip }: { content: Content; mode: "publ
       <span className="pc-post">
         <span className="pc-postmark">
           <span>{date ? `${date.short} ${date.day}` : "Party"}</span>
-          <i>party post</i>
+          <i>{design.words.postmark}</i>
         </span>
         <span className="pc-waves" />
-        <span className="pc-stamp"><span><Pic name="cake" cls="pc-stamp-art" /></span></span>
+        <span className="pc-stamp"><span><Img src={art(design, design.stampPic)} cls="pc-stamp-art" /></span></span>
       </span>
       {t.coverBottom && <span className="pc-mail-title">{t.coverBottom}</span>}
-      <span className="pc-mail-pic"><Parrot cls="pc-mail-bird" /></span>
+      <span className="pc-mail-pic"><Art design={design} piece={design.hero} cls="pc-hero" /></span>
       <span className="pc-lines">
         {t.venueIntro && <span><small>To:</small> {t.venueIntro}</span>}
         {name && <span><small>From:</small> {name}</span>}
       </span>
-      <span className="pc-flip-hint">{t.czCoverHint || "Tap to flip"}</span>
+      <span className="pc-flip-hint">{t.czCoverHint || design.words.hint}</span>
     </>
   );
   return onFlip ? (
-    <button type="button" className="pc-mail" onClick={onFlip} aria-label={`${t.coverBottom || "You have an invitation"}. ${t.czCoverHint || "Tap to flip"}`}>{inner}</button>
+    <button type="button" className="pc-mail" onClick={onFlip} aria-label={`${t.coverBottom || "You have an invitation"}. ${t.czCoverHint || design.words.hint}`}>{inner}</button>
   ) : (
     <div className="pc-mail">{inner}</div>
   );
 }
 
-function PartySide({ content: c, mode, rsvpSlug, calendarHref }: { content: Content; mode: "public" | "preview"; rsvpSlug?: string; calendarHref?: string }) {
+function PartySide({ design, content: c, mode, rsvpSlug, calendarHref }: { design: PostcardDesign; content: Content; mode: "public" | "preview"; rsvpSlug?: string; calendarHref?: string }) {
   const t = c.texts;
   const ph = mode === "preview";
   const name = c.couple.first.trim() || (ph ? "Name" : "");
@@ -114,30 +135,8 @@ function PartySide({ content: c, mode, rsvpSlug, calendarHref }: { content: Cont
   const replyBy = parseDate(c.rsvp.deadline);
   return (
     <div className="pc-party">
-      {/* the scene around the words (its places differ for a phone and a tablet, see postcard.css) */}
-      <Pic name="bunting" cls="pc-bunting" />
-      <Pic name="balloons-left" cls="pc-balloon-l" />
-      <Pic name="balloons-right" cls="pc-balloon-r" />
-      <Pic name="fern" cls="pc-fern-l" />
-      <Pic name="fern" cls="pc-fern-r" />
-      <Pic name="grass-green" cls="pc-grass pc-grass-1" />
-      <Pic name="grass-gold" cls="pc-grass pc-grass-2" />
-      <Pic name="grass-green" cls="pc-grass pc-grass-3" />
-      <Parrot cls="pc-parrot" />
-      <span className="pc-art pc-hippo">
-        <Pic name="hippo-arm" cls="pc-layer pc-arm" />
-        <Pic name="hippo-body" cls="pc-layer" />
-      </span>
-      <Pic name="elephant" cls="pc-elephant" />
-      <span className="pc-art pc-turtle">
-        <Pic name="turtle-body" cls="pc-layer" />
-        <Pic name="turtle-flame" cls="pc-layer pc-flame" />
-      </span>
-      <Pic name="tiger" cls="pc-tiger" />
-      <span className="pc-art pc-zebra">
-        <Pic name="zebra-body" cls="pc-layer" />
-        <Pic name="zebra-gum" cls="pc-layer pc-gum" />
-      </span>
+      {/* the scene around the words: the design fills the slots, the layout places them (postcard.css) */}
+      {SLOTS.map((slot) => { const piece = design.scene[slot]; return piece && <Art key={slot} design={design} piece={piece} cls={`pc-slot pc-${slot}`} />; })}
       <div className="pc-text">
         {t.coverIntro && <p className="pc-kicker">{t.coverIntro}</p>}
         <h1 className="pc-title" style={{ "--size": Math.min(54, 360 / longest(t.headline)) } as React.CSSProperties}>{t.headline.split(/\s+/).filter(Boolean).map((w, i) => <span key={i} className="pc-word">{w} </span>)}</h1>
@@ -162,7 +161,7 @@ function PartySide({ content: c, mode, rsvpSlug, calendarHref }: { content: Cont
         )}
         <div className="pc-actions">
           {directions && <a className="pc-btn pc-btn-dir" href={directions} target="_blank" rel="noopener noreferrer">Get directions</a>}
-          <RsvpForm slug={ph ? undefined : rsvpSlug} deadline={c.rsvp.deadline} maxParty={c.rsvp.maxParty} contactEmail={c.rsvp.email} hostSelector=".pc" triggerClassName="pc-btn pc-btn-rsvp" trigger="RSVP" party labels={{ food: t.rsvpFoodLabel }} thanks={thanksOf(c, calendarHref)} />
+          <RsvpForm slug={ph ? undefined : rsvpSlug} deadline={c.rsvp.deadline} maxParty={c.rsvp.maxParty} contactEmail={c.rsvp.email} hostSelector=".pc" triggerClassName="pc-btn pc-btn-rsvp" trigger="RSVP" party labels={{ food: t.rsvpFoodLabel }} thanks={thanksOf(design, c, calendarHref)} />
         </div>
         {(replyBy || t.czPhone) && (
           <p className="pc-replyby">{[replyBy && `Please reply by ${replyBy.month} ${replyBy.day}`, t.czPhone && `or text ${t.czPhone}`].filter(Boolean).join(" ")}</p>
@@ -172,14 +171,15 @@ function PartySide({ content: c, mode, rsvpSlug, calendarHref }: { content: Cont
   );
 }
 
-const thanksOf = (c: Content, calendarHref?: string) => ({
+const thanksOf = (design: PostcardDesign, c: Content, calendarHref?: string) => ({
   calendarHref: c.showCalendar ? calendarHref : undefined,
-  yes: c.texts.czThanks || "Hooray! We can't wait to party with you.",
-  no: c.texts.czThanksNo || "We will miss you! Thank you for letting us know.",
-  decor: <Pic name="cupcake-bunny" cls="pc-thanks-art" />,
+  yes: c.texts.czThanks || design.words.thanksYes,
+  no: c.texts.czThanksNo || design.words.thanksNo,
+  decor: <Img src={art(design, design.thanksPic)} cls="pc-thanks-art" />,
 });
 
-export function Postcard({ content, mode = "public", calendarHref, rsvpSlug, fill = true, screen }: Props) {
+export function Postcard({ content, mode = "public", calendarHref, rsvpSlug, fill = true, screen, template }: Props) {
+  const design = postcardDesign(template) ?? POSTCARD_DESIGNS[0];
   const [flipped, setFlipped] = useState(false);
   const audio = useRef<HTMLAudioElement | null>(null);
   const [sound, setSound] = useState(true); // what the guest wants: the button is there from the stamp side on
@@ -218,15 +218,15 @@ export function Postcard({ content, mode = "public", calendarHref, rsvpSlug, fil
 
   if (screen) {
     return (
-      <div className={`${cls} pc-still`}>
+      <div className={`${cls} pc-still`} style={look(design)}>
         <div className="pc-card">
           <div className={`pc-face${screen === "cover" ? "" : " pc-face-party"}`}>
-            {screen === "cover" ? <StampSide content={content} mode={mode} /> : <PartySide content={content} mode={mode} calendarHref={calendarHref} />}
+            {screen === "cover" ? <StampSide design={design} content={content} mode={mode} /> : <PartySide design={design} content={content} mode={mode} calendarHref={calendarHref} />}
           </div>
         </div>
-        {screen === "rsvp" && (
+        {(screen === "rsvp" || screen === "thanks") && (
           <div className="rsvp-bg"><div className="rsvp-sheet">
-            <RsvpForm inline party deadline={content.rsvp.deadline} maxParty={content.rsvp.maxParty} contactEmail={content.rsvp.email} labels={{ food: content.texts.rsvpFoodLabel }} />
+            <RsvpForm key={screen} inline party deadline={content.rsvp.deadline} maxParty={content.rsvp.maxParty} contactEmail={content.rsvp.email} labels={{ food: content.texts.rsvpFoodLabel }} thanks={screen === "thanks" ? { ...thanksOf(design, content, calendarHref), demo: true } : undefined} />
           </div></div>
         )}
       </div>
@@ -234,15 +234,15 @@ export function Postcard({ content, mode = "public", calendarHref, rsvpSlug, fil
   }
 
   return (
-    <div className={cls} data-flipped={flipped || undefined}>
+    <div className={cls} style={look(design)} data-flipped={flipped || undefined}>
       <noscript>
         <style>{`.pc .pc-card{transform:none!important;animation:none!important}.pc .pc-face-mail{display:none}.pc .pc-face-party{transform:none!important}`}</style>
       </noscript>
       <div className="pc-card">
-        <div className="pc-face pc-face-mail" inert={flipped}><StampSide content={content} mode={mode} onFlip={flip} /></div>
-        <div className="pc-face pc-face-party" inert={!flipped}><PartySide content={content} mode={mode} rsvpSlug={rsvpSlug} calendarHref={calendarHref} /></div>
+        <div className="pc-face pc-face-mail" inert={flipped}><StampSide design={design} content={content} mode={mode} onFlip={flip} /></div>
+        <div className="pc-face pc-face-party" inert={!flipped}><PartySide design={design} content={content} mode={mode} rsvpSlug={rsvpSlug} calendarHref={calendarHref} /></div>
       </div>
-      {flipped && <Confetti />}
+      {flipped && <Confetti design={design} />}
       {music && (
         <button type="button" className="music-btn" onClick={toggleSound} aria-pressed={sound} aria-label={sound ? "Turn the music off" : "Turn the music on"}>
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

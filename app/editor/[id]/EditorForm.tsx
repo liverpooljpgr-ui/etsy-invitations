@@ -16,7 +16,7 @@ import { PhotoArchThumb, PhotoCrop } from "@/components/PhotoCrop";
 import { SongPicker } from "@/components/SongPicker";
 import { RsvpReplies } from "@/components/RsvpReplies";
 import { coverBottomText, DEFAULT_TEMPLATE, PHOTO_FRAME, PHOTO_SHAPE, TEMPLATE_COVER, type TemplateSlug , PARTY_TEMPLATES, isWebsiteTemplate, isCozyTemplate, isDoorTemplate, isDiscoTemplate, isPostcardTemplate, isBirthdayTemplate } from "@/lib/templates";
-import { POSTCARD_SCREENS, POSTCARD_SECTIONS } from "@/lib/designs/postcard";
+import { POSTCARD_SCREENS, POSTCARD_SECTIONS, postcardSections } from "@/lib/designs/postcard";
 import { isMapsLink } from "@/lib/maps-link";
 import { lookupPlaceFromLink } from "@/lib/maps-lookup";
 import { createBrowserSupabase } from "@/lib/supabase/browser";
@@ -1049,7 +1049,7 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
           </Section>
           </>
           ) : postcard ? (
-            <SectionsEditor sections={POSTCARD_SECTIONS} form={{ draft, set, cz, tp, template, dateOrder, step, screenToggle, onMusic, venue: { pos: venuePos, pick: pickVenue, fromLink: fillVenueFromLink, note: mapNote } }} />
+            <SectionsEditor sections={postcardSections(template)} form={{ draft, set, cz, tp, template, dateOrder, step, screenToggle, onMusic, venue: { pos: venuePos, pick: pickVenue, fromLink: fillVenueFromLink, note: mapNote } }} />
           ) : city ? (
             <SectionsEditor sections={CITY_SECTIONS} wording={city.wording} form={{ draft, set, cz, tp, template, dateOrder, step, screenToggle, onMusic, venue: { pos: venuePos, pick: pickVenue, fromLink: fillVenueFromLink, note: mapNote } }} />
           ) : (<>

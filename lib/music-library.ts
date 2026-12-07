@@ -1,4 +1,5 @@
 import { cityDesign } from "@/lib/designs/city";
+import { POSTCARD_DESIGNS, postcardDesign } from "@/lib/designs/postcard";
 
 /** Songs every customer can pick without uploading their own (files live in public/music). */
 export type LibrarySong = { id: string; name: string; url: string; /** seconds: the guest's page starts the song here (and goes back here when it ends), skipping a slow beginning */ start?: number; /** only offered for this design (the Christmas party has its own songs) */ only?: string };
@@ -25,9 +26,8 @@ export const MUSIC_LIBRARY: readonly LibrarySong[] = [
   { id: "epic-piano-movie-ballad", name: "Epic Piano Movie Ballad", url: "/music/epic-piano-movie-ballad.mp3", start: 10.5, only: "disco-maltipu-birthday" },
   { id: "celestial-freedom", name: "Celestial Freedom", url: "/music/celestial-freedom.mp3", start: 28, only: "disco-maltipu-birthday" }, // Pixabay, Djovan (the file Tamara chose)
   { id: "emotional-piano-epic-strings", name: "Emotional Piano Epic Strings", url: "/music/emotional-piano-epic-strings.mp3", start: 12, only: "disco-maltipu-birthday" }, // Pixabay, _musicdream_
-  // Party Animals postcard: only these two (Pixabay: "Safari Star" by avigeiaavetian, "Fun Happy Africa Safari" by redproductions)
-  { id: "safari-star", name: "Safari Star", url: "/music/safari-star.mp3", only: "party-animals-birthday" },
-  { id: "happy-africa-safari", name: "Happy Africa Safari", url: "/music/happy-africa-safari.mp3", only: "party-animals-birthday" },
+  // each postcard's own songs (lib/designs/postcard); one song may serve several postcards
+  ...[...new Map(POSTCARD_DESIGNS.flatMap((d) => d.songs.map((s) => [s.id, { id: s.id, name: s.name, url: `/music/${s.id}.mp3`, only: "postcard" }] as const))).values()],
   { id: "en-route-pour-noel", name: "En route pour Noël", url: "/music/en-route-pour-noel.mp3", only: "christmas-paris" },
 ];
 
@@ -39,7 +39,8 @@ export function songsFor(template: string | undefined): LibrarySong[] {
   if (template === "green-christmas-door") return MUSIC_LIBRARY.filter((s) => s.only === "green-christmas-door"); // only its own two songs
   if (template === "christmas-brown-door") return MUSIC_LIBRARY.filter((s) => s.only === "christmas-brown-door").concat(MUSIC_LIBRARY.filter((s) => s.only === "green-christmas-door")); // its serenade and the door songs
   if (template === "disco-maltipu-birthday") return MUSIC_LIBRARY.filter((s) => s.only === "disco-maltipu-birthday"); // only its own three songs
-  if (template === "party-animals-birthday") return MUSIC_LIBRARY.filter((s) => s.only === "party-animals-birthday");
+  const card = postcardDesign(template);
+  if (card) return card.songs.flatMap((song) => MUSIC_LIBRARY.filter((s) => s.id === song.id)); // only its own songs
   const city = cityDesign(template);
   if (city) return city.songGroups.flatMap((group) => MUSIC_LIBRARY.filter((s) => s.only === group));
   return MUSIC_LIBRARY.filter((s) => (template === "christmas-party" || template === "christmas-velvet" || template === "green-christmas-door" ? s.only === "christmas-party" : !s.only));
