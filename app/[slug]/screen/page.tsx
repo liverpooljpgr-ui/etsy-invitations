@@ -19,10 +19,11 @@ const SCREENS: CozyScreen[] = ["cover", "street", "place", "details", "reply", "
 export default async function CozyScreenPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ s?: string }> }) {
   const { slug } = await params;
   const { s } = await searchParams;
-  const screen = SCREENS.find((x) => x === s);
+  const print = s === "print"; // a postcard as it is printed
+  const screen = print ? "street" : SCREENS.find((x) => x === s);
   const inv = await load(slug);
   const tpl = await templateOfSlug(slug);
-  if (!inv || inv.status !== "published" || !screen || !(isCozyTemplate(tpl) || isPostcardTemplate(tpl))) notFound();
-  if (isPostcardTemplate(tpl)) return <Postcard template={tpl} content={parseContent(inv.content)} screen={screen} />;
+  if (!inv || inv.status !== "published" || !screen || !(isCozyTemplate(tpl) || isPostcardTemplate(tpl)) || (print && !isPostcardTemplate(tpl))) notFound();
+  if (isPostcardTemplate(tpl)) return <Postcard template={tpl} content={parseContent(inv.content)} screen={screen} print={print} />;
   return <CozyCity variant={cozyVariant(tpl)} content={parseContent(inv.content)} rsvpSlug={slug} calendarHref={`/${slug}/calendar.ics`} screen={screen} />;
 }

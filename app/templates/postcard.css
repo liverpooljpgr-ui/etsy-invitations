@@ -213,6 +213,18 @@ button.pc-mail { cursor:pointer; }
 .pc .music-btn { border-color:var(--second); background:#fff; color:var(--second); }
 body:has(.pc-fill) .music-btn { right:12px; bottom:auto; top:calc(env(safe-area-inset-top, 0px) + 56px); z-index:40; }
 
+/* printing, 5 x 7 inches: the card fills the whole page (its shape takes the tablet's layout); with no buttons the words stand a little bigger */
+.pc.pc-print .pc-card { width:100cqw; height:100cqh; }
+.pc.pc-print .pc-face { border-radius:0; box-shadow:none; }
+.pc.pc-print .pc-face > .pc-party { --tu:calc(var(--u) * 1.02); padding-top:calc((100cqh - 800 * var(--u)) * .55 + 92 * var(--u)); }
+/* on paper the lines have more air between them */
+.pc.pc-print .pc-party .pc-title { margin:calc(6 * var(--u)) 0 calc(11 * var(--u)); }
+.pc.pc-print .pc-party .pc-name { margin-top:calc(9 * var(--u)); }
+.pc.pc-print .pc-party .pc-age { margin-top:calc(3 * var(--u)); }
+.pc.pc-print .pc-party .pc-date { margin-top:calc(13 * var(--u)); }
+.pc.pc-print .pc-party .pc-place { margin-top:calc(11 * var(--u)) !important; line-height:1.4; }
+.pc.pc-print .pc-m-glow { opacity:.65; }
+
 /* the card is the whole screen: no room kept for a scrollbar beside it */
 html:has(.pc-fill) { scrollbar-gutter:auto; }
 
@@ -250,4 +262,12 @@ html:has(.pc-fill) { scrollbar-gutter:auto; }
   .pc[data-design="safari-adventure-birthday"] .pc-bottom3 { left:calc(300 * var(--u)); width:calc(100 * var(--u)); }
   .pc[data-design="safari-adventure-birthday"] .pc-bottom5 { left:calc(396 * var(--u)); right:auto; bottom:calc(-6 * var(--u) - 5px); width:calc(142 * var(--u)); }
   .pc[data-design="safari-adventure-birthday"] .pc-bottom4 { right:calc(-14 * var(--u)); width:calc(160 * var(--u)); }
+}
+/* on paper the boy’s words stand lower: there is no button row under them */
+.pc.pc-print[data-design="safari-adventure-birthday"] .pc-face > .pc-party { padding-top:calc((100cqh - 800 * var(--u)) * .55 + 82 * var(--u)); }
+/* the boy's animals a bit smaller on a tablet: each shrinks towards where it stands (the ones cut by the card's edge stay against it) */
+@container (min-aspect-ratio: 33/50) {
+  .pc:not(.pc-print)[data-design="safari-adventure-birthday"] :is(.pc-sideLeft, .pc-bottom1, .pc-bottom2, .pc-bottom3, .pc-bottom4, .pc-bottom5) { scale:.92; transform-origin:50% 100%; }
+  .pc:not(.pc-print)[data-design="safari-adventure-birthday"] :is(.pc-sideLeft, .pc-bottom1) { transform-origin:0 100%; }
+  .pc:not(.pc-print)[data-design="safari-adventure-birthday"] .pc-bottom4 { transform-origin:100% 100%; }
 }

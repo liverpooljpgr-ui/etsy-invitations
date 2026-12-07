@@ -17,6 +17,8 @@ type Props = {
   fill?: boolean;
   /** hold one screen still (editor preview, PDF) */
   screen?: CozyScreen;
+  /** the card for printing (5 x 7 inches): the party side without the buttons and the reply-by line */
+  print?: boolean;
   /** which postcard to paint */
   template?: string;
 };
@@ -155,7 +157,7 @@ function StampSide({ design, content: c, mode, onFlip }: { design: PostcardDesig
   );
 }
 
-function PartySide({ design, content: c, mode, rsvpSlug, calendarHref }: { design: PostcardDesign; content: Content; mode: "public" | "preview"; rsvpSlug?: string; calendarHref?: string }) {
+function PartySide({ design, content: c, mode, rsvpSlug, calendarHref, print }: { print?: boolean; design: PostcardDesign; content: Content; mode: "public" | "preview"; rsvpSlug?: string; calendarHref?: string }) {
   const t = c.texts;
   const ph = mode === "preview";
   const name = c.couple.first.trim() || (ph ? "Name" : "");
@@ -192,12 +194,16 @@ function PartySide({ design, content: c, mode, rsvpSlug, calendarHref }: { desig
             {address}
           </p>
         )}
-        <div className="pc-actions">
-          {directions && <a className="pc-btn pc-btn-dir" href={directions} target="_blank" rel="noopener noreferrer">Get directions</a>}
-          <RsvpForm slug={ph ? undefined : rsvpSlug} deadline={c.rsvp.deadline} maxParty={c.rsvp.maxParty} contactEmail={c.rsvp.email || t.czPhone} hostSelector=".pc" triggerClassName="pc-btn pc-btn-rsvp" trigger="RSVP" party labels={{ food: t.rsvpFoodLabel }} thanks={thanksOf(design, c, calendarHref)} />
-        </div>
-        {replyBy && (
-          <p className="pc-replyby" suppressHydrationWarning>{closed ? `Replies are closed${contacts ? `. Please ${contacts}` : ""}` : `Please reply by ${replyBy.month} ${replyBy.day}`}</p>
+        {!print && (
+          <>
+            <div className="pc-actions">
+              {directions && <a className="pc-btn pc-btn-dir" href={directions} target="_blank" rel="noopener noreferrer">Get directions</a>}
+              <RsvpForm slug={ph ? undefined : rsvpSlug} deadline={c.rsvp.deadline} maxParty={c.rsvp.maxParty} contactEmail={c.rsvp.email || t.czPhone} hostSelector=".pc" triggerClassName="pc-btn pc-btn-rsvp" trigger="RSVP" party labels={{ food: t.rsvpFoodLabel }} thanks={thanksOf(design, c, calendarHref)} />
+            </div>
+            {replyBy && (
+              <p className="pc-replyby" suppressHydrationWarning>{closed ? `Replies are closed${contacts ? `. Please ${contacts}` : ""}` : `Please reply by ${replyBy.month} ${replyBy.day}`}</p>
+            )}
+          </>
         )}
       </div>
     </div>
@@ -211,7 +217,7 @@ const thanksOf = (design: PostcardDesign, c: Content, calendarHref?: string) => 
   decor: <Img src={art(design, design.thanksPic)} cls="pc-thanks-art" />,
 });
 
-export function Postcard({ content, mode = "public", calendarHref, rsvpSlug, fill = true, screen, template }: Props) {
+export function Postcard({ content, mode = "public", calendarHref, rsvpSlug, fill = true, screen, template, print }: Props) {
   const design = postcardDesign(template) ?? POSTCARD_DESIGNS[0];
   const [flipped, setFlipped] = useState(false);
   const audio = useRef<HTMLAudioElement | null>(null);
@@ -251,10 +257,10 @@ export function Postcard({ content, mode = "public", calendarHref, rsvpSlug, fil
 
   if (screen) {
     return (
-      <div className={`${cls} pc-still`} style={look(design)} data-design={design.slug}>
+      <div className={`${cls} pc-still${print ? " pc-print" : ""}`} style={look(design)} data-design={design.slug}>
         <div className="pc-card">
           <div className={`pc-face${screen === "cover" ? "" : " pc-face-party"}`}>
-            {screen === "cover" ? <StampSide design={design} content={content} mode={mode} /> : <PartySide design={design} content={content} mode={mode} calendarHref={calendarHref} />}
+            {screen === "cover" ? <StampSide design={design} content={content} mode={mode} /> : <PartySide design={design} content={content} mode={mode} calendarHref={calendarHref} print={print} />}
           </div>
         </div>
         {(screen === "rsvp" || screen === "thanks") && (

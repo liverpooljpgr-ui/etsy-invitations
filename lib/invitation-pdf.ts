@@ -61,6 +61,33 @@ async function cozyPdf(page: import("puppeteer-core").Page, publicUrl: string, t
 }
 
 /**
+ * A postcard for printing: ONE page of 5 x 7 inches (the US A7 card) at 300 dots per inch, from the invitation's /screen?s=print page:
+ * the party side with every detail, without the buttons and the reply-by line.
+ */
+export async function renderPrintCard(publicUrl: string, title: string): Promise<Uint8Array> {
+  const browser = await launch();
+  try {
+    const page = await browser.newPage();
+    await page.setViewport({ width: 500, height: 700, deviceScaleFactor: 3 }); // 1500 x 2100 pixels
+    const res = await page.goto(`${publicUrl}/screen?s=print`, { waitUntil: "networkidle0", timeout: 45000 });
+    if (!res || !res.ok()) throw new Error("The invitation page could not be opened.");
+    await page.addStyleTag({ content: "nextjs-portal,.music-btn{display:none!important}" });
+    await page.evaluate(() => document.fonts.ready);
+    await new Promise((r) => setTimeout(r, 1200));
+    const jpg = await sharp(await page.screenshot({ type: "png" })).jpeg({ quality: 94, chromaSubsampling: "4:4:4" }).withMetadata({ density: 300 }).toBuffer();
+    const doc = await PDFDocument.create();
+    doc.setTitle(title);
+    doc.setAuthor("PIXELINVITE");
+    doc.setSubject("Printable card, 5 x 7 inches");
+    doc.setCreator("PIXELINVITE");
+    doc.addPage([360, 504]).drawImage(await doc.embedJpg(jpg), { x: 0, y: 0, width: 360, height: 504 }); // 72 points to an inch
+    return await doc.save();
+  } finally {
+    await browser.close();
+  }
+}
+
+/**
  * Opens the PUBLISHED invitation (the public page, exactly what guests see) in a headless phone-sized browser and takes one picture per
  * screen. Reduced motion is switched on, so the envelope opens at once and every screen is already in its final state.
  * A website-type design (`website`) gives ONE page: the page with its main objects (the cards, the photos, the mirror with the secret photo

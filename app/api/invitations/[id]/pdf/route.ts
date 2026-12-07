@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { renderInvitationPdf } from "@/lib/invitation-pdf";
+import { renderInvitationPdf, renderPrintCard } from "@/lib/invitation-pdf";
 import { templateOf } from "@/lib/template-of";
 import { cozyVariant, isCozyTemplate, isPostcardTemplate, isWebsiteTemplate } from "@/lib/templates";
 import { CITY_SCREENS } from "@/lib/designs/city";
@@ -34,12 +34,13 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ id: string 
     const tpl = await templateOf(id);
     const website = isWebsiteTemplate(tpl); // a website-type design: one page with the main objects only
     // the cozy designs (Christmas Amsterdam, Paris, New York, Green Christmas Door): one page per screen, from their own still screens
-    const cozyScreens = isPostcardTemplate(tpl) ? ["cover", "street"] : isCozyTemplate(tpl) ? (cozyVariant(tpl) === "door" || cozyVariant(tpl) === "browndoor" ? ["cover", "street", "reply"] : cozyVariant(tpl) === "disco" ? ["cover", "street", "place", "details"] : CITY_SCREENS) : undefined;
-    const pdf = await renderInvitationPdf(`${req.nextUrl.origin}/${inv.slug}`, names ? `${names} - ${website ? "website" : "invitation"}` : website ? "Website" : "Invitation", website, cozyScreens);
+    const cozyScreens = isCozyTemplate(tpl) ? (cozyVariant(tpl) === "door" || cozyVariant(tpl) === "browndoor" ? ["cover", "street", "reply"] : cozyVariant(tpl) === "disco" ? ["cover", "street", "place", "details"] : CITY_SCREENS) : undefined;
+    // a postcard: the card for printing; every other design: the keepsake copy of its screens
+    const pdf = isPostcardTemplate(tpl) ? await renderPrintCard(`${req.nextUrl.origin}/${inv.slug}`, names ? `${names} - printable card` : "Printable card") : await renderInvitationPdf(`${req.nextUrl.origin}/${inv.slug}`, names ? `${names} - ${website ? "website" : "invitation"}` : website ? "Website" : "Invitation", website, cozyScreens);
     return new NextResponse(Buffer.from(pdf), {
       headers: {
         "Content-Type": "application/pdf",
-        "Content-Disposition": `attachment; filename="${inv.slug}-invitation.pdf"`,
+        "Content-Disposition": `attachment; filename="${inv.slug}-${isPostcardTemplate(tpl) ? "card-5x7" : "invitation"}.pdf"`,
         "Cache-Control": "private, no-store",
       },
     });
