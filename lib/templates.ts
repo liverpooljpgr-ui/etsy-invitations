@@ -1,3 +1,5 @@
+import { cityDesign } from "@/lib/designs/city";
+
 /** The invitation designs we sell (and the Peach Website, a one-page wedding website). The slug is what the `templates` table stores; the page paints itself from it. */
 export const TEMPLATES = ["sage-story", "white-roses", "mono-script", "cupid-script", "lilac-script", "sage-forest", "christmas-party", "christmas-velvet", "peach-website", "burgundy-olive-website", "chandelier-garden-website", "country-dahlia-wedding-website", "christmas-amsterdam", "christmas-paris", "christmas-new-york", "green-christmas-door", "christmas-brown-door", "disco-maltipu-birthday"] as const;
 export type TemplateSlug = (typeof TEMPLATES)[number];
@@ -77,8 +79,8 @@ export const layoutTemplate = (slug: TemplateSlug): TemplateSlug => (slug === "c
 
 /** The designs built on the present and the street (Christmas Amsterdam, Christmas Paris): their own screens and editor. */
 /** Which street a cozy design is painted with */
-export const cozyVariant = (slug: string | null | undefined): "amsterdam" | "paris" | "newyork" | "door" | "browndoor" | "disco" => (slug === "disco-maltipu-birthday" ? "disco" : slug === "christmas-brown-door" ? "browndoor" : slug === "christmas-paris" ? "paris" : slug === "christmas-new-york" ? "newyork" : slug === "green-christmas-door" ? "door" : "amsterdam");
-export const isCozyTemplate = (slug: string | null | undefined): boolean => slug === "christmas-amsterdam" || slug === "christmas-paris" || slug === "christmas-new-york" || slug === "green-christmas-door" || slug === "christmas-brown-door" || slug === "disco-maltipu-birthday";
+export const cozyVariant = (slug: string | null | undefined): "amsterdam" | "paris" | "newyork" | "door" | "browndoor" | "disco" => cityDesign(slug)?.variant ?? (slug === "disco-maltipu-birthday" ? "disco" : slug === "christmas-brown-door" ? "browndoor" : slug === "green-christmas-door" ? "door" : "amsterdam");
+export const isCozyTemplate = (slug: string | null | undefined): boolean => !!cityDesign(slug) || isDoorTemplate(slug) || isDiscoTemplate(slug);
 /** The designs with a front door on the cover and a window inside (Green Christmas Door, Christmas Brown Door): their own editor screens */
 export const isDoorTemplate = (slug: string | null | undefined): boolean => slug === "green-christmas-door" || slug === "christmas-brown-door";
 

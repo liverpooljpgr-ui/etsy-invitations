@@ -4,7 +4,7 @@ import { PW_DEFAULTS, pwStored, type PwKey } from "@/lib/website-texts";
 import { czField, czSet, type CzKey } from "@/lib/cozy-texts";
 import { TimelineIcon, TIMELINE_ICONS } from "@/components/invitation/TimelineIcons";
 import Link from "next/link";
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Invitation } from "@/components/invitation/Invitation";
 import { WebsiteExperience } from "@/components/website/WebsiteExperience";
 import { applyPlan, parseContent, type Content, type PlanFeatures } from "@/lib/content/schema";
@@ -21,6 +21,9 @@ import { lookupPlaceFromLink } from "@/lib/maps-lookup";
 import { createBrowserSupabase } from "@/lib/supabase/browser";
 import { PdfLoader } from "@/components/PdfLoader";
 import { publishInvitation, saveDraft, unpublishInvitation } from "./actions";
+import { Field, FilePick, inputCls, PvEdit, PvFocus, Section, Switch } from "./ui";
+import { SectionsEditor } from "./SectionsEditor";
+import { CITY_SCREENS, CITY_SECTIONS, cityDesign } from "@/lib/designs/city";
 
 type Props = {
   id: string; title: string; slug: string; status: string;
@@ -55,14 +58,8 @@ const WEBSITE_STEPS: readonly Step[] = [
   { n: 15, label: "Own blocks", pv: "d-own", page: "details" },
   { n: 14, label: "Photos & publish", pv: "photo", page: "home" },
 ];
-// Christmas Amsterdam: the order of its screens (the present, the two street screens, the tree, the sky)
-const COZY_STEPS: readonly Step[] = [
-  { n: 21, label: "Cover" },
-  { n: 22, label: "Invitation" },
-  { n: 23, label: "Place" },
-  { n: 24, label: "Details" },
-  { n: 25, label: "RSVP" },
-];
+// the city designs: one step per section of the family (lib/designs/city)
+const CITY_STEPS: readonly Step[] = CITY_SECTIONS.map((s, i) => ({ n: 21 + i, label: s.step }));
 // Green Christmas Door: three screens (the door, the window with the star, the invitation card with every fact and the reply)
 const DOOR_STEPS: readonly Step[] = [
   { n: 21, label: "Cover" },
@@ -73,7 +70,6 @@ const DOOR_STEPS: readonly Step[] = [
 ];
 /** The cozy screen the preview shows for each step (Green Christmas Door: the card is one screen; "reply" opens it). */
 const DOOR_SCREENS = ["cover", "street", "reply", "rsvp", "thanks"] as const;
-const COZY_SCREENS = ["cover", "street", "place", "details", "reply"] as const;
 // Disco Maltipu Birthday: the cover, the date, the place, the last page with the reply button and the reply window (the form and its thank-you)
 const DISCO_STEPS: readonly Step[] = [
   { n: 21, label: "Cover" },
@@ -86,16 +82,7 @@ const DISCO_SCREENS = ["cover", "street", "place", "details", "rsvp"] as const;
 const GUEST_STEP = { n: 8, label: "Guest link" } as const; // appears only after the invitation is published (its index is the number of the other steps)
 /** The part of the website a preview area (data-pv name) lives on. */
 const pvPageOf = (k: string): "cover" | "home" | "details" => (k === "cover" ? "cover" : k.startsWith("d-") ? "details" : "home");
-/** The field in focus tells the preview (a phone) which area to show. */
-const PvFocus = createContext<(k: string | null) => void>(() => {});
-/** The area of the preview that belongs to the field being edited keeps its red dashed border for as long as the field has the focus. */
-const PvEdit = createContext<(k: string | null) => void>(() => {});
 
-const inputCls = "ui-input";
-
-function Field({ label, children, pv }: { label: string; children: React.ReactNode; pv?: string }) {
-  return <label className="ui-field" data-pv={pv}><span className="ui-label">{label}</span>{children}</label>;
-}
 
 /**
  * Phones: if the field being typed in is hidden behind the sticky header or the keyboard, bring it into the middle of the
@@ -123,71 +110,6 @@ const IconPlay = () => (
 const IconPublish = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14.2 1.8 7.1 8.9M14.2 1.8l-4.4 12.4-2.7-5.3-5.3-2.7z" /></svg>
 );
-
-/** iOS-style switch. */
-function Switch({ on, onChange, label, small }: { on: boolean; onChange: (v: boolean) => void; label: string; small?: boolean }) {
-  return (
-    <button type="button" role="switch" aria-checked={on} aria-label={label} onClick={() => onChange(!on)} className={small ? "ui-switch ui-switch-sm" : "ui-switch"}>
-      <span />
-    </button>
-  );
-}
-
-/** A "choose file" capsule (the native file input is hidden). */
-function FilePick({ accept, label, onFile }: { accept: string; label: string; onFile: (f: File | undefined) => void }) {
-  return (
-    <label className="ui-btn ui-btn-soft">
-      {label}
-      <input type="file" accept={accept} hidden onChange={(e) => { onFile(e.target.files?.[0]); e.target.value = ""; }} />
-    </label>
-  );
-}
-
-/** Focusing any field scrolls the live preview to the matching card (desktop side-by-side only). */
-function Section({ title, n, children, toggle, mobileHidden, pv, toggleLabel }: { title: string; n?: number; children: React.ReactNode; toggle?: { on: boolean; set: (v: boolean) => void }; mobileHidden?: boolean; pv?: string; toggleLabel?: string }) {
-  const focusKey = useContext(PvFocus);
-  const editKey = useContext(PvEdit);
-  const jump = (e: React.SyntheticEvent<HTMLElement>) => {
-    const key = (e.target as HTMLElement).closest("[data-pv]")?.getAttribute("data-pv") ?? pv;
-    // a phone: the small preview window follows the field (see pvKey in EditorForm)
-    if (!window.matchMedia("(min-width: 1024px)").matches) { focusKey(key ?? null); return; }
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // the preview shows the area of the field that has the focus (a website-type design names its areas with data-pv; the other designs scroll to their card);
-    // only the preview panel scrolls: scrollIntoView would also move the whole page under the cursor
-    let card: HTMLElement | null = null;
-    if (key) card = Array.from(document.querySelectorAll<HTMLElement>(`aside [data-pv="${key}"]`)).find((x) => x.getClientRects().length > 0) ?? null;
-    else if (n) card = document.querySelector<HTMLElement>(`aside [data-card="${n}"]`);
-    if (!card) return;
-    let box = card.parentElement;
-    while (box && !/(auto|scroll)/.test(getComputedStyle(box).overflowY)) box = box.parentElement;
-    if (!box) return;
-    const c = card.getBoundingClientRect(), b = box.getBoundingClientRect();
-    box.scrollTo({ top: box.scrollTop + (c.top - b.top) - (b.height - c.height) / 2, behavior: reduce ? "auto" : "smooth" });
-    if (key) { card.classList.remove("pv-flash"); void card.offsetWidth; card.classList.add("pv-flash"); setTimeout(() => card?.classList.remove("pv-flash"), 1700); }
-  };
-  const cut = title.indexOf(" · ");
-  const num = cut > 0 ? title.slice(0, cut).replace(/^(Card|Screen) /, "") : "";
-  const name = cut > 0 ? title.slice(cut + 3) : title;
-  return (
-    <section
-      onFocus={(e) => { jump(e); editKey((e.target as HTMLElement).closest("[data-pv]")?.getAttribute("data-pv") ?? pv ?? null); }}
-      onBlur={(e) => { const to = e.relatedTarget as HTMLElement | null; if (!to || !to.closest(".ui-section")) editKey(null); }}
-      onClickCapture={jump} className={`ui-section ${mobileHidden ? "max-lg:hidden" : "wiz-in"}`}>
-      <div className="ui-sec-row">
-        <h2 className="ui-sec-head">{num && <span className="ui-badge">{num}</span>}{name}</h2>
-        {toggle && (
-          <span className="ui-sec-toggle">
-            <span>{toggleLabel ?? "Show page to guests"}</span>
-            <Switch small on={toggle.on} onChange={toggle.set} label={`${toggleLabel ?? "Show page to guests"}: ${name}`} />
-          </span>
-        )}
-      </div>
-      <div className={`ui-group ${toggle && !toggle.on ? "ui-group-off" : ""}`} inert={toggle && !toggle.on ? true : undefined}>
-        <div className={`ui-fields ${toggle && !toggle.on ? "ui-dim" : ""}`}>{children}</div>
-      </div>
-    </section>
-  );
-}
 
 /** Downscale + re-encode as WebP in the browser (also strips EXIF/GPS). */
 async function prepareImage(file: File): Promise<Blob> {
@@ -218,8 +140,9 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
   const cozy = isCozyTemplate(template); // Christmas Amsterdam: its own screens, every word editable
   const disco = isDiscoTemplate(template); // Disco Maltipu Birthday: the cozy words, on its own pages
   const door = isDoorTemplate(template); // Green Christmas Door and Christmas Brown Door: the cozy words, on their own screens
-  const cozyScreens = disco ? DISCO_SCREENS : door ? DOOR_SCREENS : COZY_SCREENS;
-  const baseSteps: readonly Step[] = website ? WEBSITE_STEPS : disco ? DISCO_STEPS : door ? (template === "christmas-brown-door" ? DOOR_STEPS.map((x) => (x.n === 22 ? { ...x, label: "Room" } : x)) : DOOR_STEPS) : cozy ? COZY_STEPS : STEPS;
+  const city = cityDesign(template); // Christmas Amsterdam, Paris, New York
+  const cozyScreens = disco ? DISCO_SCREENS : door ? DOOR_SCREENS : CITY_SCREENS;
+  const baseSteps: readonly Step[] = website ? WEBSITE_STEPS : disco ? DISCO_STEPS : door ? (template === "christmas-brown-door" ? DOOR_STEPS.map((x) => (x.n === 22 ? { ...x, label: "Room" } : x)) : DOOR_STEPS) : city ? CITY_STEPS : STEPS;
   const guestIdx = baseSteps.length; // the index of the Guest link tab (it appears after publishing)
   const [step, setStep] = useState(() => Math.max(0, Math.min((initialStep ?? 1) - 1, initialStatus === "published" ? guestIdx : guestIdx - 1))); // phone wizard
   const [typing, setTyping] = useState(false); // phone keyboard is up: fold the header away so the field stays visible
@@ -1120,86 +1043,8 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
             <p className="ui-help">The card says “Thank you for your reply, Name!”, then this sentence. A guest who is coming also gets an “Add to calendar” link.</p>
           </Section>
           </>
-          ) : cozy ? (<>
-          {/* Christmas Amsterdam: one step per screen, in the order guests see them. Every line can be written (an empty field shows the design's own words, in grey). */}
-          <Section n={21} mobileHidden={step !== 0} title="1 · Cover · the present">
-            <Field label="Small line at the top"><input className={inputCls} maxLength={60} {...cz("czCoverTop")} /></Field>
-            <Field label="Title"><input className={inputCls} maxLength={60} {...cz("czCoverTitle", template === "christmas-paris" || template === "christmas-new-york" ? "a Christmas Invitation" : undefined)} /></Field>
-            <Field label="Line under the present"><input className={inputCls} maxLength={60} {...cz("czCoverHint")} /></Field>
-            <div className="ui-field">
-              <span className="ui-label">Background music (optional)</span>
-              <SongPicker currentUrl={draft.music?.url ?? null} template={template} onPick={(song) => set("music", { url: song.url, name: song.name })} />
-              <span className="ui-help">Or use your own song:</span>
-              <div className="ui-media">
-                <FilePick accept="audio/mpeg,.mp3" label={draft.music ? "Change song" : "Choose an MP3"} onFile={(f) => void onMusic(f)} />
-                {draft.music && <button type="button" onClick={() => set("music", null)} className="ui-btn ui-btn-danger ui-btn-sm">Remove</button>}
-              </div>
-              {draft.music && (
-                <>
-                  <p className="ui-help" style={{ color: "var(--ui-label)" }}>{draft.music.name || "Your song"}</p>
-                  <audio controls preload="none" src={draft.music.url} className="ui-audio" />
-                </>
-              )}
-              <p className="ui-help">Plays when your guest taps the present. Your own MP3 can be up to 4 MB; please use music you have the right to share.</p>
-            </div>
-          </Section>
-
-          <Section n={22} mobileHidden={step !== 1} title="2 · Invitation · the street">
-            <Field label="Small line above the title"><input className={inputCls} maxLength={60} {...cz("czIntro")} /></Field>
-            <Field label="Title"><input className={inputCls} maxLength={60} {...cz("czTitle")} /></Field>
-            <Field label="Hosted by (the hosts' name)"><input className={inputCls} maxLength={40} autoComplete="off" placeholder="The Martins" value={draft.couple.first} onChange={(e) => set("couple", { ...draft.couple, first: e.target.value })} /></Field>
-            <div className="ui-two">
-              <Field label="Date"><DateInput order={dateOrder} value={draft.event.date} onChange={(date) => set("event", { ...draft.event, date })} /></Field>
-              <Field label="Time"><TimeInput value={draft.event.time} onChange={(time) => set("event", { ...draft.event, time })} /></Field>
-            </div>
-            <Field label="Button"><input className={inputCls} maxLength={30} {...cz("czWhere")} /></Field>
-          </Section>
-
-          <Section n={23} mobileHidden={step !== 2} title="3 · Place · the street goes on">
-            <Field label="Small line above the place"><input className={inputCls} maxLength={60} {...cz("czPlaceIntro")} /></Field>
-            <PlaceSearch label="Find the place" placeholder="Restaurant or home, an address or a Google Maps link" onPick={pickVenue} />
-            <MapPicker query={[draft.event.venue, draft.event.address].filter(Boolean).join(", ")} center={venuePos} onPick={pickVenue} />
-            <Field label="Name of the place"><input className={inputCls} maxLength={120} value={draft.event.venue} onChange={(e) => set("event", { ...draft.event, venue: e.target.value })} /></Field>
-            <Field label="Full address (Enter starts a new line)">
-              <textarea className={inputCls} rows={3} maxLength={300} value={draft.event.address} onChange={(e) => set("event", { ...draft.event, address: e.target.value })} />
-            </Field>
-            <Field label="Map link (https://…)">
-              <input className={inputCls} inputMode="url" maxLength={500} value={draft.event.mapUrl} onChange={(e) => set("event", { ...draft.event, mapUrl: e.target.value })}
-                onPaste={(e) => { const t = e.clipboardData.getData("text"); if (isMapsLink(t)) void fillVenueFromLink(t); }} onBlur={(e) => void fillVenueFromLink(e.target.value)} />
-              {mapNote && <span className="ui-help">{mapNote}</span>}
-            </Field>
-            <div className="ui-two">
-              <Field label="Map link text"><input className={inputCls} maxLength={40} {...cz("czDirections")} /></Field>
-              <Field label="Button"><input className={inputCls} maxLength={30} {...cz("czDetailsButton")} /></Field>
-            </div>
-          </Section>
-
-          <Section n={24} mobileHidden={step !== 3} title="4 · Details · by the Christmas tree">
-            <Field label="Title"><input className={inputCls} maxLength={40} {...cz("czDetailsTitle")} /></Field>
-            <Field label="First block · heading"><input className={inputCls} maxLength={30} placeholder="Secret Santa" {...tp("detailsExtraTitle")} /></Field>
-            <Field label="First block · text"><textarea className={inputCls} rows={2} maxLength={300} placeholder="Bring one small wrapped gift, up to $20. Keep it small and thoughtful." value={draft.texts.detailsExtraText} onChange={(e) => set("texts", { ...draft.texts, detailsExtraText: e.target.value })} /></Field>
-            <Field label="Second block · heading"><input className={inputCls} maxLength={30} placeholder="Dress code" {...tp("detailsDressCode")} /></Field>
-            <Field label="Second block · text"><textarea className={inputCls} rows={2} maxLength={160} placeholder="Festive but comfortable: warm knits, velvet and a touch of red." value={draft.dressCode.note ?? ""} onChange={(e) => set("dressCode", { ...draft.dressCode, note: e.target.value })} /></Field>
-            <Field label="Button"><input className={inputCls} maxLength={40} {...cz("czComeButton")} /></Field>
-            <p className="ui-help">Two blocks fit above the tree. Leave a block empty and it is not shown.</p>
-          </Section>
-
-          <Section n={25} mobileHidden={step !== 4} title="5 · RSVP · under the star">
-            <Field label="Title"><input className={inputCls} maxLength={40} {...cz("czReplyTitle")} /></Field>
-            <Field label="Reply by"><DateInput order={dateOrder} value={draft.rsvp.deadline} onChange={(deadline) => set("rsvp", { ...draft.rsvp, deadline })} /></Field>
-            <Field label="Warm line"><input className={inputCls} maxLength={140} {...cz("czClosing")} /></Field>
-            <Field label="Link back to the street"><input className={inputCls} maxLength={40} {...cz("czDown")} /></Field>
-            <Field label="Reply to (email)"><input type="email" className={inputCls} maxLength={200} value={draft.rsvp.email} onChange={(e) => set("rsvp", { ...draft.rsvp, email: e.target.value })} /></Field>
-            <Field label="Most guests in one reply">
-              <select className={inputCls} value={draft.rsvp.maxParty} onChange={(e) => set("rsvp", { ...draft.rsvp, maxParty: Number(e.target.value) })}>
-                {[1, 2, 3, 4, 5, 6, 8, 10].map((n) => <option key={n} value={n}>{n}</option>)}
-              </select>
-            </Field>
-            <p className="ui-label" style={{ margin: "6px 0 0" }}>The reply form</p>
-            <Field label="Food question"><input className={inputCls} maxLength={60} {...cz("rsvpFoodLabel", "Food allergy, if any")} /></Field>
-            <p className="ui-help">Guests reply in the invitation until the “Reply by” date. After that day the form closes and guests see your e-mail address. You will see every reply in the Guest link tab once the invitation is published.</p>
-          </Section>
-          </>
+          ) : city ? (
+            <SectionsEditor sections={CITY_SECTIONS} wording={city.wording} form={{ draft, set, cz, tp, template, dateOrder, step, screenToggle, onMusic, venue: { pos: venuePos, pick: pickVenue, fromLink: fillVenueFromLink, note: mapNote } }} />
           ) : (<>
           <Section n={1} mobileHidden={step !== 0} title={party ? "Screen 1 · Cover (envelope)" : "Card 1 · Cover (the envelope screen)"}>
             {party ? (

@@ -1,3 +1,5 @@
+import { cityDesign } from "@/lib/designs/city";
+
 /** Songs every customer can pick without uploading their own (files live in public/music). */
 export type LibrarySong = { id: string; name: string; url: string; /** seconds: the guest's page starts the song here (and goes back here when it ends), skipping a slow beginning */ start?: number; /** only offered for this design (the Christmas party has its own songs) */ only?: string };
 
@@ -34,8 +36,9 @@ export function songsFor(template: string | undefined): LibrarySong[] {
   if (template === "green-christmas-door") return MUSIC_LIBRARY.filter((s) => s.only === "green-christmas-door"); // only its own two songs
   if (template === "christmas-brown-door") return MUSIC_LIBRARY.filter((s) => s.only === "christmas-brown-door").concat(MUSIC_LIBRARY.filter((s) => s.only === "green-christmas-door")); // its serenade and the door songs
   if (template === "disco-maltipu-birthday") return MUSIC_LIBRARY.filter((s) => s.only === "disco-maltipu-birthday"); // only its own three songs
-  if (template === "christmas-paris") return MUSIC_LIBRARY.filter((s) => s.only === "christmas-paris").concat(MUSIC_LIBRARY.filter((s) => s.only === "christmas-party"));
-  return MUSIC_LIBRARY.filter((s) => (template === "christmas-party" || template === "christmas-velvet" || template === "christmas-amsterdam" || template === "christmas-paris" || template === "christmas-new-york" || template === "green-christmas-door" ? s.only === "christmas-party" : !s.only));
+  const city = cityDesign(template);
+  if (city) return city.songGroups.flatMap((group) => MUSIC_LIBRARY.filter((s) => s.only === group));
+  return MUSIC_LIBRARY.filter((s) => (template === "christmas-party" || template === "christmas-velvet" || template === "green-christmas-door" ? s.only === "christmas-party" : !s.only));
 }
 
 /** Where a song of the library starts on a guest's page (0 for an uploaded song or one that plays from its beginning). */

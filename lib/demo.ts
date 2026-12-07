@@ -1,5 +1,6 @@
 import { defaultContent, type Content } from "@/lib/content/schema";
 import { isPartyTemplate } from "@/lib/templates";
+import { cityDesign } from "@/lib/designs/city";
 
 /** The address of a demo is the name of the design as customers know it ("Pure Jasmin" is /demo/pure-jasmin), not its internal name (which stays "white-roses", because guest links and files use it). The old addresses go to the new ones. */
 const DEMO_ADDRESS: Record<string, string> = {
@@ -68,12 +69,10 @@ export function demoContent(now = new Date(), template?: string): Content {
     hotel: { name: "Grand Hotel Lakeside", address: "5 Via Roma, Lake Como, Italy\nBook with code ANNA-DANIEL" },
     rsvp: { deadline: day(7), email: "hello@example.com", note: "", online: true, maxParty: 6 },
     ...(template === "christmas-party" ? christmasPartyDemo(now) : {}),
-    ...(template === "christmas-amsterdam" ? christmasAmsterdamDemo(now) : {}),
-    ...(template === "christmas-new-york" ? christmasAmsterdamDemo(now) : {}),
+    ...(cityDesign(template) ? christmasAmsterdamDemo(now) : {}), // the city designs share their words and song
     ...(template === "green-christmas-door" ? { ...christmasAmsterdamDemo(now), music: { url: "/music/holiday-christmas-music-1.mp3", name: "Holiday Christmas Music I" } } : {}), // the same words as Christmas Amsterdam, its own song // the same words as Christmas Amsterdam
     ...(template === "christmas-brown-door" ? { ...christmasAmsterdamDemo(now), music: { url: "/music/christmas-serenade.mp3", name: "The Crooner's Christmas Serenade" } } : {}), // the same words, its own serenade
     ...(template === "disco-maltipu-birthday" ? discoDemo(now) : {}), // a girls' birthday: its own words and song
-    ...(template === "christmas-paris" ? christmasAmsterdamDemo(now) : {}), // the same words and the same song as Christmas Amsterdam
   };
 }
 
