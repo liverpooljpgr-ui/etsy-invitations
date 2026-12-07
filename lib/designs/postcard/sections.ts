@@ -7,7 +7,7 @@ import type { PostcardDesign } from "./types";
  *   stamp side: texts.coverBottom (title), texts.venueIntro (the "To:" line), texts.czCoverHint (button)
  *   party side: texts.coverIntro, texts.headline (the big title), texts.saveTheDate, couple.first (the child), texts.closing (the age line)
  */
-export const sectionsOf = ({ words: w, demo, occasion }: PostcardDesign): readonly SectionDef[] => [
+export const sectionsOf = ({ words: w, occasion }: PostcardDesign): readonly SectionDef[] => [
   {
     screen: "cover", step: "Stamp side", title: "The stamp side",
     fields: [
@@ -23,7 +23,7 @@ export const sectionsOf = ({ words: w, demo, occasion }: PostcardDesign): readon
       { type: "text", key: "coverIntro", label: "Small line at the top", max: 40, placeholder: w.kicker },
       { type: "text", key: "headline", label: "Big title", max: 40, placeholder: w.title },
       { type: "text", key: "saveTheDate", label: "Line above the name", max: 40, placeholder: w.join },
-      { type: "host", label: occasion === "birthday" ? "Birthday child's name" : "Hosted by", max: 20, placeholder: demo.child },
+      { type: "host", label: occasion === "birthday" ? "Birthday child's name" : "Hosted by", max: 20, placeholder: "" }, // empty: a sample name there reads as one already filled in
       { type: "text", key: "closing", label: "Line under the name", max: 40, placeholder: w.age },
       { type: "dateTime" },
       { type: "venue", searchPlaceholder: "A home, a play centre, an address or a Google Maps link" },
