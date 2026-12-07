@@ -279,3 +279,7 @@
 /* an upright tablet: the lying dogs are bigger, spreading past the phone's column (the screen has room at both sides) */
 @container (min-aspect-ratio: 62/100) and (max-aspect-ratio: 1/1) and (min-width: 560px) { .bcs { --dogs:1.45; } }
 .bl-dogs { left:calc(50% - var(--p) * 193 * var(--dogs, 1)); width:calc(var(--p) * 386 * var(--dogs, 1)); }
+
+/* a guest's page or the demo on a computer or a wide tablet: the framed screen is a real tablet screen (768 x 1024, as in "Preview animation"),
+   scaled down to fit the window by CozyCity */
+@media (min-width: 820px) { .gx-stage .gx-screen.gx-disco { width:796px; height:1052px; } }

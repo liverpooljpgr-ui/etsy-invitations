@@ -29,6 +29,8 @@ export default async function DemoPage({ params, searchParams }: { params: Promi
   const template = designOfDemo(address);
   if (!(TEMPLATES as readonly string[]).includes(template) || !(await nameOf(template))) notFound();
   const etsy = etsyListing(template);
+  // Christmas Brown Door has its own words and music button at the top: there the Etsy button stands at the bottom (and the sound button above it)
+  const etsyBelow = template === "christmas-brown-door";
   return (
     <main className="px-4 py-6">
       {!bare && (
@@ -42,13 +44,17 @@ export default async function DemoPage({ params, searchParams }: { params: Promi
       {!bare && etsy && (
         <a
           href={etsy}
+          className="demo-etsy"
           target="_blank"
           rel="noopener noreferrer"
-          style={{ position: "fixed", top: 10, right: 10, zIndex: 60, width: "max-content", maxWidth: "calc(100vw - 130px)", padding: "12px 22px", borderRadius: 999, background: "#F1641E", color: "#fff", font: "700 14px/1.2 system-ui, sans-serif", letterSpacing: ".05em", textAlign: "center", textDecoration: "none", boxShadow: "0 3px 12px rgba(0,0,0,.28)" }}
+          style={{ position: "fixed", top: 10, right: 10, zIndex: 60, width: "max-content", maxWidth: "calc(100vw - 130px)", padding: "12px 22px", borderRadius: 999, background: "#F1641E", color: "#fff", font: "700 14px/1.2 system-ui, sans-serif", letterSpacing: ".05em", textAlign: "center", textDecoration: "none", boxShadow: "0 3px 12px rgba(0,0,0,.28)", ...(etsyBelow ? { top: "auto", bottom: 10, right: "auto", left: "50%", transform: "translateX(-50%)", maxWidth: "none", whiteSpace: "nowrap" as const, padding: "11px 20px", fontSize: 12 } : {}) }}
         >
           CLICK HERE TO SEE IT ON ETSY
         </a>
       )}
+      {!bare && etsy && etsyBelow && <style>{".bd-hear{bottom:calc(env(safe-area-inset-bottom, 0px) + 62px)}.gx-browndoor .bd .dc-hint{top:calc(env(safe-area-inset-top, 0px) + 50px)}"}</style>}
+      {/* Disco Maltipu Birthday on a phone or tablet: the date stands at the very top, so the Etsy button goes to the bottom and the cover's hint above it */}
+      {!bare && etsy && template === "disco-maltipu-birthday" && <style>{"@media (max-width:819px){.demo-etsy{top:auto!important;bottom:10px!important;right:auto!important;left:50%;transform:translateX(-50%);max-width:none!important;white-space:nowrap;padding:11px 20px!important;font-size:12px!important}.gx-disco .bc-hint{bottom:calc(env(safe-area-inset-bottom, 0px) + 54px)!important}}"}</style>}
       <Experience content={demoContent(new Date(), template)} mode="public" calendarHref={`/demo/calendar.ics?t=${template}`} template={template as TemplateSlug} />
     </main>
   );

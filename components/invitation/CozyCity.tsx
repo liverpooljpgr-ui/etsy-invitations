@@ -129,7 +129,7 @@ export function CozyCity({ content, rsvpSlug, calendarHref, fill = true, startOp
   const screenEl = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = screenEl.current;
-    if (!fill || variant !== "browndoor" || !el) return;
+    if (!fill || (variant !== "browndoor" && variant !== "disco") || !el) return; // Disco Maltipu Birthday is framed the same way
     const fit = () => { el.style.zoom = window.innerWidth >= 820 ? String(Math.min(1, (window.innerHeight - 48) / 1052, (window.innerWidth - 32) / 796)) : ""; };
     fit();
     window.addEventListener("resize", fit);
