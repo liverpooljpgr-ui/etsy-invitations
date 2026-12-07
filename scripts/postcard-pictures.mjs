@@ -20,20 +20,31 @@ const shot = async (screen) => {
   return page.screenshot({ type: "png" });
 };
 const front = await shot("street");
-const cover = await shot("cover");
 const files = await page.evaluate(() => ({ ...document.getElementById("pc-files")?.dataset }));
-const backdrop = await page.evaluate(() => getComputedStyle(document.querySelector(".pc")).getPropertyValue("--backdrop").trim());
 await browser.close();
 if (!files.thumb || !files.share) throw new Error("no such postcard: is the slug right?");
+const file = (address) => `public${address.split("?")[0]}`;
 
-await sharp(front).resize(400).webp({ quality: 84 }).toFile(`public${files.thumb}`);
+await sharp(front).resize(400).webp({ quality: 84 }).toFile(file(files.thumb));
 await sharp(front).resize(300, 533, { fit: "cover", position: "top" }).webp({ quality: 84 }).toFile(`public/demo-thumbs/${slug}.webp`);
-// the link preview: the two sides next to each other (no names on the stamp side's title, only the sample child's)
-const side = (img) => sharp(img).resize({ height: 560 }).toBuffer();
-const [a, b] = await Promise.all([side(cover), side(front)]);
-const w = (await sharp(a).metadata()).width;
-await sharp({ create: { width: 1200, height: 630, channels: 3, background: backdrop } })
-  .composite([{ input: a, left: 600 - w - 30, top: 35 }, { input: b, left: 630, top: 35 }])
-  .jpeg({ quality: 86 })
-  .toFile(`public${files.share}`);
-console.log(`thumb: public${files.thumb}\ndemo thumb: public/demo-thumbs/${slug}.webp\nshare card: public${files.share}`);
+
+// the link preview: an airmail envelope with one picture on it
+const c = JSON.parse(files.colors);
+const W = 1200, H = 630, x = 70, y = 40, w = 1060, h = 550;
+const stripes = Array.from({ length: 60 }, (_, i) => `<path d="M${i * 56 - 700} 700 l700 -700 h28 l-700 700z" fill="${i % 2 ? c.mark : c.accent}"/>`).join("");
+const envelope = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
+  <defs><pattern id="dots" width="46" height="46" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="4" fill="#fff" fill-opacity=".34"/></pattern><clipPath id="env"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="26"/></clipPath></defs>
+  <rect width="100%" height="100%" fill="${c.backdrop}"/><rect width="100%" height="100%" fill="url(#dots)"/>
+  <rect x="${x}" y="${y + 10}" width="${w}" height="${h}" rx="26" fill="#000" fill-opacity=".14"/>
+  <g clip-path="url(#env)"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c.paper}"/>${stripes}<rect x="${x + 24}" y="${y + 24}" width="${w - 48}" height="${h - 48}" rx="10" fill="${c.paper}"/>
+    <g fill="none" stroke="${c.ink}" stroke-opacity=".22" stroke-width="3" stroke-linejoin="round">
+      <path d="M${x + 24} ${y + h - 24} L${W / 2 - 130} ${H / 2 + 20} M${x + w - 24} ${y + h - 24} L${W / 2 + 130} ${H / 2 + 20}"/>
+      <path d="M${x + 24} ${y + 24} L${W / 2 - 40} ${H / 2 + 60} Q${W / 2} ${H / 2 + 88} ${W / 2 + 40} ${H / 2 + 60} L${x + w - 24} ${y + 24}"/>
+    </g></g></svg>`);
+const pic = await sharp(`public${files.pic}`).resize({ width: 560, height: 470, fit: "inside" }).toBuffer();
+const size = await sharp(pic).metadata();
+await sharp(envelope)
+  .composite([{ input: pic, left: Math.round((W - size.width) / 2), top: Math.round((H - size.height) / 2) }])
+  .jpeg({ quality: 88 })
+  .toFile(file(files.share));
+console.log(`thumb: ${file(files.thumb)}\ndemo thumb: public/demo-thumbs/${slug}.webp\nshare card: ${file(files.share)}`);

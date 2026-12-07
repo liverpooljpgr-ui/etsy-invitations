@@ -19,7 +19,8 @@ export const partyAnimals = {
   blurb: "An animated birthday postcard for a children's party: it flips to one screen with party animals, the details, directions and the reply.",
 
   art: "/templates/party-animals/v1",
-  shareCard: "/share-card-party-animals.jpg",
+  shareCard: "/share-card-party-animals.jpg?v=2", // a new number makes chat apps fetch it again
+  sharePic: "parrot",
   thumb: "/templates/party-animals/v1/thumb.webp",
 
   colors: {

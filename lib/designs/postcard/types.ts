@@ -54,6 +54,8 @@ export type PostcardDesign = {
   /** folder of its pictures */
   art: string;
   shareCard: string;
+  /** the one picture on the envelope of the link preview */
+  sharePic: string;
   thumb: string;
 
   colors: {

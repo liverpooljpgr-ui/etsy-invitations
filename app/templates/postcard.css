@@ -69,7 +69,7 @@ button.pc-mail { cursor:pointer; }
 .pc-date span { padding:calc(5 * var(--u)) 0; border-block:calc(2 * var(--u)) dotted var(--line); min-height:calc(30 * var(--u)); }
 .pc-date b { font-family:var(--f-display); font-weight:400; font-size:calc(46 * var(--u)); line-height:1; color:var(--second); }
 .pc-place { margin-top:calc(10 * var(--u)) !important; max-width:calc(290 * var(--u)); font-size:calc(14.5 * var(--u)); font-weight:600; line-height:1.35; white-space:pre-line; }
-.pc-place strong { display:block; font-weight:800; }
+.pc-place strong { display:block; font-weight:800; font-size:calc(14.5 * var(--u) + 4px); }
 .pc-actions { display:flex; gap:calc(10 * var(--u)); margin-top:calc(16 * var(--u) + 10px); }
 .pc-btn { display:inline-flex; align-items:center; justify-content:center; min-height:max(44px, calc(46 * var(--u))); padding:0 calc(22 * var(--u)); border:0; border-radius:999px; font-family:var(--f-display); font-size:calc(19 * var(--u)); letter-spacing:.04em; color:#fff; text-decoration:none; cursor:pointer; box-shadow:0 5px 14px color-mix(in srgb, var(--ink) 22%, transparent); }
 .pc-btn-dir { background:var(--second); }
@@ -92,10 +92,13 @@ button.pc-mail { cursor:pointer; }
 .pc-ground1 { left:calc(46 * var(--u)); width:calc(80 * var(--u) * var(--k, 1)); }
 .pc-ground2 { display:none; }
 .pc-ground3 { right:calc(-10 * var(--u)); width:calc(100 * var(--u) * var(--k, 1)); }
-.pc-bottom1 { left:0; bottom:0; width:calc(89 * var(--u) * var(--k, 1)); }
-.pc-bottom2 { left:calc(82 * var(--u)); bottom:calc(-4 * var(--u)); width:calc(133 * var(--u) * var(--k, 1)); }
-.pc-bottom3 { left:calc(217 * var(--u)); bottom:calc(-6 * var(--u)); width:calc(85 * var(--u) * var(--k, 1)); }
-.pc-bottom4 { right:calc(-15 * var(--u)); bottom:calc(-6 * var(--u)); width:calc(120 * var(--u) * var(--k, 1)); }
+/* the bottom row has its own size (--b) and holds together on any phone: the tiger stands beside the zebra, just clear of its bubble gum,
+   the turtle halfway between the elephant and the tiger */
+.pc-bottom1, .pc-bottom2, .pc-bottom3, .pc-bottom4 { --b:min(100cqw / 390, 100cqh / 740); }
+.pc-bottom1 { left:0; bottom:0; width:calc(89 * var(--b) * var(--k, 1)); }
+.pc-bottom2 { left:calc(50% - 117 * var(--b)); bottom:calc(-4 * var(--b)); width:calc(124 * var(--b) * var(--k, 1)); }
+.pc-bottom3 { right:calc(114 * var(--b)); bottom:calc(-6 * var(--b)); width:calc(85 * var(--b) * var(--k, 1)); }
+.pc-bottom4 { right:calc(-15 * var(--b)); bottom:calc(-6 * var(--b)); width:calc(120 * var(--b) * var(--k, 1)); }
 
 /* a phone: the buttons stand one under the other, and "Get directions" is a plain underlined link */
 @container not (min-aspect-ratio: 33/50) {
@@ -126,9 +129,10 @@ button.pc-mail { cursor:pointer; }
   .pc-ground1 { left:calc(70 * var(--u)); }
   .pc-ground2 { left:calc(30 * var(--u)); width:calc(130 * var(--u) * var(--k, 1)); }
   .pc-ground3 { right:calc(-20 * var(--u)); width:calc(170 * var(--u) * var(--k, 1)); }
+  .pc-bottom1, .pc-bottom2, .pc-bottom3, .pc-bottom4 { --b:var(--u); }
   .pc-bottom1 { width:calc(140 * var(--u) * var(--k, 1)); }
   .pc-bottom2 { left:calc(118 * var(--u)); width:calc(218 * var(--u) * var(--k, 1)); }
-  .pc-bottom3 { left:calc(346 * var(--u)); width:calc(138 * var(--u) * var(--k, 1)); }
+  .pc-bottom3 { right:auto; left:calc(346 * var(--u)); width:calc(138 * var(--u) * var(--k, 1)); }
   .pc-bottom4 { right:calc(-26 * var(--u)); width:calc(194 * var(--u) * var(--k, 1)); }
 }
 

@@ -18,6 +18,7 @@ Pictures on a plain white background, one thing per picture (a sheet of stickers
 | `hero` | the big picture of the stamp side | parrot |
 | `stampPic` | on the postage stamp | cake |
 | `thanksPic` | above the thank-you | cupcake |
+| `sharePic` | on the envelope of the link preview | parrot |
 
 Any slot may stay empty. Also: the words, the colours, and up to a few songs (`public/music/<id>.mp3`) you have the right to use.
 

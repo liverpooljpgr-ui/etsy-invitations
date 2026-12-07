@@ -4,12 +4,6 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 /** Random guest-link codes made by createPurchase look like "k7m2xq9p" (8 characters, no vowels trick letters i / l / o / 0 / 1). */
 export const RANDOM_SLUG = /^[a-hj-km-np-z2-9]{8}$/;
 
-// wedding words, used when two couples have the same names
-const WORDS = [
-  "forever", "love", "vows", "bliss", "together", "rings", "evermore", "romance", "bouquet", "happily",
-  "devoted", "cherish", "blossom", "honey", "always", "union", "aisle", "sweetheart", "wedding", "celebration",
-];
-
 const CYRILLIC: Record<string, string> = {
   а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "yo", ж: "zh", з: "z", и: "i", й: "y", к: "k", л: "l", м: "m",
   н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "f", х: "kh", ц: "ts", ч: "ch", ш: "sh", щ: "shch",
@@ -23,43 +17,6 @@ export function slugPart(name: string, max = 12): string {
   return latin.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "").slice(0, max);
 }
 
-/**
- * A readable guest-link address from the couple's names: "anna-and-richard". If another couple already has it, a wedding
- * word is added ("anna-and-richard-forever"); in the very unlikely case all of those are taken too, a number is added.
- * Returns null when the names give nothing usable (for example names in a script we can not write in latin letters).
- */
-export async function pickNameSlug(db: SupabaseClient, first: string, second: string): Promise<string | null> {
-  const a = slugPart(first), b = slugPart(second);
-  if (!a || !b) return null;
-  const base = `${a}-and-${b}`;
-
-  const free = async (slug: string) => {
-    if (slug.length < 3 || slug.length > 40) return false;
-    const [{ data: taken }, { data: reserved }, { data: old }] = await Promise.all([
-      db.from("invitations").select("id").eq("slug", slug).maybeSingle(),
-      db.from("reserved_slugs").select("slug").eq("slug", slug).maybeSingle(),
-      db.from("invitation_slug_history").select("old_slug").eq("old_slug", slug).maybeSingle(),
-    ]);
-    return !taken && !reserved && !old;
-  };
-
-  if (await free(base)) return base;
-  // start the word list at a different place for different names, so the same word is not always the first choice
-  const start = [...base].reduce((n, ch) => n + ch.charCodeAt(0), 0) % WORDS.length;
-  for (let i = 0; i < WORDS.length; i++) {
-    const s = `${base}-${WORDS[(start + i) % WORDS.length]}`;
-    if (await free(s)) return s;
-  }
-  for (let n = 2; n < 50; n++) {
-    const s = `${base}-${WORDS[start]}-${n}`;
-    if (await free(s)) return s;
-  }
-  return null;
-}
-
-// Christmas words, used when two hosts have the same name
-const XMAS_WORDS = ["merry", "jolly", "cozy", "festive", "snowy", "starry", "holly", "cheer", "joy", "mistletoe", "tinsel", "sparkle", "glow", "winter", "carol"];
-
 /** "The Martins" -> "the-martins" (every word, latin letters and numbers only). */
 export function slugWords(name: string, max = 28): string {
   const latin = name.toLowerCase().split("").map((ch) => CYRILLIC[ch] ?? ch).join("");
@@ -67,31 +24,50 @@ export function slugWords(name: string, max = 28): string {
 }
 
 /**
- * A readable guest-link address for a Christmas invitation from the hosts' name: "christmas-with-the-martins".
- * If it is taken, a Christmas word is added ("christmas-with-the-martins-jolly"); after all of those, a number.
+ * Every guest link is the design's name and then whose invitation it is: "disco-maltipu-birthday-chloe",
+ * "christmas-amsterdam-the-martins", "wild-flowers-anna-and-daniel". Empty when the names give nothing usable.
  */
-export async function pickHostSlug(db: SupabaseClient, hosts: string): Promise<string | null> {
-  const h = slugWords(hosts);
-  if (!h) return null;
-  const base = `christmas-with-${h}`;
-  const free = async (slug: string) => {
-    if (slug.length < 3 || slug.length > 60) return false;
+export function linkBase(design: string, party: boolean, first: string, second: string): string {
+  const a = slugPart(first), b = slugPart(second);
+  const who = party ? slugWords(first) : a && b ? `${a}-and-${b}` : "";
+  return who ? `${design}-${who}` : "";
+}
+
+/** The longest address, and the one the database took before migration 0044. */
+const LIMITS = [80, 40] as const;
+const fit = (slug: string, max: number) => slug.slice(0, max).replace(/-+$/, "");
+
+/** Is this address already the one for these names (perhaps with a number, or cut to the old limit)? */
+export function isLinkFor(slug: string, base: string): boolean {
+  return LIMITS.some((max) => slug === fit(base, max) || (/-\d+$/.test(slug) && fit(base, max - (slug.length - slug.lastIndexOf("-"))) === slug.slice(0, slug.lastIndexOf("-"))));
+}
+
+/** Was this address made by the app (so it may be renewed)? Addresses chosen by hand are left alone. The older kinds count too. */
+export const isMadeLink = (slug: string, design: string) => slug.startsWith(`${design}-`) || slug.startsWith("christmas-with-") || /^[a-z0-9]+-and-[a-z0-9]+(-|$)/.test(slug);
+
+/** The first free address for these names: the plain one, then -2, -3 … */
+async function freeSlug(db: SupabaseClient, base: string, max: number): Promise<string | null> {
+  for (let n = 1; n < 50; n++) {
+    const tail = n === 1 ? "" : `-${n}`;
+    const slug = fit(base, max - tail.length) + tail;
     const [{ data: taken }, { data: reserved }, { data: old }] = await Promise.all([
       db.from("invitations").select("id").eq("slug", slug).maybeSingle(),
       db.from("reserved_slugs").select("slug").eq("slug", slug).maybeSingle(),
       db.from("invitation_slug_history").select("old_slug").eq("old_slug", slug).maybeSingle(),
     ]);
-    return !taken && !reserved && !old;
-  };
-  if (await free(base)) return base;
-  const start = [...base].reduce((n, ch) => n + ch.charCodeAt(0), 0) % XMAS_WORDS.length;
-  for (let i = 0; i < XMAS_WORDS.length; i++) {
-    const s = `${base}-${XMAS_WORDS[(start + i) % XMAS_WORDS.length]}`;
-    if (await free(s)) return s;
+    if (!taken && !reserved && !old) return slug;
   }
-  for (let n = 2; n < 50; n++) {
-    const s = `${base}-${XMAS_WORDS[start]}-${n}`;
-    if (await free(s)) return s;
+  return null;
+}
+
+/** Gives the invitation its address; returns it, or null when it could not be changed. */
+export async function giveLink(db: SupabaseClient, id: string, from: string, base: string): Promise<string | null> {
+  for (const max of LIMITS) {
+    const slug = await freeSlug(db, base, max);
+    if (!slug) return null;
+    const { error } = await db.from("invitations").update({ slug }).eq("id", id).eq("slug", from);
+    if (!error) return slug;
+    if (error.code !== "23514") return null; // 23514: too long for the database's old limit, so try the shorter one
   }
   return null;
 }

@@ -10,7 +10,7 @@ import { templateOf } from "@/lib/template-of";
 export type RsvpResult = { ok: boolean; message: string };
 
 const input = z.object({
-  slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(40),
+  slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(80),
   key: z.uuid(), // made by the form, so a double tap or a retry never records two replies
   name: z.string().trim().min(1, "Please write your name.").max(120, "That name is a bit long."),
   attendance: z.enum(["attending", "declined", "maybe"]),

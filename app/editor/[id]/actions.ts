@@ -4,8 +4,9 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { applyPlan, contentSchema, publishMissing } from "@/lib/content/schema";
-import { pickHostSlug, pickNameSlug, RANDOM_SLUG, slugPart, slugWords } from "@/lib/slug-names";
-import { isPartyTemplate } from "@/lib/templates";
+import { giveLink, isLinkFor, isMadeLink, linkBase, RANDOM_SLUG } from "@/lib/slug-names";
+import { demoPath } from "@/lib/demo";
+import { isPartyTemplate, templateSlug } from "@/lib/templates";
 
 const UUID = /^[0-9a-f-]{36}$/i;
 
@@ -85,35 +86,22 @@ export async function publishInvitation(id: string): Promise<PublishResult> {
   const { error } = await createAdminClient().rpc("publish_invitation", { p_actor: a.user.id, p_invitation: id, p_snapshot: snapshot });
   if (error) return { ok: false, error: "Could not publish. Your hosting may be inactive. Please contact Tamara from PIXELINVITE on Etsy." };
 
-  // First publish, before the link has gone to anyone: swap the random code for the couple's names ("anna-and-richard") or the hosts' name.
-  // Addresses chosen by hand are left alone, and so is every later publish (the link must keep working).
+  // The guest link is the design's name and whose invitation it is. It is made at the first publish (replacing the random code) and
+  // renewed when the names change; the old address is kept in invitation_slug_history and goes to the new one, so links already sent
+  // keep working. Addresses chosen by hand are left alone.
   let slug = a.inv.slug;
-  if (!row?.published && RANDOM_SLUG.test(slug)) {
+  const design = templateSlug(tpl?.slug);
+  const linkName = demoPath(design).replace("/demo/", ""); // the name customers know the design by
+  const base = linkBase(linkName, isPartyTemplate(design), parsed.data.couple.first, parsed.data.couple.second);
+  const random = !row?.published && RANDOM_SLUG.test(slug);
+  const renew = !!row?.published && (isMadeLink(slug, linkName) || RANDOM_SLUG.test(slug)) && !isLinkFor(slug, base);
+  if (base && (random || renew)) {
     const db = createAdminClient();
-    // a Christmas invitation: the hosts' name ("christmas-with-the-martins"); a wedding: the couple's names
-    const named = isPartyTemplate(tpl?.slug) ? await pickHostSlug(db, parsed.data.couple.first) : await pickNameSlug(db, parsed.data.couple.first, parsed.data.couple.second);
-    if (named) {
-      const { error: e } = await db.from("invitations").update({ slug: named }).eq("id", id).eq("slug", slug);
-      if (!e) { revalidatePath(`/${slug}`); slug = named; }
-    }
-  }
-  // A later publish, after the host's name changed: the link made from the old name is renewed from the new one. The old address is kept in
-  // invitation_slug_history and goes to the new one, so every link already sent keeps working. Addresses chosen by hand are left alone.
-  if (row?.published) {
-    const db = createAdminClient();
-    const party = isPartyTemplate(tpl?.slug);
-    const auto = party ? slug.startsWith("christmas-with-") : /^[a-z0-9]+-and-[a-z0-9]+(-|$)/.test(slug);
-    const base = party ? (slugWords(parsed.data.couple.first) ? `christmas-with-${slugWords(parsed.data.couple.first)}` : "") : (slugPart(parsed.data.couple.first) && slugPart(parsed.data.couple.second) ? `${slugPart(parsed.data.couple.first)}-and-${slugPart(parsed.data.couple.second)}` : "");
-    if (auto && base && slug !== base && !slug.startsWith(`${base}-`)) {
-      const named = party ? await pickHostSlug(db, parsed.data.couple.first) : await pickNameSlug(db, parsed.data.couple.first, parsed.data.couple.second);
-      if (named && named !== slug) {
-        const kept = await db.from("invitation_slug_history").insert({ old_slug: slug, invitation_id: id });
-        if (!kept.error) {
-          const { error: e } = await db.from("invitations").update({ slug: named }).eq("id", id).eq("slug", slug);
-          if (e) await db.from("invitation_slug_history").delete().eq("old_slug", slug);
-          else { revalidatePath(`/${slug}`); slug = named; }
-        }
-      }
+    const kept = renew ? await db.from("invitation_slug_history").insert({ old_slug: slug, invitation_id: id }) : null;
+    if (!kept?.error) {
+      const named = await giveLink(db, id, slug, base);
+      if (named) { revalidatePath(`/${slug}`); slug = named; }
+      else if (renew) await db.from("invitation_slug_history").delete().eq("old_slug", slug);
     }
   }
   revalidatePath(`/${slug}`);

@@ -13,7 +13,7 @@ export default async function DevPostcard({ searchParams }: { searchParams: Prom
   return (
     <>
       {/* where scripts/postcard-pictures.mjs writes this design's pictures */}
-      <div hidden id="pc-files" data-thumb={design.thumb} data-share={design.shareCard} />
+      <div hidden id="pc-files" data-thumb={design.thumb} data-share={design.shareCard} data-pic={`${design.art}/${design.sharePic}.webp`} data-colors={JSON.stringify(design.colors)} />
       <Postcard template={d} content={demoContent(new Date(), d)} screen={s as CozyScreen | undefined} calendarHref="#" />
     </>
   );
