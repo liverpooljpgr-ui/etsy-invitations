@@ -275,3 +275,7 @@
 .bl-dogs { top:calc(var(--h) * 420); }
 .bd .bci > .bd-go { bottom:min(calc(var(--p) * 74), calc(var(--h) * 70)); }
 .bp-modal { left:-90%; right:-90%; }
+
+/* an upright tablet: the lying dogs are bigger, spreading past the phone's column (the screen has room at both sides) */
+@container (min-aspect-ratio: 62/100) and (max-aspect-ratio: 1/1) and (min-width: 560px) { .bcs { --dogs:1.45; } }
+.bl-dogs { left:calc(50% - var(--p) * 193 * var(--dogs, 1)); width:calc(var(--p) * 386 * var(--dogs, 1)); }
