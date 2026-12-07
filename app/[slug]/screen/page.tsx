@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { loadPublicInvitation as load } from "@/lib/public-invitation";
 import { parseContent } from "@/lib/content/schema";
 import { templateOfSlug } from "@/lib/template-of";
-import { cozyVariant, isCozyTemplate } from "@/lib/templates";
+import { cozyVariant, isCozyTemplate, isPostcardTemplate } from "@/lib/templates";
+import { Postcard } from "@/components/postcard/Postcard";
 import { CozyCity, type CozyScreen } from "@/components/invitation/CozyCity";
 
 export const dynamic = "force-dynamic";
@@ -21,6 +22,7 @@ export default async function CozyScreenPage({ params, searchParams }: { params:
   const screen = SCREENS.find((x) => x === s);
   const inv = await load(slug);
   const tpl = await templateOfSlug(slug);
-  if (!inv || inv.status !== "published" || !screen || !isCozyTemplate(tpl)) notFound();
+  if (!inv || inv.status !== "published" || !screen || !(isCozyTemplate(tpl) || isPostcardTemplate(tpl))) notFound();
+  if (isPostcardTemplate(tpl)) return <Postcard content={parseContent(inv.content)} screen={screen} />;
   return <CozyCity variant={cozyVariant(tpl)} content={parseContent(inv.content)} rsvpSlug={slug} calendarHref={`/${slug}/calendar.ics`} screen={screen} />;
 }

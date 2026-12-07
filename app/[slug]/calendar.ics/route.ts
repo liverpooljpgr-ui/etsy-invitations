@@ -2,7 +2,7 @@ import { parseContent } from "@/lib/content/schema";
 import { buildIcs } from "@/lib/calendar";
 import { loadPublicInvitation } from "@/lib/public-invitation";
 import { templateOfSlug } from "@/lib/template-of";
-import { isPartyTemplate, isWebsiteTemplate } from "@/lib/templates";
+import { isBirthdayTemplate, isPartyTemplate, isWebsiteTemplate } from "@/lib/templates";
 
 /** "Add to calendar": the published invitation's event as an .ics file. */
 export async function GET(request: Request, ctx: { params: Promise<{ slug: string }> }) {
@@ -19,7 +19,7 @@ export async function GET(request: Request, ctx: { params: Promise<{ slug: strin
   return new Response(ics, {
     headers: {
       "Content-Type": "text/calendar; charset=utf-8",
-      "Content-Disposition": `inline; filename="${party ? (template === "disco-maltipu-birthday" ? "birthday-party" : "christmas-party") : "wedding"}.ics"`,
+      "Content-Disposition": `inline; filename="${party ? (isBirthdayTemplate(template) ? "birthday-party" : "christmas-party") : "wedding"}.ics"`,
       "Cache-Control": "public, max-age=300",
     },
   });

@@ -1,6 +1,7 @@
 import { cityDesign } from "@/lib/designs/city";
 import { templateOfSlug } from "@/lib/template-of";
-import { isPartyTemplate, isWebsiteTemplate } from "@/lib/templates";
+import { isBirthdayTemplate, isPartyTemplate, isWebsiteTemplate } from "@/lib/templates";
+import { postcardDesign } from "@/lib/designs/postcard";
 import { createHash } from "node:crypto";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -18,14 +19,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const named = !!(first && second);
   const tpl = live ? await templateOfSlug(slug) : null;
   const isParty = live && isPartyTemplate(tpl);
-  const disco = live && tpl === "disco-maltipu-birthday"; // a girls' birthday party, not a Christmas one
-  const title = disco ? "You are invited to a birthday party" : isParty ? "You are invited to a Christmas party" : named ? `${first} & ${second}` : live ? "You are invited" : "Invitation";
+  const birthday = live && isBirthdayTemplate(tpl); // a birthday party, not a Christmas one
+  const title = birthday ? "You are invited to a birthday party" : isParty ? "You are invited to a Christmas party" : named ? `${first} & ${second}` : live ? "You are invited" : "Invitation";
   const description = isParty ? "Tap to open your invitation." : named ? `Hi, it's ${first} and ${second}. We are kindly inviting you to our event.` : "Tap to open your invitation.";
   // the couple's photo in the arch; a version number in the address makes chat apps fetch it again after the photo changes
   const ph = c?.photo;
   const v = ph ? createHash("sha1").update(`${ph.url}|${ph.cx}|${ph.cy}|${ph.zoom}`).digest("hex").slice(0, 8) : "";
   // the Christmas party has its own preview card (no beloved names, no wedding picture)
-  const images = [{ url: isParty ? cityDesign(tpl)?.shareCard ?? (tpl === "christmas-velvet" ? "/share-card-velvet.jpg" : tpl === "green-christmas-door" ? "/share-card-green-christmas-door.jpg?v=3" : tpl === "christmas-brown-door" ? "/share-card-christmas-brown-door.jpg" : tpl === "disco-maltipu-birthday" ? "/share-card-disco-maltipu-birthday.jpg" : "/share-card-christmas.jpg") : ph || isWebsiteTemplate(tpl) ? `/${slug}/og?v=${v || "w"}${isWebsiteTemplate(tpl) ? "-" + createHash("sha1").update(`${first}|${second}|${c?.texts?.coverTop ?? ""}`).digest("hex").slice(0, 6) : ""}` : "/share-card.jpg", width: 1200, height: 630, alt: disco ? "Birthday party invitation" : isParty ? "Christmas party invitation" : title }];
+  const images = [{ url: isParty ? cityDesign(tpl)?.shareCard ?? postcardDesign(tpl)?.shareCard ?? (tpl === "christmas-velvet" ? "/share-card-velvet.jpg" : tpl === "green-christmas-door" ? "/share-card-green-christmas-door.jpg?v=3" : tpl === "christmas-brown-door" ? "/share-card-christmas-brown-door.jpg" : tpl === "disco-maltipu-birthday" ? "/share-card-disco-maltipu-birthday.jpg" : "/share-card-christmas.jpg") : ph || isWebsiteTemplate(tpl) ? `/${slug}/og?v=${v || "w"}${isWebsiteTemplate(tpl) ? "-" + createHash("sha1").update(`${first}|${second}|${c?.texts?.coverTop ?? ""}`).digest("hex").slice(0, 6) : ""}` : "/share-card.jpg", width: 1200, height: 630, alt: birthday ? "Birthday party invitation" : isParty ? "Christmas party invitation" : title }];
   return {
     title,
     description,

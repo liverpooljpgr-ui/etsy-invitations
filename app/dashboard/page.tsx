@@ -6,6 +6,7 @@ import { parseContent } from "@/lib/content/schema";
 import { CoverInner } from "@/components/invitation/Cover";
 import { WebsiteExperience } from "@/components/website/WebsiteExperience";
 import { isCozyTemplate, isWebsiteTemplate } from "@/lib/templates";
+import { postcardDesign } from "@/lib/designs/postcard";
 import { templatesOf } from "@/lib/template-of";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { CreateOwnForm } from "@/app/admin/CreateForm";
@@ -74,7 +75,11 @@ export default async function Dashboard() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={tplOf.get(i.id) === "christmas-paris" ? "/templates/christmas-paris/v1/thumb.webp" : tplOf.get(i.id) === "christmas-new-york" ? "/templates/christmas-new-york/v1/thumb.webp" : tplOf.get(i.id) === "green-christmas-door" ? "/templates/green-christmas-door/v1/thumb2.webp" : tplOf.get(i.id) === "disco-maltipu-birthday" ? "/templates/disco-maltipu-birthday/v1/thumb.webp" : tplOf.get(i.id) === "christmas-brown-door" ? "/templates/christmas-brown-door/v1/thumb.webp" : "/templates/christmas-gift/v1/thumb.webp"} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
                     )}
-                    {c && !isWebsiteTemplate(tplOf.get(i.id)) && !isCozyTemplate(tplOf.get(i.id)) && (
+                    {c && postcardDesign(tplOf.get(i.id)) && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={postcardDesign(tplOf.get(i.id))!.thumb} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                    )}
+                    {c && !isWebsiteTemplate(tplOf.get(i.id)) && !isCozyTemplate(tplOf.get(i.id)) && !postcardDesign(tplOf.get(i.id)) && (
                       <span className="inv dash-thumb-inner" data-template={tplOf.get(i.id) === "christmas-velvet" ? "christmas-party" : tplOf.get(i.id)} data-design={tplOf.get(i.id)}>
                         <span className="card cover cover-static"><CoverInner content={c} mode="preview" template={tplOf.get(i.id)} /></span>
                       </span>

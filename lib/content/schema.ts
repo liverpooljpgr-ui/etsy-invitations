@@ -264,6 +264,15 @@ export function applyPlan(c: Content, f: PlanFeatures): Content {
  */
 export function defaultContentFor(slug: string | null | undefined): Content {
   if (!isPartyTemplate(slug)) return defaultContent;
+  if (slug === "party-animals-birthday") {
+    // a postcard: the words of the card itself, all written in the fields so the host edits them in place (an emptied line is not shown)
+    return {
+      ...defaultContent,
+      couple: { first: "", second: "" },
+      texts: { ...defaultContent.texts, coverTop: "", coverBottom: "You've got party mail!", venueIntro: "a very special party animal", czCoverHint: "Tap to flip", coverIntro: "Calling all", headline: "Party Animals", saveTheDate: "Join us for a wild party celebrating", closing: "turning 3!" },
+      rsvp: { ...defaultContent.rsvp, note: "", maxParty: 6 },
+    };
+  }
   if (slug === "disco-maltipu-birthday") {
     // a girls' birthday: the words come from the design itself (the cozy fields stay empty); "Birthday party" is only the name of the calendar event
     return { ...defaultContent, couple: { first: "", second: "" }, hidden: [], texts: { ...defaultContent.texts, coverTop: "Birthday", headline: "party" }, rsvp: { ...defaultContent.rsvp, note: "", maxParty: 1 } };

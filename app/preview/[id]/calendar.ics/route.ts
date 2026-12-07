@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { parseContent } from "@/lib/content/schema";
 import { buildIcs } from "@/lib/calendar";
 import { templateOf } from "@/lib/template-of";
-import { isPartyTemplate } from "@/lib/templates";
+import { isBirthdayTemplate, isPartyTemplate } from "@/lib/templates";
 
 /** "Add to calendar" inside the private preview: built from the saved draft (the published link has its own at /<slug>/calendar.ics). */
 export async function GET(request: NextRequest, ctx: { params: Promise<{ id: string }> }) {
@@ -21,6 +21,6 @@ export async function GET(request: NextRequest, ctx: { params: Promise<{ id: str
   const ics = buildIcs(parseContent(row?.draft), `${inv.slug}@${party ? "party" : "wedding"}-invitation`, `${origin}/${inv.slug}`, party);
   if (!ics) return new Response("Add the event date first.", { status: 404 });
   return new Response(ics, {
-    headers: { "Content-Type": "text/calendar; charset=utf-8", "Content-Disposition": `inline; filename="${party ? (tpl === "disco-maltipu-birthday" ? "birthday-party" : "christmas-party") : "wedding"}.ics"`, "Cache-Control": "private, no-store" },
+    headers: { "Content-Type": "text/calendar; charset=utf-8", "Content-Disposition": `inline; filename="${party ? (isBirthdayTemplate(tpl) ? "birthday-party" : "christmas-party") : "wedding"}.ics"`, "Cache-Control": "private, no-store" },
   });
 }

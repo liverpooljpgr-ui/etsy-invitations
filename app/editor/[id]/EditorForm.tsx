@@ -15,7 +15,8 @@ import { MapPicker } from "@/components/MapPicker";
 import { PhotoArchThumb, PhotoCrop } from "@/components/PhotoCrop";
 import { SongPicker } from "@/components/SongPicker";
 import { RsvpReplies } from "@/components/RsvpReplies";
-import { coverBottomText, DEFAULT_TEMPLATE, PHOTO_FRAME, PHOTO_SHAPE, TEMPLATE_COVER, type TemplateSlug , PARTY_TEMPLATES, isWebsiteTemplate, isCozyTemplate, isDoorTemplate, isDiscoTemplate } from "@/lib/templates";
+import { coverBottomText, DEFAULT_TEMPLATE, PHOTO_FRAME, PHOTO_SHAPE, TEMPLATE_COVER, type TemplateSlug , PARTY_TEMPLATES, isWebsiteTemplate, isCozyTemplate, isDoorTemplate, isDiscoTemplate, isPostcardTemplate, isBirthdayTemplate } from "@/lib/templates";
+import { POSTCARD_SCREENS, POSTCARD_SECTIONS } from "@/lib/designs/postcard";
 import { isMapsLink } from "@/lib/maps-link";
 import { lookupPlaceFromLink } from "@/lib/maps-lookup";
 import { createBrowserSupabase } from "@/lib/supabase/browser";
@@ -79,6 +80,8 @@ const DISCO_STEPS: readonly Step[] = [
   { n: 25, label: "Reply" },
 ];
 const DISCO_SCREENS = ["cover", "street", "place", "details", "rsvp"] as const;
+// postcards: the stamp side, the party side, the reply form (lib/designs/postcard)
+const POSTCARD_STEPS: readonly Step[] = POSTCARD_SECTIONS.map((s, i) => ({ n: 21 + i, label: s.step }));
 const GUEST_STEP = { n: 8, label: "Guest link" } as const; // appears only after the invitation is published (its index is the number of the other steps)
 /** The part of the website a preview area (data-pv name) lives on. */
 const pvPageOf = (k: string): "cover" | "home" | "details" => (k === "cover" ? "cover" : k.startsWith("d-") ? "details" : "home");
@@ -137,12 +140,13 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
   const [saveError, setSaveError] = useState("");
   const [everSaved, setEverSaved] = useState(false); // "All changes saved" only means something after a real save in this session
   const website = isWebsiteTemplate(template); // a website-type design: its own order of screens and its own fields
-  const cozy = isCozyTemplate(template); // Christmas Amsterdam: its own screens, every word editable
+  const postcard = isPostcardTemplate(template); // a postcard: edited screen by screen, like the cozy designs
+  const cozy = isCozyTemplate(template) || postcard; // Christmas Amsterdam: its own screens, every word editable
   const disco = isDiscoTemplate(template); // Disco Maltipu Birthday: the cozy words, on its own pages
   const door = isDoorTemplate(template); // Green Christmas Door and Christmas Brown Door: the cozy words, on their own screens
   const city = cityDesign(template); // Christmas Amsterdam, Paris, New York
-  const cozyScreens = disco ? DISCO_SCREENS : door ? DOOR_SCREENS : CITY_SCREENS;
-  const baseSteps: readonly Step[] = website ? WEBSITE_STEPS : disco ? DISCO_STEPS : door ? (template === "christmas-brown-door" ? DOOR_STEPS.map((x) => (x.n === 22 ? { ...x, label: "Room" } : x)) : DOOR_STEPS) : city ? CITY_STEPS : STEPS;
+  const cozyScreens = postcard ? POSTCARD_SCREENS : disco ? DISCO_SCREENS : door ? DOOR_SCREENS : CITY_SCREENS;
+  const baseSteps: readonly Step[] = website ? WEBSITE_STEPS : postcard ? POSTCARD_STEPS : disco ? DISCO_STEPS : door ? (template === "christmas-brown-door" ? DOOR_STEPS.map((x) => (x.n === 22 ? { ...x, label: "Room" } : x)) : DOOR_STEPS) : city ? CITY_STEPS : STEPS;
   const guestIdx = baseSteps.length; // the index of the Guest link tab (it appears after publishing)
   const [step, setStep] = useState(() => Math.max(0, Math.min((initialStep ?? 1) - 1, initialStatus === "published" ? guestIdx : guestIdx - 1))); // phone wizard
   const [typing, setTyping] = useState(false); // phone keyboard is up: fold the header away so the field stays visible
@@ -399,12 +403,13 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
     if (party) {
       // the Christmas party: a party, not a wedding; the host (if given) signs it
       const host = a;
+      const birthday = isBirthdayTemplate(template);
       const body = [
         "Dear friend,",
         "",
-        `${host ? `${host} would` : "We would"} love to have you at our ${disco ? "birthday party" : "Christmas dinner party"}${when ? ` on ${when}` : ""}.`,
+        `${host ? `${host} would` : "We would"} love to have you at our ${birthday ? "birthday party" : "Christmas dinner party"}${when ? ` on ${when}` : ""}.`,
         "",
-        `Everything you need to know is in a small invitation page made just for our guests: the date, the time and the place${disco ? "" : ", the dress code"} and how to let us know that you are coming. There is nothing to download and nothing to sign up for. Just tap the link and ${disco ? "join the party" : "open the envelope"}.`,
+        `Everything you need to know is in a small invitation page made just for our guests: the date, the time and the place${birthday ? "" : ", the dress code"} and how to let us know that you are coming. There is nothing to download and nothing to sign up for. Just tap the link and ${postcard ? "flip the card" : disco ? "join the party" : "open the envelope"}.`,
         "",
         publicUrl,
         "",
@@ -412,10 +417,10 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
         "",
         "We are waiting for you to have fun!",
         "",
-        disco ? "See you there, bestie," : "Merry Christmas,",
+        disco ? "See you there, bestie," : birthday ? "See you at the party," : "Merry Christmas,",
         host || "Your friends",
       ].join("\r\n");
-      return { subject: disco ? (host ? `You are invited to ${host}'s birthday party` : "You are invited to my birthday party") : host ? `You are invited to ${host}'s Christmas party` : "You are invited to our Christmas party", body };
+      return { subject: birthday ? (host ? `You are invited to ${host}'s birthday party` : "You are invited to my birthday party") : host ? `You are invited to ${host}'s Christmas party` : "You are invited to our Christmas party", body };
     }
     const body = [
       "Dear friend,",
@@ -1043,6 +1048,8 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
             <p className="ui-help">The card says “Thank you for your reply, Name!”, then this sentence. A guest who is coming also gets an “Add to calendar” link.</p>
           </Section>
           </>
+          ) : postcard ? (
+            <SectionsEditor sections={POSTCARD_SECTIONS} form={{ draft, set, cz, tp, template, dateOrder, step, screenToggle, onMusic, venue: { pos: venuePos, pick: pickVenue, fromLink: fillVenueFromLink, note: mapNote } }} />
           ) : city ? (
             <SectionsEditor sections={CITY_SECTIONS} wording={city.wording} form={{ draft, set, cz, tp, template, dateOrder, step, screenToggle, onMusic, venue: { pos: venuePos, pick: pickVenue, fromLink: fillVenueFromLink, note: mapNote } }} />
           ) : (<>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { demoPath } from "@/lib/demo";
-import { isPartyTemplate } from "@/lib/templates";
+import { isBirthdayTemplate, isPartyTemplate } from "@/lib/templates";
 import { DemoTabs, type DemoItem } from "./DemoTabs";
 
 /** One sentence per design: what it is, not what happens inside it. */
@@ -23,6 +23,7 @@ const BLURB: Record<string, string> = {
   "christmas-new-york": "An illustrated animated invitation for a Christmas party, in New York at blue hour.",
   "christmas-brown-door": "A snowy front door, then a cozy room with a Christmas tree, a sleeping cat and a hidden invitation.",
   "disco-maltipu-birthday": "An illustrated animated invitation for a girls' birthday party: a maltipoo with a glass of wine, wrecking balls and a disco floor.",
+  "party-animals-birthday": "An animated birthday postcard for a children's party: it flips to one screen with party animals, the details, directions and the reply.",
 };
 
 export const dynamic = "force-dynamic";
@@ -32,7 +33,7 @@ export const metadata: Metadata = { title: "Invitation demos", description: "Ope
 export default async function DemoGallery() {
   const { data } = await createAdminClient().from("templates").select("slug, name, description").eq("is_active", true).order("created_at");
   const list = data ?? [];
-  const items: DemoItem[] = list.map((t) => ({ slug: t.slug, name: t.name, blurb: BLURB[t.slug] ?? t.description ?? "", href: demoPath(t.slug), topic: t.slug === "disco-maltipu-birthday" ? "birthday" : isPartyTemplate(t.slug) ? "christmas" : "wedding" }));
+  const items: DemoItem[] = list.map((t) => ({ slug: t.slug, name: t.name, blurb: BLURB[t.slug] ?? t.description ?? "", href: demoPath(t.slug), topic: isBirthdayTemplate(t.slug) ? "birthday" : isPartyTemplate(t.slug) ? "christmas" : "wedding" }));
   return (
     <main className="mx-auto max-w-5xl px-5 py-12">
       <h1 className="mb-2 text-center font-serif text-3xl">Invitation demos</h1>
