@@ -40,7 +40,7 @@ export const partyAnimals = {
   stampPic: "cake",
   hero: parrot,
   scene: {
-    garland: { pic: "bunting", y: -25 },
+    garland: { pic: "bunting-pink", y: -25 },
     topLeft: { pic: "balloons-left", motion: { type: "float" } },
     topRight: { pic: "balloons-right", motion: { type: "float", delay: -2.7 } },
     edgeLeft: { pic: "fern" },
