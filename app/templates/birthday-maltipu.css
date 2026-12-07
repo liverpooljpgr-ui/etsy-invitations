@@ -261,9 +261,13 @@
 .bcs { container-type:size; }
 .bci { --h:calc(100cqh / 844); --s:min(var(--p), calc(var(--h) * 1.1)); }
 @container (max-aspect-ratio: 619/1000) { .bcs { width:100cqw; height:100cqh; } }
+/* any phone held upright, however short its screen: never strips at the sides (the extras for an upright tablet are for wide screens only) */
+@container (max-width: 559px) and (max-aspect-ratio: 1/1) { .bcs { width:100cqw; height:100cqh; overflow:hidden; } .bc-side { display:none; } }
 .bc-dogbox { left:calc(50% - var(--s) * 150); width:calc(var(--s) * 300); }
 .bp-chan { width:calc(var(--s) * 150); }
 .bp-img { left:calc(50% - var(--s) * 190); width:calc(var(--s) * 380); }
+/* a short phone screen: the dogs at the table a little smaller and lower, clear of "get directions" and the button */
+@container (min-aspect-ratio: 62/100) and (max-aspect-ratio: 1/1) and (max-width: 559px) { .bp-img { left:calc(50% - var(--s) * 170); width:calc(var(--s) * 340); top:calc(var(--h) * 482); } }
 .bd-b1 { height:calc(var(--h) * 640); } .bd-b2 { height:calc(var(--h) * 560); } .bd-b3 { height:calc(var(--h) * 600); }
 /* a short screen: the last page's ball, words and dogs keep apart, and the buttons stand a little lower; the reply window's veil covers a whole tablet */
 .bl-ball { width:calc(var(--s) * 124); }
