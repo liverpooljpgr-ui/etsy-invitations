@@ -48,7 +48,6 @@ export const partyAnimals = {
     accentLeft: { pic: "flower-sprig" },
     accentRight: { pic: "flower-sprig" },
     ground1: { pic: "grass-green" },
-    ground2: { pic: "grass-gold" },
     ground3: { pic: "grass-green" },
     sideLeft: parrot,
     sideRight: { ratio: "467/640", flip: true, layers: [{ pic: "hippo-arm", motion: { type: "swing", seconds: 1.6, from: 3, to: -9, origin: "72.8% 43.4%" } }, { pic: "hippo-body" }] },
