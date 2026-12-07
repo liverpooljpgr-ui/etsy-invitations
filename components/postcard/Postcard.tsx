@@ -133,6 +133,8 @@ function PartySide({ design, content: c, mode, rsvpSlug, calendarHref }: { desig
   const query = [venue, address].filter(Boolean).join(", ");
   const directions = mapUrl || (query ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}` : "");
   const replyBy = parseDate(c.rsvp.deadline);
+  const closed = !ph && !!replyBy && Date.now() > Date.parse(`${c.rsvp.deadline}T12:00:00Z`) + 24 * 3600 * 1000; // the same moment the form closes
+  const contacts = [t.czPhone && `text ${t.czPhone}`, c.rsvp.email && `email ${c.rsvp.email}`].filter(Boolean).join(" or ");
   return (
     <div className="pc-party">
       {/* the scene around the words: the design fills the slots, the layout places them (postcard.css) */}
@@ -161,10 +163,10 @@ function PartySide({ design, content: c, mode, rsvpSlug, calendarHref }: { desig
         )}
         <div className="pc-actions">
           {directions && <a className="pc-btn pc-btn-dir" href={directions} target="_blank" rel="noopener noreferrer">Get directions</a>}
-          <RsvpForm slug={ph ? undefined : rsvpSlug} deadline={c.rsvp.deadline} maxParty={c.rsvp.maxParty} contactEmail={c.rsvp.email} hostSelector=".pc" triggerClassName="pc-btn pc-btn-rsvp" trigger="RSVP" party labels={{ food: t.rsvpFoodLabel }} thanks={thanksOf(design, c, calendarHref)} />
+          <RsvpForm slug={ph ? undefined : rsvpSlug} deadline={c.rsvp.deadline} maxParty={c.rsvp.maxParty} contactEmail={c.rsvp.email || t.czPhone} hostSelector=".pc" triggerClassName="pc-btn pc-btn-rsvp" trigger="RSVP" party labels={{ food: t.rsvpFoodLabel }} thanks={thanksOf(design, c, calendarHref)} />
         </div>
-        {(replyBy || t.czPhone) && (
-          <p className="pc-replyby">{[replyBy && `Please reply by ${replyBy.month} ${replyBy.day}`, t.czPhone && `or text ${t.czPhone}`].filter(Boolean).join(" ")}</p>
+        {replyBy && (
+          <p className="pc-replyby" suppressHydrationWarning>{closed ? `Replies are closed${contacts ? `. Please ${contacts}` : ""}` : `Please reply by ${replyBy.month} ${replyBy.day}`}</p>
         )}
       </div>
     </div>
@@ -236,7 +238,7 @@ export function Postcard({ content, mode = "public", calendarHref, rsvpSlug, fil
   return (
     <div className={cls} style={look(design)} data-flipped={flipped || undefined}>
       <noscript>
-        <style>{`.pc .pc-card{transform:none!important;animation:none!important}.pc .pc-face-mail{display:none}.pc .pc-face-party{transform:none!important}`}</style>
+        <style>{`.pc .pc-card{transform:none!important;animation:none!important}.pc .pc-face-mail{display:none}.pc .pc-face-party{transform:none!important;visibility:visible!important}`}</style>
       </noscript>
       <div className="pc-card">
         <div className="pc-face pc-face-mail" inert={flipped}><StampSide design={design} content={content} mode={mode} onFlip={flip} /></div>

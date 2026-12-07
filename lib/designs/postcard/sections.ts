@@ -34,11 +34,11 @@ export const sectionsOf = ({ words: w, demo, occasion }: PostcardDesign): readon
     screen: "rsvp", step: "RSVP", title: "The reply form",
     fields: [
       { type: "rsvpDeadline", label: "Reply by" },
-      { type: "text", key: "czPhone", label: "Or reply by phone (optional)", max: 40, placeholder: "999.999.9999" },
+      { type: "text", key: "czPhone", label: "Your phone (optional, shown after the reply-by date)", max: 40, placeholder: "999.999.9999" },
       { type: "rsvpEmail", label: "Reply to (email)" },
       { type: "maxParty", label: "Most guests in one reply" },
       { type: "text", key: "rsvpFoodLabel", label: "Food question", max: 60, placeholder: "Food allergy, if any" },
-      { type: "help", text: "Guests reply on the card until the “Reply by” date. You will see every reply in the Guest link tab once the card is published." },
+      { type: "help", text: "Guests reply on the card until the “Reply by” date. Your phone and e-mail stay hidden until that day is over. You will see every reply in the Guest link tab once the card is published." },
     ],
   },
   {

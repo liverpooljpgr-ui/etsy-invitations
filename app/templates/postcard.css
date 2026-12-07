@@ -19,6 +19,12 @@
 .pc:not(.pc-still) .pc-card { transform:scale(.86) rotate(-2.5deg); animation:pc-wait 4s ease-in-out infinite; }
 .pc:not(.pc-still) .pc-face-mail { border-radius:18px; box-shadow:0 18px 44px rgba(20,70,80,.3); }
 .pc[data-flipped] .pc-card { animation:pc-flip 1.25s cubic-bezier(.45,.05,.25,1) forwards; }
+/* a moving picture can show through the back of the card (the bird stayed over the invitation), so the side turned away is switched off at the halfway point of the turn */
+.pc:not(.pc-still) .pc-face-party { visibility:hidden; }
+.pc[data-flipped] .pc-face-party { animation:pc-show 0s linear .56s forwards; }
+.pc[data-flipped] .pc-face-mail { animation:pc-hide 0s linear .56s forwards; }
+@keyframes pc-show { to { visibility:visible; } }
+@keyframes pc-hide { to { visibility:hidden; } }
 @keyframes pc-wait { 0%,100% { transform:scale(.86) rotate(-2.5deg) translateY(0); } 50% { transform:scale(.86) rotate(-1deg) translateY(-8px); } }
 @keyframes pc-flip { 0% { transform:scale(.86) rotate(-2.5deg) rotateY(0); } 45% { transform:scale(.8) rotate(0) rotateY(90deg); } 100% { transform:scale(1) rotate(0) rotateY(180deg); } }
 
@@ -45,7 +51,8 @@ button.pc-mail { cursor:pointer; }
 
 /* ---- the party side ---- */
 .pc-face-party { background:var(--card); }
-.pc-party { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; padding-top:calc(max(0px, 100cqh - 820 * var(--u)) * .35 + 112 * var(--u)); --tu:calc(var(--u) * .95); }
+/* a phone: the words start just under the garland, and shrink as far as needed to end above the bottom row (about 646 of their own units tall at their smallest) */
+.pc-party { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; --flags:calc(100cqw * .2657 - 24 * var(--u) - 25px); padding-top:calc(var(--flags) + 10px + max(0px, 100cqh - 780 * var(--u)) * .35); --tu:min(var(--u) * .95, (100cqh - 131 * min(100cqw / 390, 100cqh / 740) - var(--flags) - 18px) / 646); }
 .pc-party::before { content:""; position:absolute; inset:0; background:var(--sprinkles) center / cover; opacity:.2; }
 .pc-party .pc-text { --u:var(--tu); }
 .pc-text { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; width:calc(330 * var(--u)); }
@@ -201,5 +208,7 @@ html:has(.pc-fill) { scrollbar-gutter:auto; }
 @media (prefers-reduced-motion: reduce) {
   .pc *, .pc .pc-card { animation:none !important; }
   .pc:not(.pc-still)[data-flipped] .pc-card { transform:rotateY(180deg); }
+  .pc:not(.pc-still)[data-flipped] .pc-face-party { visibility:visible; }
+  .pc[data-flipped] .pc-face-mail { visibility:hidden; }
   .pc-confetti { display:none; }
 }
