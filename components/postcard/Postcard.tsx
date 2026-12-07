@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Content } from "@/lib/content/schema";
 import { POSTCARD_DESIGNS, postcardDesign, SLOTS, type Motion, type PostcardDesign, type SlotPiece } from "@/lib/designs/postcard";
 import type { CozyScreen } from "@/components/invitation/CozyCity";
@@ -42,7 +42,12 @@ function Art({ design, piece, cls }: { design: PostcardDesign; piece: SlotPiece;
   if (!("layers" in piece)) return <Img src={art(design, piece.pic)} cls={classes} style={style} />;
   return (
     <span className={`pc-art ${classes}`} style={{ ...style, aspectRatio: piece.ratio }}>
-      {piece.layers.map((l) => { const lm = motion(l.motion); return <Img key={l.pic} src={art(design, l.pic)} cls={`pc-layer ${lm.cls}`} style={lm.style} />; })}
+      {piece.layers.map((l) => {
+        const lm = motion(l.motion), src = art(design, l.pic);
+        // a glint is not a picture of its own: a shine seen only through the picture's shape
+        if (l.motion?.type === "glint") return <span key={l.pic} className={`pc-art pc-layer ${lm.cls}`} style={{ ...lm.style, maskImage: `url(${src})`, WebkitMaskImage: `url(${src})` }} aria-hidden="true" />;
+        return <Img key={l.pic} src={src} cls={`pc-layer ${lm.cls}`} style={lm.style} />;
+      })}
     </span>
   );
 }
@@ -62,14 +67,40 @@ const parseDate = (iso: string) => {
   return { month: f({ month: "long" }), short: f({ month: "short" }), weekday: f({ weekday: "long" }), day: f({ day: "numeric" }) };
 };
 
+/** the reply-by day is over everywhere in the world (the moment the form closes) */
+const isOver = (deadline: string) => Date.now() > Date.parse(`${deadline}T12:00:00Z`) + 24 * 3600 * 1000;
+
 /** one word to a line when it does not fit, so the size follows the longest word */
 const longest = (text: string) => Math.max(1, ...text.split(/\s+/).map((w) => w.length));
 
-/** the child's name: every letter its own colour, hopping in turn */
+/**
+ * The child's name: every letter its own colour, hopping in turn. A long name is made smaller until it fits the width of the words:
+ * it is measured, because letters differ so much ("Wilhelmina" against "Lily"). Several names stay on one line unless that
+ * would make them tiny; then each takes its own line.
+ */
 function Name({ text }: { text: string }) {
+  const ref = useRef<HTMLHeadingElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current, box = el?.parentElement;
+    if (!el || !box) return;
+    const fit = () => {
+      el.style.removeProperty("--fit");
+      delete el.dataset.stack;
+      const room = box.clientWidth;
+      let k = room / el.offsetWidth;
+      if (k < 0.6 && el.childElementCount > 1) { el.dataset.stack = ""; k = room / el.offsetWidth; }
+      if (k < 1) el.style.setProperty("--fit", String(k * 0.98));
+    };
+    fit();
+    let live = true;
+    void document.fonts.ready.then(() => live && fit()); // the letters have their real widths once the font has come
+    const watch = new ResizeObserver(fit);
+    watch.observe(box);
+    return () => { live = false; watch.disconnect(); };
+  }, [text]);
   let n = 0;
   return (
-    <h2 className="pc-name" aria-label={text} style={{ "--size": Math.min(76, 570 / longest(text)) } as React.CSSProperties}>
+    <h2 ref={ref} className="pc-name" aria-label={text} style={{ "--size": Math.min(76, 570 / longest(text)) } as React.CSSProperties}>
       {text.split(/\s+/).filter(Boolean).map((w, i) => (
         <span key={i} className="pc-word" aria-hidden="true">
           {Array.from(w).map((ch, k) => { const c = n++; return <b key={k} data-c={c % 6} style={{ "--i": c } as React.CSSProperties}>{ch}</b>; })}
@@ -133,7 +164,7 @@ function PartySide({ design, content: c, mode, rsvpSlug, calendarHref }: { desig
   const query = [venue, address].filter(Boolean).join(", ");
   const directions = mapUrl || (query ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}` : "");
   const replyBy = parseDate(c.rsvp.deadline);
-  const closed = !ph && !!replyBy && Date.now() > Date.parse(`${c.rsvp.deadline}T12:00:00Z`) + 24 * 3600 * 1000; // the same moment the form closes
+  const closed = !ph && !!replyBy && isOver(c.rsvp.deadline);
   const contacts = [t.czPhone && `text ${t.czPhone}`, c.rsvp.email && `email ${c.rsvp.email}`].filter(Boolean).join(" or ");
   return (
     <div className="pc-party">
@@ -220,7 +251,7 @@ export function Postcard({ content, mode = "public", calendarHref, rsvpSlug, fil
 
   if (screen) {
     return (
-      <div className={`${cls} pc-still`} style={look(design)}>
+      <div className={`${cls} pc-still`} style={look(design)} data-design={design.slug}>
         <div className="pc-card">
           <div className={`pc-face${screen === "cover" ? "" : " pc-face-party"}`}>
             {screen === "cover" ? <StampSide design={design} content={content} mode={mode} /> : <PartySide design={design} content={content} mode={mode} calendarHref={calendarHref} />}
@@ -236,7 +267,7 @@ export function Postcard({ content, mode = "public", calendarHref, rsvpSlug, fil
   }
 
   return (
-    <div className={cls} style={look(design)} data-flipped={flipped || undefined}>
+    <div className={cls} style={look(design)} data-design={design.slug} data-flipped={flipped || undefined}>
       <noscript>
         <style>{`.pc .pc-card{transform:none!important;animation:none!important}.pc .pc-face-mail{display:none}.pc .pc-face-party{transform:none!important;visibility:visible!important}`}</style>
       </noscript>

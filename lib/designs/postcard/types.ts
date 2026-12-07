@@ -1,11 +1,11 @@
 /** What one postcard design says about itself. The layout, the flip, the reply form and the editor are the family's (see README.md). */
 
 /**
- * How a picture moves. "float" drifts up and down (balloons), "bob" flutters (a bird), "sway" rocks (plants), "swing" turns
+ * How a picture moves. "float" drifts up and down (balloons), "bob" flutters (a bird), "sway" rocks (plants), "glow" is a light breathing, "glint" a shine crossing the shape of its picture (glasses), "swing" turns
  * between two angles around `origin` (a wing, an arm), "grow" swells and shrinks around `origin` (bubble gum), "flicker" is a flame.
  */
 export type Motion = {
-  type: "float" | "bob" | "sway" | "swing" | "grow" | "flicker";
+  type: "float" | "bob" | "sway" | "swing" | "grow" | "flicker" | "glow" | "glint";
   /** one round, in seconds (each type has its own) */
   seconds?: number;
   /** negative starts it partway, so two of a kind do not move together */
@@ -41,6 +41,7 @@ export const SLOTS = [
   "ground1", "ground2", "ground3", // grass or similar behind the bottom row
   "sideLeft", "sideRight", // two characters at the sides, above the bottom row
   "bottom1", "bottom2", "bottom3", "bottom4", // the bottom row, left to right
+  "bottom5", // a fifth in the row, painted in front: a design that uses it gives it a place in postcard.css
 ] as const;
 export type Slot = (typeof SLOTS)[number];
 

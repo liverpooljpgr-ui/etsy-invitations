@@ -38,5 +38,9 @@ Any slot may stay empty. Also: the words, the colours, and up to a few songs (`p
 a candle flame) needs the picture split into layers first, then `swing`, `grow` or `flicker` on that layer. That is
 the slow part: without it a theme is quick.
 
+Also `glow` (a lamp's light) and `glint` (a shine across glasses; its picture is just the shape of the lenses). A theme whose
+artwork needs other places than the usual slots gets its own block at the end of `app/templates/postcard.css`, as
+Safari Adventure has.
+
 A new font is loaded in `app/layout.tsx` and named in the theme's `fonts`.
 Occasions so far: `birthday` and `christmas` (link preview, calendar file and e-mail wording follow it).

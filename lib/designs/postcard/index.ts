@@ -3,6 +3,7 @@
  * moving screen with every fact, "Get directions" and "RSVP". A new theme is one design file and its pictures: see README.md.
  */
 import { partyAnimals } from "./party-animals";
+import { safariAdventure } from "./safari-adventure";
 import { sectionsOf } from "./sections";
 import type { PostcardDesign } from "./types";
 
@@ -10,7 +11,7 @@ export type { PostcardDesign };
 export { SLOTS, type Motion, type Piece, type Slot, type SlotPiece } from "./types";
 
 /** every postcard: a new one is imported above and added here */
-const LIST = [partyAnimals];
+const LIST = [partyAnimals, safariAdventure];
 
 export type PostcardSlug = (typeof LIST)[number]["slug"];
 export const POSTCARD_DESIGNS: readonly (PostcardDesign & { slug: PostcardSlug })[] = LIST;
