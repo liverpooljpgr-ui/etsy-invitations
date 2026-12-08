@@ -1,4 +1,3 @@
-import { partyAnimals } from "./party-animals";
 import type { PostcardDesign, SlotPiece } from "./types";
 
 /** the flying unicorn: its wings beat slowly (the pivot is where they leave its back) */
@@ -34,7 +33,7 @@ export const unicornMagic = {
   script: true,
 
   stampPic: "cupcake",
-  hero: { ...pegasus, size: 0.9, motion: { type: "bob", seconds: 3.8 } },
+  hero: { ...pegasus, size: 1.06, motion: { type: "bob", seconds: 3.8 } },
   scene: {
     garland: { pic: "tassels" }, // phone only
     // the four clouds across the top of a tablet
@@ -66,6 +65,10 @@ export const unicornMagic = {
     thanksYes: "Yay! We can't wait to sparkle with you.",
     thanksNo: "We will miss you! Thank you for letting us know.",
   },
-  songs: partyAnimals.songs,
-  demo: { child: "Sophia", time: "11:00 AM", venue: "Rainbow Play House", address: "123 Anywhere Street, Springfield", song: "safari-star" },
+  // Pixabay: "Happy Fairy Tale" by electroanimals, "Realm of the Fairy" by geoffharvey
+  songs: [
+    { id: "happy-fairy-tale", name: "Happy Fairy Tale" },
+    { id: "realm-of-the-fairy", name: "Realm of the Fairy" },
+  ],
+  demo: { child: "Sophia", time: "11:00 AM", venue: "Rainbow Play House", address: "123 Anywhere Street, Springfield", song: "happy-fairy-tale" },
 } satisfies PostcardDesign;
