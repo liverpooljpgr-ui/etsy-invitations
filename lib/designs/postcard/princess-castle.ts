@@ -1,4 +1,3 @@
-import { unicornMagic } from "./unicorn-magic";
 import type { Motion, PostcardDesign, SlotPiece } from "./types";
 
 /** a butterfly beats its wings and drifts */
@@ -81,6 +80,10 @@ export const princessCastle = {
     thanksYes: "Hooray! The castle gates will be open for you.",
     thanksNo: "We will miss you! Thank you for letting us know.",
   },
-  songs: unicornMagic.songs,
-  demo: { child: "Charlotte", time: "11:00 AM", venue: "The Rose Garden Hall", address: "123 Anywhere Street, Springfield", song: "realm-of-the-fairy" },
+  // Pixabay: "Magic You Can Believe In" by geoffharvey, "Fairy Tale" by music_for_videos
+  songs: [
+    { id: "magic-you-can-believe-in", name: "Magic You Can Believe In" },
+    { id: "fairy-tale", name: "Fairy Tale" },
+  ],
+  demo: { child: "Charlotte", time: "11:00 AM", venue: "The Rose Garden Hall", address: "123 Anywhere Street, Springfield", song: "magic-you-can-believe-in" },
 } satisfies PostcardDesign;
