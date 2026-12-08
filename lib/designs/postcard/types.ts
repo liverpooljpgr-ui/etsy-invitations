@@ -82,7 +82,9 @@ export type PostcardDesign = {
     letters: [string, string, string, string, string, string];
   };
   /** CSS font families (the fonts themselves are loaded in app/layout.tsx) */
-  fonts: { display: string; hand: string; body: string };
+  fonts: { display: string; hand: string; body: string; /** the child's name, when it has a font of its own */ name?: string };
+  /** the name is joined handwriting: no capitals-only for it and the title, and the name in one piece, painted through the letter colours */
+  script?: boolean;
 
   /** the picture on the postage stamp */
   stampPic: string;

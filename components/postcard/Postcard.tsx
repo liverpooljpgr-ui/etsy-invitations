@@ -58,7 +58,7 @@ function Art({ design, piece, cls }: { design: PostcardDesign; piece: SlotPiece;
 const look = ({ colors: c, fonts, sprinkles }: PostcardDesign) => ({
   "--accent": c.accent, "--second": c.second, "--line": c.line, "--mark": c.mark, "--ink": c.ink, "--paper": c.paper, "--card": c.card, "--backdrop": c.backdrop, "--stamp": c.stamp,
   ...Object.fromEntries(c.letters.map((v, i) => [`--l${i}`, v])),
-  "--f-display": fonts.display, "--f-hand": fonts.hand, "--f-body": fonts.body,
+  "--f-display": fonts.display, "--f-hand": fonts.hand, "--f-body": fonts.body, "--f-name": fonts.name ?? fonts.display,
   "--sprinkles": sprinkles ? `url(${sprinkles})` : "none",
 }) as React.CSSProperties;
 
@@ -80,7 +80,7 @@ const longest = (text: string) => Math.max(1, ...text.split(/\s+/).map((w) => w.
  * it is measured, because letters differ so much ("Wilhelmina" against "Lily"). Several names stay on one line unless that
  * would make them tiny; then each takes its own line.
  */
-function Name({ text }: { text: string }) {
+function Name({ text, joined }: { text: string; joined?: boolean }) {
   const ref = useRef<HTMLHeadingElement>(null);
   useLayoutEffect(() => {
     const el = ref.current, box = el?.parentElement;
@@ -88,7 +88,7 @@ function Name({ text }: { text: string }) {
     const fit = () => {
       el.style.removeProperty("--fit");
       delete el.dataset.stack;
-      const room = box.clientWidth;
+      const room = box.clientWidth * (parseFloat(getComputedStyle(el).getPropertyValue("--room")) || 1); // a design with pictures beside the name leaves it less
       let k = room / el.offsetWidth;
       if (k < 0.6 && el.childElementCount > 1) { el.dataset.stack = ""; k = room / el.offsetWidth; }
       if (k < 1) el.style.setProperty("--fit", String(k * 0.98));
@@ -105,7 +105,7 @@ function Name({ text }: { text: string }) {
     <h2 ref={ref} className="pc-name" aria-label={text} style={{ "--size": Math.min(76, 570 / longest(text)) } as React.CSSProperties}>
       {text.split(/\s+/).filter(Boolean).map((w, i) => (
         <span key={i} className="pc-word" aria-hidden="true">
-          {Array.from(w).map((ch, k) => { const c = n++; return <b key={k} data-c={c % 6} style={{ "--i": c } as React.CSSProperties}>{ch}</b>; })}
+          {joined ? w : Array.from(w).map((ch, k) => { const c = n++; return <b key={k} data-c={c % 6} style={{ "--i": c } as React.CSSProperties}>{ch}</b>; })}
         </span>
       ))}
     </h2>
@@ -176,7 +176,7 @@ function PartySide({ design, content: c, mode, rsvpSlug, calendarHref, print }: 
         {t.coverIntro && <p className="pc-kicker">{t.coverIntro}</p>}
         <h1 className="pc-title" style={{ "--size": Math.min(54, 360 / longest(t.headline)) } as React.CSSProperties}>{t.headline.split(/\s+/).filter(Boolean).map((w, i) => <span key={i} className="pc-word">{w} </span>)}</h1>
         {t.saveTheDate && <p className="pc-join">{t.saveTheDate}</p>}
-        {name && <Name text={name} />}
+        {name && <Name text={name} joined={design.script} />}
         {t.closing && <p className="pc-age">{t.closing}</p>}
         {date && (
           <div className="pc-date">
@@ -253,7 +253,7 @@ export function Postcard({ content, mode = "public", calendarHref, rsvpSlug, fil
     return () => window.removeEventListener("pi-sound", on);
   }, []);
 
-  const cls = `pc${fill ? " pc-fill" : " pc-box"}`;
+  const cls = `pc${fill ? " pc-fill" : " pc-box"}${design.script ? " pc-script" : ""}`;
 
   if (screen) {
     return (

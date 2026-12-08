@@ -271,3 +271,68 @@ html:has(.pc-fill) { scrollbar-gutter:auto; }
   .pc:not(.pc-print)[data-design="safari-adventure-birthday"] :is(.pc-sideLeft, .pc-bottom1) { transform-origin:0 100%; }
   .pc:not(.pc-print)[data-design="safari-adventure-birthday"] .pc-bottom4 { transform-origin:100% 100%; }
 }
+
+/* ---- joined handwriting (design.script): the words keep their small letters, the name is one piece painted through the letter colours ---- */
+.pc-script .pc-title { text-transform:none; letter-spacing:0; line-height:1.05; font-size:calc(var(--size) * var(--u) * 1.02); margin-bottom:calc(12 * var(--u)); }
+.pc-script .pc-name { font-family:var(--f-name); font-weight:700; text-transform:none; letter-spacing:0; line-height:1; font-size:calc(var(--size) * var(--u) * .96 * var(--fit, 1)); margin-top:calc(4 * var(--u)); }
+.pc-script .pc-name .pc-word { padding:.2em .14em .24em; margin:-.2em -.08em -.24em; background:linear-gradient(100deg, var(--l0), var(--l1) 22%, var(--l2) 40%, var(--l3) 58%, var(--l4) 74%, var(--l5) 90%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.pc-script .pc-mail-title { font-size:calc(40 * var(--u)); line-height:1.15; }
+.pc-script .pc-postmark { font-family:var(--f-body); font-weight:700; font-size:calc(15 * var(--u)); }
+.pc-script :is(.pc-postmark i, .pc-lines, .pc-kicker, .pc-join) { font-weight:400; }
+.pc-script .pc-lines { letter-spacing:0; font-size:calc(19 * var(--u) + 2px); }
+.pc-script .pc-lines small { font-weight:700; }
+.pc-script .pc-kicker { font-size:calc(17 * var(--u)); letter-spacing:.14em; }
+.pc-script .pc-join { font-size:calc(15 * var(--u)); letter-spacing:.08em; line-height:1.4; max-width:calc(230 * var(--u)); }
+.pc-script .pc-age { font-family:var(--f-hand); font-weight:400; font-size:calc(19 * var(--u)); letter-spacing:.14em; }
+.pc-script :is(.pc-date, .pc-place) { font-weight:500; }
+.pc-script .pc-date b { font-family:var(--f-body); font-weight:500; }
+.pc-script .pc-place strong { font-weight:600; }
+.pc-script :is(.pc-btn, .pc-flip-hint) { font-family:var(--f-body); font-weight:700; font-size:calc(17 * var(--u)); }
+.pc-script .rsvp-sheet-title, .pc-script .rsvp-done .rsvp-sheet-title { font-family:var(--f-display); font-size:24px; line-height:1.2; }
+.pc.pc-script .rsvp-send { font-family:var(--f-body); font-weight:700; letter-spacing:.04em; }
+.pc-script .rsvp-field > span { font-weight:700; }
+
+/* ---- Unicorn Magic: the places of the two compositions. A phone: the tassels on top, the clouds only at the sides ---- */
+.pc[data-design="unicorn-magic-birthday"] .pc-party::before { opacity:.28; }
+.pc[data-design="unicorn-magic-birthday"] .pc-party { --flags:calc(100cqw * .142); padding-top:calc(var(--flags) + 6px + max(0px, 100cqh - 780 * var(--u)) * .35); --tu:min(var(--u) * .95, (100cqh - 112 * min(100cqw / 390, 100cqh / 740) - var(--flags) - 14px) / 640); }
+.pc[data-design="unicorn-magic-birthday"] .pc-garland { top:0; left:0; width:100%; mix-blend-mode:multiply; }
+.pc[data-design="unicorn-magic-birthday"] :is(.pc-topLeft, .pc-topRight, .pc-accentLeft, .pc-accentRight) { display:none; }
+.pc[data-design="unicorn-magic-birthday"] .pc-sideLeft { top:calc(109 * var(--u) + 40px); bottom:auto; left:calc(-77 * var(--u)); width:calc(168 * var(--u)); }
+.pc[data-design="unicorn-magic-birthday"] .pc-sideRight { top:calc(112 * var(--u)); bottom:auto; right:calc(-74 * var(--u)); width:calc(154 * var(--u)); }
+.pc[data-design="unicorn-magic-birthday"] .pc-edgeRight { top:47%; right:calc(-58 * var(--u)); width:calc(110 * var(--u)); rotate:none; scale:none; }
+.pc[data-design="unicorn-magic-birthday"] .pc-edgeLeft { top:60%; left:calc(-60 * var(--u)); width:calc(117 * var(--u)); rotate:none; scale:none; }
+.pc[data-design="unicorn-magic-birthday"] .pc-bottom1 { left:calc(-30 * var(--b)); bottom:calc(8 * var(--b)); width:calc(156 * var(--b)); }
+.pc[data-design="unicorn-magic-birthday"] .pc-bottom2 { left:calc(50% - 62 * var(--b)); bottom:calc(-4 * var(--b)); width:calc(138 * var(--b)); }
+.pc[data-design="unicorn-magic-birthday"] .pc-bottom4 { right:calc(-42 * var(--b)); bottom:calc(6 * var(--b)); width:calc(142 * var(--b)); }
+/* a tablet: as in the artwork (the 640 x 800 sheet), four clouds across the top instead of the tassels */
+@container (min-aspect-ratio: 33/50) {
+  .pc[data-design="unicorn-magic-birthday"] .pc-face > .pc-party { --tu:calc(var(--u) * .9); padding-top:calc((100cqh - 800 * var(--u)) * .5 + 100 * var(--u)); }
+  .pc[data-design="unicorn-magic-birthday"] .pc-garland { display:none; }
+  .pc[data-design="unicorn-magic-birthday"] :is(.pc-topLeft, .pc-topRight, .pc-accentLeft, .pc-accentRight) { display:block; scale:none; }
+  .pc[data-design="unicorn-magic-birthday"] .pc-accentLeft { top:calc(-70 * var(--u)); left:calc(-100 * var(--u)); right:auto; width:calc(176 * var(--u)); }
+  .pc[data-design="unicorn-magic-birthday"] .pc-topLeft { top:calc(-66 * var(--u)); left:calc(123 * var(--u)); width:calc(176 * var(--u)); }
+  .pc[data-design="unicorn-magic-birthday"] .pc-topRight { top:calc(-74 * var(--u)); left:calc(340 * var(--u)); right:auto; width:calc(188 * var(--u)); }
+  .pc[data-design="unicorn-magic-birthday"] .pc-accentRight { top:calc(-82 * var(--u)); left:calc(567 * var(--u)); right:auto; width:calc(176 * var(--u)); }
+  .pc[data-design="unicorn-magic-birthday"] .pc-sideLeft { top:calc(114 * var(--u)); left:calc(-110 * var(--u)); width:calc(260 * var(--u)); }
+  .pc[data-design="unicorn-magic-birthday"] .pc-sideRight { top:calc(119 * var(--u)); right:calc(-86 * var(--u)); width:calc(238 * var(--u)); }
+  .pc[data-design="unicorn-magic-birthday"] .pc-edgeRight { top:calc(350 * var(--u)); right:calc(-82 * var(--u)); width:calc(186 * var(--u)); }
+  .pc[data-design="unicorn-magic-birthday"] .pc-edgeLeft { top:calc(500 * var(--u)); left:calc(-93 * var(--u)); width:calc(180 * var(--u)); }
+  .pc[data-design="unicorn-magic-birthday"] .pc-bottom1 { left:calc(-28 * var(--u)); bottom:calc(4 * var(--u)); width:calc(230 * var(--u)); }
+  .pc[data-design="unicorn-magic-birthday"] .pc-bottom2 { left:calc(224 * var(--u)); bottom:calc(-3 * var(--u)); width:calc(206 * var(--u)); }
+  .pc[data-design="unicorn-magic-birthday"] .pc-bottom4 { right:calc(-33 * var(--u)); bottom:calc(4 * var(--u)); width:calc(215 * var(--u)); }
+}
+/* on paper there are no buttons: the words stand lower and bigger */
+.pc.pc-print[data-design="unicorn-magic-birthday"] .pc-face > .pc-party { --tu:calc(var(--u) * 1.02); padding-top:calc((100cqh - 800 * var(--u)) * .55 + 98 * var(--u)); }
+
+.pc-script .pc-age { margin-top:calc(9 * var(--u)); }
+.pc[data-design="unicorn-magic-birthday"] .pc-bottom2 { rotate:20deg; }
+/* the thank-you has air between its lines */
+.pc.pc-script .rsvp-done { padding:14px 0 12px; }
+.pc.pc-script .rsvp-done .pc-thanks-art { margin-bottom:20px; }
+.pc.pc-script .rsvp-done .rsvp-sheet-title { margin-bottom:18px; line-height:1.4; }
+.pc.pc-script .rsvp-done p { margin-bottom:22px; line-height:1.6; }
+.pc.pc-script .rsvp-done p:last-child { margin-bottom:0; }
+/* on a phone a long name stays clear of the rainbow beside it */
+@container not (min-aspect-ratio: 33/50) {
+  .pc[data-design="unicorn-magic-birthday"] .pc-name { --room:.84; }
+}
