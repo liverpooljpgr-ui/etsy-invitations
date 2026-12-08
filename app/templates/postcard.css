@@ -327,7 +327,7 @@ html:has(.pc-fill) { scrollbar-gutter:auto; }
 .pc-script .pc-age { margin-top:calc(9 * var(--u)); }
 .pc[data-design="unicorn-magic-birthday"] .pc-bottom2 { rotate:20deg; }
 /* the thank-you has air between its lines */
-.pc.pc-script .rsvp-done { padding:14px 0 12px; }
+.pc.pc-script .rsvp-done { padding:34px 18px 32px; }
 .pc.pc-script .rsvp-done .pc-thanks-art { margin-bottom:20px; }
 .pc.pc-script .rsvp-done .rsvp-sheet-title { margin-bottom:18px; line-height:1.4; }
 .pc.pc-script .rsvp-done p { margin-bottom:22px; line-height:1.6; }
