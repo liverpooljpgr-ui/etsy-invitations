@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope, Libre_Caslon_Text, Rouge_Script, Jost, Oranienbaum, Pinyon_Script, Ephesis, Marcellus, Barlow_Semi_Condensed, Mrs_Saint_Delafield, Alex_Brush, Mea_Culpa, Playfair_Display, Cormorant_SC, Elsie_Swash_Caps, WindSong, Allison, Cormorant_Garamond, Imperial_Script, Lora, Birthstone_Bounce, Berkshire_Swash, Gloock, DM_Serif_Display, Spicy_Rice, Chewy, Gaegu, Nunito, Delius_Swash_Caps, Delius, Dancing_Script, Quicksand } from "next/font/google";
+import { Manrope, Libre_Caslon_Text, Rouge_Script, Jost, Oranienbaum, Pinyon_Script, Ephesis, Marcellus, Barlow_Semi_Condensed, Mrs_Saint_Delafield, Alex_Brush, Mea_Culpa, Playfair_Display, Cormorant_SC, Elsie_Swash_Caps, WindSong, Allison, Cormorant_Garamond, Imperial_Script, Lora, Birthstone_Bounce, Berkshire_Swash, Gloock, DM_Serif_Display, Spicy_Rice, Chewy, Gaegu, Nunito, Delius_Swash_Caps, Delius, Dancing_Script, Quicksand, Cherry_Swash, Courgette, Comfortaa } from "next/font/google";
 import "./globals.css";
 import "./templates/mono-script.css";
 import "./templates/cupid-script.css";
@@ -60,6 +60,10 @@ const deliusSwash = Delius_Swash_Caps({ variable: "--font-delius-swash", subsets
 const delius = Delius({ variable: "--font-delius", subsets: ["latin"], weight: "400" });
 const dancing = Dancing_Script({ variable: "--font-dancing", subsets: ["latin", "latin-ext"], weight: "700" });
 const quicksand = Quicksand({ variable: "--font-quicksand", subsets: ["latin", "latin-ext"], weight: ["500", "600", "700"] });
+// Mermaid Tale postcard: Cherry Swash Bold for the title, Courgette for the name, Comfortaa (SemiBold small lines, Regular date and address)
+const cherry = Cherry_Swash({ variable: "--font-cherry-swash", subsets: ["latin", "latin-ext"], weight: "700" });
+const courgette = Courgette({ variable: "--font-courgette", subsets: ["latin", "latin-ext"], weight: "400" });
+const comfortaa = Comfortaa({ variable: "--font-comfortaa", subsets: ["latin", "latin-ext", "cyrillic"], weight: ["400", "600", "700"] });
 
 export const metadata: Metadata = {
   title: "PIXELINVITE",
@@ -69,7 +73,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${serif.variable} ${script.variable} ${sans.variable} ${ui.variable} ${head.variable} ${accent.variable} ${wrScript.variable} ${wrHead.variable} ${wrBody.variable} ${msScript.variable} ${alexBrush.variable} ${meaCulpa.variable} ${xmHead.variable} ${xmBig.variable} ${xmGaramond.variable} ${allison.variable} ${imperial.variable} ${xmWind.variable} ${sfSerif.variable} ${lora.variable} ${bounce.variable} ${berkshire.variable} ${gloock.variable} ${dmSerif.variable} ${spicy.variable} ${chewy.variable} ${gaegu.variable} ${nunito.variable} ${deliusSwash.variable} ${delius.variable} ${dancing.variable} ${quicksand.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${serif.variable} ${script.variable} ${sans.variable} ${ui.variable} ${head.variable} ${accent.variable} ${wrScript.variable} ${wrHead.variable} ${wrBody.variable} ${msScript.variable} ${alexBrush.variable} ${meaCulpa.variable} ${xmHead.variable} ${xmBig.variable} ${xmGaramond.variable} ${allison.variable} ${imperial.variable} ${xmWind.variable} ${sfSerif.variable} ${lora.variable} ${bounce.variable} ${berkshire.variable} ${gloock.variable} ${dmSerif.variable} ${spicy.variable} ${chewy.variable} ${gaegu.variable} ${nunito.variable} ${deliusSwash.variable} ${delius.variable} ${dancing.variable} ${quicksand.variable} ${cherry.variable} ${courgette.variable} ${comfortaa.variable}`}>
       <body>{children}</body>
     </html>
   );

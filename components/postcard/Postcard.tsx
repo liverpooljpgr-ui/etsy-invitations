@@ -126,6 +126,24 @@ function Confetti({ design }: { design: PostcardDesign }) {
   );
 }
 
+/** small things drifting upwards, mostly along the sides so they stay clear of the words; they are not there on a still card */
+function Rising({ design }: { design: PostcardDesign }) {
+  const { rising } = design;
+  if (!rising) return null;
+  return (
+    <div className="pc-rising" aria-hidden="true">
+      {Array.from({ length: rising.count }, (_, i) => {
+        const side = rnd(i, 6) * 26;
+        const seconds = 7 + rnd(i, 2) * 7;
+        return (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img key={i} src={art(design, rising.pic)} alt="" style={{ left: `${i % 2 ? 70 + side : side}%`, width: `calc(${7 + rnd(i, 3) * 15} * var(--u))`, animationDuration: `${seconds.toFixed(2)}s`, animationDelay: `${(-rnd(i, 4) * seconds).toFixed(2)}s`, "--drift": `${((rnd(i, 5) - 0.5) * 40).toFixed(1)}px` } as React.CSSProperties} />
+        );
+      })}
+    </div>
+  );
+}
+
 function StampSide({ design, content: c, mode, onFlip }: { design: PostcardDesign; content: Content; mode: "public" | "preview"; onFlip?: () => void }) {
   const t = c.texts;
   const date = parseDate(c.event.date);
@@ -157,6 +175,31 @@ function StampSide({ design, content: c, mode, onFlip }: { design: PostcardDesig
   );
 }
 
+/**
+ * Long details (a long venue, a long address, a name on two lines) would push the words down into the pictures along the bottom.
+ * A design says how much it keeps for them (--foot in postcard.css, in 1/390 of a phone's width); the words are then made
+ * a little smaller, step by step, until they end above it. Without --foot nothing is touched.
+ */
+function useRoomForTheFoot(words: React.RefObject<HTMLDivElement | null>) {
+  useLayoutEffect(() => {
+    const el = words.current, party = el?.parentElement;
+    if (!el || !party) return;
+    const fit = () => {
+      el.style.removeProperty("--squeeze");
+      const foot = parseFloat(getComputedStyle(party).getPropertyValue("--foot"));
+      if (!foot) return;
+      const limit = party.clientHeight - foot * Math.min(party.clientWidth / 390, party.clientHeight / 740);
+      for (let k = 0.97; k >= 0.76 && el.offsetTop + el.offsetHeight > limit; k -= 0.03) el.style.setProperty("--squeeze", k.toFixed(2));
+    };
+    fit();
+    let live = true;
+    void document.fonts.ready.then(() => live && fit());
+    const watch = new ResizeObserver(fit);
+    watch.observe(party);
+    return () => { live = false; watch.disconnect(); };
+  });
+}
+
 function PartySide({ design, content: c, mode, rsvpSlug, calendarHref, print }: { print?: boolean; design: PostcardDesign; content: Content; mode: "public" | "preview"; rsvpSlug?: string; calendarHref?: string }) {
   const t = c.texts;
   const ph = mode === "preview";
@@ -167,12 +210,15 @@ function PartySide({ design, content: c, mode, rsvpSlug, calendarHref, print }: 
   const directions = mapUrl || (query ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}` : "");
   const replyBy = parseDate(c.rsvp.deadline);
   const closed = !ph && !!replyBy && isOver(c.rsvp.deadline);
+  const words = useRef<HTMLDivElement>(null);
+  useRoomForTheFoot(words);
   const contacts = [t.czPhone && `text ${t.czPhone}`, c.rsvp.email && `email ${c.rsvp.email}`].filter(Boolean).join(" or ");
   return (
     <div className="pc-party">
       {/* the scene around the words: the design fills the slots, the layout places them (postcard.css) */}
       {SLOTS.map((slot) => { const piece = design.scene[slot]; return piece && <Art key={slot} design={design} piece={piece} cls={`pc-slot pc-${slot}`} />; })}
-      <div className="pc-text">
+      <Rising design={design} />
+      <div ref={words} className="pc-text">
         {t.coverIntro && <p className="pc-kicker">{t.coverIntro}</p>}
         <h1 className="pc-title" style={{ "--size": Math.min(54, 360 / longest(t.headline)) } as React.CSSProperties}>{t.headline.split(/\s+/).filter(Boolean).map((w, i) => <span key={i} className="pc-word">{w} </span>)}</h1>
         {t.saveTheDate && <p className="pc-join">{t.saveTheDate}</p>}

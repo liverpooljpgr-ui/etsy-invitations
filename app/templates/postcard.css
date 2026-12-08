@@ -54,7 +54,7 @@ button.pc-mail { cursor:pointer; }
 /* a phone: the words start just under the garland, and shrink as far as needed to end above the bottom row (about 646 of their own units tall at their smallest) */
 .pc-party { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; --flags:calc(100cqw * .2657 - 24 * var(--u) - 25px); padding-top:calc(var(--flags) + 10px + max(0px, 100cqh - 780 * var(--u)) * .35); --tu:min(var(--u) * .95, (100cqh - 131 * min(100cqw / 390, 100cqh / 740) - var(--flags) - 18px) / 658); }
 .pc-party::before { content:""; position:absolute; inset:0; background:var(--sprinkles) center / cover; opacity:.2; }
-.pc-party .pc-text { --u:var(--tu); }
+.pc-party .pc-text { --u:calc(var(--tu) * var(--squeeze, 1)); } /* --squeeze: long details made to fit (Postcard.tsx) */
 .pc-text { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; width:calc(330 * var(--u)); }
 .pc-text p { margin:0; }
 .pc-kicker { font-family:var(--f-hand); font-weight:700; font-size:calc(23 * var(--u)); text-transform:uppercase; letter-spacing:.06em; }
@@ -172,6 +172,11 @@ button.pc-mail { cursor:pointer; }
 @keyframes pc-float { 0%,100% { transform:translateY(0) rotate(-3deg); } 50% { transform:translateY(-18px) rotate(3deg); } }
 @keyframes pc-hop { 0%,14%,100% { transform:translateY(0); } 7% { transform:translateY(calc(-6 * var(--u))) rotate(-5deg); } }
 @keyframes pc-pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.05); } }
+
+/* bubbles drifting up (design.rising) */
+.pc-rising { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.pc-rising img { position:absolute; top:100%; opacity:0; animation:pc-rise linear infinite; }
+@keyframes pc-rise { 0% { opacity:0; transform:translate(0, 0) scale(.7); } 8% { opacity:.85; } 50% { transform:translate(var(--drift), -55cqh) scale(1); } 85% { opacity:.7; } 100% { opacity:0; transform:translate(0, -108cqh) scale(1.08); } }
 
 /* confetti over the card as it turns */
 .pc-confetti { --u:min(100cqw / 390, 100cqh / 800); position:absolute; inset:0; z-index:5; overflow:hidden; pointer-events:none; }
@@ -337,3 +342,101 @@ html:has(.pc-fill) { scrollbar-gutter:auto; }
   .pc[data-design="unicorn-magic-birthday"] .pc-name { --room:.84; }
 }
 .pc[data-design="unicorn-magic-birthday"] .pc-age { margin-bottom:20px; }
+
+/* ---- Mermaid Tale: Cherry Swash Bold, Courgette, Comfortaa (SemiBold small lines, Regular date and address) ---- */
+.pc[data-design="mermaid-tale-birthday"] .pc-title { font-weight:700; font-size:calc(var(--size) * var(--u) * .92); }
+.pc[data-design="mermaid-tale-birthday"] .pc-name { font-weight:400; font-size:calc(var(--size) * var(--u) * .9 * var(--fit, 1)); }
+.pc[data-design="mermaid-tale-birthday"] .pc-mail-title { font-weight:700; font-size:calc(36 * var(--u)); }
+.pc[data-design="mermaid-tale-birthday"] :is(.pc-lines, .pc-kicker, .pc-join, .pc-age, .pc-postmark i) { font-weight:600; }
+.pc[data-design="mermaid-tale-birthday"] .pc-lines { font-size:calc(17 * var(--u) + 1px); }
+.pc[data-design="mermaid-tale-birthday"] .pc-kicker { font-size:calc(15 * var(--u)); }
+.pc[data-design="mermaid-tale-birthday"] .pc-join { font-size:calc(13 * var(--u)); max-width:calc(220 * var(--u)); }
+.pc[data-design="mermaid-tale-birthday"] .pc-age { font-size:calc(17 * var(--u)); margin-bottom:12px; }
+.pc[data-design="mermaid-tale-birthday"] :is(.pc-date, .pc-place, .pc-date b) { font-weight:400; }
+.pc[data-design="mermaid-tale-birthday"] .pc-party .pc-date { width:calc(262 * var(--u)); font-size:calc(13 * var(--u) + 1px); }
+.pc[data-design="mermaid-tale-birthday"] .pc-party .pc-month { font-size:calc(15 * var(--u) + 1px); }
+.pc[data-design="mermaid-tale-birthday"] .pc-place { font-size:calc(13 * var(--u)); max-width:calc(250 * var(--u)); }
+.pc[data-design="mermaid-tale-birthday"] .pc-place strong { font-weight:600; font-size:calc(14 * var(--u) + 3px); }
+.pc[data-design="mermaid-tale-birthday"] .rsvp-sheet-title, .pc[data-design="mermaid-tale-birthday"] .rsvp-done .rsvp-sheet-title { font-weight:700; font-size:23px; }
+/* a phone: the places of the phone composition */
+.pc[data-design="mermaid-tale-birthday"] .pc-party::before { opacity:.17; }
+.pc[data-design="mermaid-tale-birthday"] .pc-party { padding-top:calc(54 * var(--u) + 20px + max(0px, 100cqh - 780 * var(--u)) * .35); --tu:min(var(--u) * .95, (100cqh - 112 * min(100cqw / 390, 100cqh / 740) - 70px) / 640); }
+.pc[data-design="mermaid-tale-birthday"] .pc-bottom5 { --b:min(100cqw / 390, 100cqh / 740); }
+.pc[data-design="mermaid-tale-birthday"] :is(.pc-edgeLeft, .pc-ground1, .pc-ground2, .pc-ground3) { --b:min(100cqw / 390, 100cqh / 740); }
+.pc[data-design="mermaid-tale-birthday"] .pc-topLeft { top:calc(2 * var(--u)); left:calc(-20 * var(--u)); width:calc(114 * var(--u)) }
+.pc[data-design="mermaid-tale-birthday"] .pc-topRight { top:calc(18 * var(--u)); right:calc(-44 * var(--u) - 10px); width:calc(150 * var(--u)) }
+.pc[data-design="mermaid-tale-birthday"] .pc-accentLeft { display:block; top:25%; left:calc(14 * var(--u)); width:calc(17 * var(--u)) }
+.pc[data-design="mermaid-tale-birthday"] .pc-accentRight { display:block; top:49%; right:calc(18 * var(--u)); width:calc(14 * var(--u)); scale:none }
+.pc[data-design="mermaid-tale-birthday"] .pc-sideLeft { top:calc(33% + 130px); bottom:auto; left:calc(-34 * var(--u)); width:calc(143 * var(--u)) }
+.pc[data-design="mermaid-tale-birthday"] .pc-sideRight { top:40%; bottom:auto; right:calc(-6 * var(--u)); width:calc(52 * var(--u)) }
+.pc[data-design="mermaid-tale-birthday"] .pc-edgeRight { top:53%; right:calc(-18 * var(--u)); width:calc(56 * var(--u)); rotate:none; scale:none }
+.pc[data-design="mermaid-tale-birthday"] .pc-edgeLeft { top:auto; bottom:calc(-4 * var(--b)); left:calc(-16 * var(--b)); width:calc(72 * var(--b)); rotate:none }
+.pc[data-design="mermaid-tale-birthday"] .pc-ground1 { left:calc(36 * var(--b)); bottom:calc(-5 * var(--b)); width:calc(70 * var(--b)) }
+.pc[data-design="mermaid-tale-birthday"] .pc-ground2 { display:block; left:auto; right:calc(52 * var(--b)); bottom:calc(-14 * var(--b)); width:calc(80 * var(--b)) }
+.pc[data-design="mermaid-tale-birthday"] .pc-ground3 { right:calc(-12 * var(--b)); bottom:calc(-4 * var(--b)); width:calc(60 * var(--b)) }
+.pc[data-design="mermaid-tale-birthday"] .pc-bottom1 { left:calc(48 * var(--b) - 20px); bottom:calc(42 * var(--b)); width:calc(95 * var(--b)) }
+.pc[data-design="mermaid-tale-birthday"] .pc-bottom2 { left:calc(50% - 64 * var(--b)); bottom:calc(4 * var(--b)); width:calc(108 * var(--b)) }
+.pc[data-design="mermaid-tale-birthday"] .pc-bottom4 { right:calc(-4 * var(--b) - 10px); bottom:calc(14 * var(--b)); width:calc(126 * var(--b)) }
+.pc[data-design="mermaid-tale-birthday"] .pc-bottom5 { left:auto; right:calc(130 * var(--b)); bottom:calc(30 * var(--b)); width:calc(22 * var(--b)) }
+/* a tablet: the places of the tablet composition (the 640 x 800 sheet) */
+@container (min-aspect-ratio: 33/50) {
+  .pc[data-design="mermaid-tale-birthday"] .pc-face > .pc-party { --tu:calc(var(--u) * .9); padding-top:calc((100cqh - 800 * var(--u)) * .5 + 112 * var(--u)); }
+  .pc[data-design="mermaid-tale-birthday"] :is(.pc-bottom1, .pc-bottom2, .pc-bottom4, .pc-bottom5) { --b:var(--u); }
+  .pc[data-design="mermaid-tale-birthday"] .pc-topLeft { top:calc(-20 * var(--u)); left:calc(-24 * var(--u)); width:calc(183 * var(--u)) }
+  .pc[data-design="mermaid-tale-birthday"] .pc-topRight { top:calc(20 * var(--u)); right:calc(-24 * var(--u) - 30px); width:calc(236 * var(--u)) }
+  .pc[data-design="mermaid-tale-birthday"] .pc-accentLeft { top:calc(28 * var(--u)); left:calc(18 * var(--u)); width:calc(20 * var(--u)) }
+  .pc[data-design="mermaid-tale-birthday"] .pc-accentRight { top:calc(274 * var(--u)); right:calc(14 * var(--u)); width:calc(18 * var(--u)) }
+  .pc[data-design="mermaid-tale-birthday"] .pc-sideLeft { top:calc(261 * var(--u)); left:calc(-58 * var(--u)); width:calc(250 * var(--u)) }
+  .pc[data-design="mermaid-tale-birthday"] .pc-sideRight { top:calc(371 * var(--u)); right:calc(8 * var(--u)); width:calc(88 * var(--u)) }
+  .pc[data-design="mermaid-tale-birthday"] .pc-edgeRight { display:none }
+  .pc[data-design="mermaid-tale-birthday"] .pc-edgeLeft { bottom:calc(-6 * var(--u)); left:calc(-34 * var(--u)); width:calc(130 * var(--u)) }
+  .pc[data-design="mermaid-tale-birthday"] .pc-ground1 { left:calc(104 * var(--u)); bottom:calc(-8 * var(--u)); width:calc(112 * var(--u)) }
+  .pc[data-design="mermaid-tale-birthday"] .pc-ground2 { right:calc(62 * var(--u)); bottom:calc(-24 * var(--u)); width:calc(152 * var(--u)) }
+  .pc[data-design="mermaid-tale-birthday"] .pc-ground3 { right:calc(-16 * var(--u)); bottom:calc(-6 * var(--u)); width:calc(104 * var(--u)) }
+  .pc[data-design="mermaid-tale-birthday"] .pc-bottom1 { left:calc(72 * var(--u) - 20px); bottom:calc(26 * var(--u)); width:calc(181 * var(--u)) }
+  .pc[data-design="mermaid-tale-birthday"] .pc-bottom2 { left:calc(268 * var(--u) - 15px); bottom:calc(2 * var(--u)); width:calc(146 * var(--u)) }
+  .pc[data-design="mermaid-tale-birthday"] .pc-bottom4 { right:calc(-8 * var(--u) - 10px); bottom:calc(26 * var(--u)); width:calc(214 * var(--u)) }
+  .pc[data-design="mermaid-tale-birthday"] .pc-bottom5 { right:calc(208 * var(--u)); bottom:calc(82 * var(--u)); width:calc(30 * var(--u)) }
+}
+.pc.pc-print[data-design="mermaid-tale-birthday"] .pc-face > .pc-party { --tu:calc(var(--u) * 1.02); padding-top:calc((100cqh - 800 * var(--u)) * .55 + 108 * var(--u)); }
+@container not (min-aspect-ratio: 33/50) {
+  .pc[data-design="mermaid-tale-birthday"] .pc-party .pc-date { width:calc(220 * var(--u)); }
+  .pc[data-design="mermaid-tale-birthday"] .pc-name { --room:.9; }
+}
+/* the seahorse blows its whistle: the tube shows from the mouth outwards while the rolled end travels with its tip, then both curl back */
+.pc[data-design="mermaid-tale-birthday"] .pc-m-unroll { clip-path:inset(0 0 0 37.8%); animation:pc-unroll 3.4s ease-in-out infinite; }
+.pc[data-design="mermaid-tale-birthday"] .pc-m-roll { transform-origin:37.8% 43.1%; animation:pc-roll 3.4s ease-in-out infinite; }
+@keyframes pc-unroll { 0%,30%,90%,100% { clip-path:inset(0 0 0 37.8%); } 48%,68% { clip-path:inset(0 0 0 9%); } 55% { clip-path:inset(0 0 0 11.5%); } }
+@keyframes pc-roll { 0%,30%,90%,100% { transform:translate(0, 0) scale(1); } 48%,68% { transform:translate(-28.9%, 9.6%) scale(.62) rotate(-300deg); } 55% { transform:translate(-26.4%, 8.8%) scale(.65) rotate(-285deg); } }
+/* the confetti behind the words stands higher, anchored at its top so the pixels mean what they say */
+.pc[data-design="mermaid-tale-birthday"] .pc-party::before { top:-50px; background-position:center top; }
+@container (min-aspect-ratio: 33/50) {
+  .pc[data-design="mermaid-tale-birthday"] .pc-party::before { top:-60px; }
+}
+/* a tablet has room to spare: more air between the lines (the printed card keeps its own) */
+@container (min-aspect-ratio: 33/50) {
+  .pc:not(.pc-print)[data-design="mermaid-tale-birthday"] .pc-face > .pc-party { padding-top:calc((100cqh - 800 * var(--u)) * .5 + 100 * var(--u)); }
+  .pc:not(.pc-print)[data-design="mermaid-tale-birthday"] .pc-party .pc-title { margin:calc(9 * var(--u)) 0 calc(18 * var(--u)); }
+  .pc:not(.pc-print)[data-design="mermaid-tale-birthday"] .pc-party .pc-name { margin-top:calc(14 * var(--u)); }
+  .pc:not(.pc-print)[data-design="mermaid-tale-birthday"] .pc-party .pc-age { margin-top:calc(14 * var(--u)); }
+  .pc:not(.pc-print)[data-design="mermaid-tale-birthday"] .pc-party .pc-date { margin-top:calc(14 * var(--u)); }
+  .pc:not(.pc-print)[data-design="mermaid-tale-birthday"] .pc-party .pc-place { margin-top:calc(17 * var(--u)) !important; line-height:1.55; }
+  .pc:not(.pc-print)[data-design="mermaid-tale-birthday"] .pc-party .pc-actions { margin-top:calc(22 * var(--u) + 10px); }
+  .pc:not(.pc-print)[data-design="mermaid-tale-birthday"] .pc-party .pc-replyby { margin-top:calc(13 * var(--u)) !important; }
+}
+.pc[data-design="mermaid-tale-birthday"] .pc-garland { top:28%; left:calc(-6 * var(--u)); width:calc(52 * var(--u)); }
+.pc[data-design="mermaid-tale-birthday"] .pc-bottom3 { top:39%; bottom:auto; left:calc(-18 * var(--u)); right:auto; width:calc(56 * var(--u)); }
+@container (min-aspect-ratio: 33/50) {
+  .pc[data-design="mermaid-tale-birthday"] :is(.pc-garland, .pc-bottom3) { display:none; }
+}
+@container not (min-aspect-ratio: 33/50) {
+  .pc[data-design="mermaid-tale-birthday"] .pc-party { --foot:106; } /* the shells along the bottom */
+}
+/* the printed mermaid card: more air between its parts; very long details are squeezed to stay above the shells */
+.pc.pc-print[data-design="mermaid-tale-birthday"] .pc-face > .pc-party { --foot:96; padding-top:calc((100cqh - 800 * var(--u)) * .55 + 98 * var(--u) - 30px); }
+.pc.pc-print[data-design="mermaid-tale-birthday"] .pc-party .pc-title { margin:calc(14 * var(--u)) 0 calc(24 * var(--u)); }
+.pc.pc-print[data-design="mermaid-tale-birthday"] .pc-party .pc-name { margin-top:calc(22 * var(--u)); }
+.pc.pc-print[data-design="mermaid-tale-birthday"] .pc-party .pc-age { margin-top:calc(14 * var(--u)); margin-bottom:0; }
+.pc.pc-print[data-design="mermaid-tale-birthday"] .pc-party .pc-date { margin-top:calc(32 * var(--u)); }
+.pc.pc-print[data-design="mermaid-tale-birthday"] .pc-party .pc-place { margin-top:calc(32 * var(--u)) !important; line-height:1.6; }
+.pc.pc-print[data-design="mermaid-tale-birthday"] .pc-sideLeft { top:calc(261 * var(--u) + 15px); }

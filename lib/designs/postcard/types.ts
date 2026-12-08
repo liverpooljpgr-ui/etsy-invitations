@@ -2,10 +2,11 @@
 
 /**
  * How a picture moves. "float" drifts up and down (balloons), "bob" flutters (a bird), "sway" rocks (plants), "glow" is a light breathing, "glint" a shine crossing the shape of its picture (glasses), "swing" turns
- * between two angles around `origin` (a wing, an arm), "grow" swells and shrinks around `origin` (bubble gum), "flicker" is a flame.
+ * between two angles around `origin` (a wing, an arm), "grow" swells and shrinks around `origin` (bubble gum), "flicker" is a flame,
+ * "unroll" and "roll" are a party whistle blown: its paper tube and its rolled end (how far they go is the design's own, in postcard.css).
  */
 export type Motion = {
-  type: "float" | "bob" | "sway" | "swing" | "grow" | "flicker" | "glow" | "glint";
+  type: "float" | "bob" | "sway" | "swing" | "grow" | "flicker" | "glow" | "glint" | "unroll" | "roll";
   /** one round, in seconds (each type has its own) */
   seconds?: number;
   /** negative starts it partway, so two of a kind do not move together */
@@ -95,6 +96,8 @@ export type PostcardDesign = {
   thanksPic: string;
   /** a faint pattern behind the party side (a picture's address), if any */
   sprinkles?: string;
+  /** air bubbles (or the like) drifting up the party side, over the pictures and under the words */
+  rising?: { pic: string; count: number };
   /** what falls as the card turns: `${base}1.webp` … `${base}${count}.webp` */
   confetti: { base: string; count: number };
 
