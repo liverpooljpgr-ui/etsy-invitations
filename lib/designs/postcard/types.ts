@@ -3,10 +3,10 @@
 /**
  * How a picture moves. "float" drifts up and down (balloons), "bob" flutters (a bird), "sway" rocks (plants), "glow" is a light breathing, "glint" a shine crossing the shape of its picture (glasses), "swing" turns
  * between two angles around `origin` (a wing, an arm), "grow" swells and shrinks around `origin` (bubble gum), "flicker" is a flame,
- * "unroll" and "roll" are a party whistle blown: its paper tube and its rolled end (how far they go is the design's own, in postcard.css).
+ * "flutter" is a butterfly's wings, "roam" flies a little round, "spin" turns a wheel, "wave" is a flag in the wind, "twinkle" is a sparkle coming and going, "bloom" is a flower opening from a bud, "unroll" and "roll" are a party whistle blown: its paper tube and its rolled end (how far they go is the design's own, in postcard.css).
  */
 export type Motion = {
-  type: "float" | "bob" | "sway" | "swing" | "grow" | "flicker" | "glow" | "glint" | "unroll" | "roll";
+  type: "float" | "bob" | "sway" | "swing" | "grow" | "flicker" | "glow" | "glint" | "unroll" | "roll" | "flutter" | "spin" | "wave" | "roam" | "twinkle" | "bloom";
   /** one round, in seconds (each type has its own) */
   seconds?: number;
   /** negative starts it partway, so two of a kind do not move together */
@@ -86,6 +86,8 @@ export type PostcardDesign = {
   fonts: { display: string; hand: string; body: string; /** the child's name, when it has a font of its own */ name?: string };
   /** the name is joined handwriting: no capitals-only for it and the title, and the name in one piece, painted through the letter colours */
   script?: boolean;
+  /** the big title stays on one line, made smaller when it is long */
+  titleOnOneLine?: boolean;
 
   /** the picture on the postage stamp */
   stampPic: string;

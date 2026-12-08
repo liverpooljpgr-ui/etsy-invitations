@@ -112,6 +112,25 @@ function Name({ text, joined }: { text: string; joined?: boolean }) {
   );
 }
 
+/** the big title of a design that keeps it on one line: measured, and made smaller until it fits the width of the words */
+function useOneLine(title: React.RefObject<HTMLHeadingElement | null>, on: boolean | undefined, text: string) {
+  useLayoutEffect(() => {
+    const el = title.current, box = el?.parentElement;
+    if (!on || !el || !box) return;
+    const fit = () => {
+      el.style.removeProperty("--title-fit");
+      const k = box.clientWidth / el.offsetWidth;
+      if (k < 1) el.style.setProperty("--title-fit", String(k * 0.98));
+    };
+    fit();
+    let live = true;
+    void document.fonts.ready.then(() => live && fit());
+    const watch = new ResizeObserver(fit);
+    watch.observe(box);
+    return () => { live = false; watch.disconnect(); };
+  }, [on, text]);
+}
+
 /** the same "random" numbers on the server and in the browser */
 const rnd = (i: number, k: number) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
 
@@ -211,6 +230,8 @@ function PartySide({ design, content: c, mode, rsvpSlug, calendarHref, print }: 
   const replyBy = parseDate(c.rsvp.deadline);
   const closed = !ph && !!replyBy && isOver(c.rsvp.deadline);
   const words = useRef<HTMLDivElement>(null);
+  const title = useRef<HTMLHeadingElement>(null);
+  useOneLine(title, design.titleOnOneLine, t.headline);
   useRoomForTheFoot(words);
   const contacts = [t.czPhone && `text ${t.czPhone}`, c.rsvp.email && `email ${c.rsvp.email}`].filter(Boolean).join(" or ");
   return (
@@ -220,7 +241,7 @@ function PartySide({ design, content: c, mode, rsvpSlug, calendarHref, print }: 
       <Rising design={design} />
       <div ref={words} className="pc-text">
         {t.coverIntro && <p className="pc-kicker">{t.coverIntro}</p>}
-        <h1 className="pc-title" style={{ "--size": Math.min(54, 360 / longest(t.headline)) } as React.CSSProperties}>{t.headline.split(/\s+/).filter(Boolean).map((w, i) => <span key={i} className="pc-word">{w} </span>)}</h1>
+        <h1 ref={title} className={`pc-title${design.titleOnOneLine ? " pc-title-line" : ""}`} style={{ "--size": Math.min(54, 360 / longest(t.headline)) } as React.CSSProperties}>{t.headline.split(/\s+/).filter(Boolean).map((w, i) => <span key={i} className="pc-word">{w} </span>)}</h1>
         {t.saveTheDate && <p className="pc-join">{t.saveTheDate}</p>}
         {name && <Name text={name} joined={design.script} />}
         {t.closing && <p className="pc-age">{t.closing}</p>}
