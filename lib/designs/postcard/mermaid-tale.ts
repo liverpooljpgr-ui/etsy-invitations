@@ -1,4 +1,3 @@
-import { unicornMagic } from "./unicorn-magic";
 import type { PostcardDesign, SlotPiece } from "./types";
 
 const bubble = (seconds: number, delay = 0): SlotPiece => ({ pic: "bubble", motion: { type: "float", seconds, delay } });
@@ -71,6 +70,10 @@ export const mermaidTale = {
     thanksYes: "Splash! We can't wait to see you under the sea.",
     thanksNo: "We will miss you! Thank you for letting us know.",
   },
-  songs: unicornMagic.songs,
-  demo: { child: "Olivia", time: "11:00 AM", venue: "Coral Cove Club", address: "123 Anywhere Street, Seaside City", song: "realm-of-the-fairy" },
+  // Pixabay: "Mermaid at the Waterside" by geoffharvey, "Peaceful Joy" by the_mountain
+  songs: [
+    { id: "mermaid-at-the-waterside", name: "Mermaid at the Waterside" },
+    { id: "peaceful-joy", name: "Peaceful Joy" },
+  ],
+  demo: { child: "Olivia", time: "11:00 AM", venue: "Coral Cove Club", address: "123 Anywhere Street, Seaside City", song: "mermaid-at-the-waterside" },
 } satisfies PostcardDesign;
