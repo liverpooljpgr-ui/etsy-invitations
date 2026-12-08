@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { isPartyTemplate } from "@/lib/templates";
-import { postcardDesign } from "@/lib/designs/postcard";
+import { POSTCARD_DESIGNS, postcardDesign } from "@/lib/designs/postcard";
 
 const text = (max: number) => z.string().trim().max(max);
 const httpsUrl = z
@@ -86,7 +86,7 @@ export const contentSchema = z.object({
     czThanksNo: text(160).default(""), // ...and for a guest who cannot come
     czPhone: text(40).default(""), // Green Christmas Door: the hosts' phone number, shown to a guest after they reply
     czCleared: text(600).default(""), // Christmas Amsterdam: the lines the owner deleted (see lib/cozy-texts.ts)
-    saveTheDate: text(40).default("Save the Date"),
+    saveTheDate: text(60).default("Save the Date"), // a postcard's line above the child's name is the longest of its uses
     saveSubtitle: text(60).default("to celebrate a big day"),
     venueTitle: text(40).default("Celebration"),
     venueIntro: text(60).default("ceremony will take place"),
@@ -232,7 +232,17 @@ export const defaultContent: Content = {
 /** Parse stored JSON; fall back to defaults so a bad row can never crash a page. */
 export function parseContent(raw: unknown): Content {
   const r = contentSchema.safeParse(raw);
+  if (!r.success) console.error("invitation content does not parse, the default words are shown:", r.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; "));
   return r.success ? r.data : defaultContent;
+}
+
+/*
+ * A design whose own starting words break a limit would silently open as a wedding invitation (parseContent falls back):
+ * it happened to Unicorn Magic and Mermaid Tale. So it stops the build instead.
+ */
+for (const d of POSTCARD_DESIGNS) {
+  const r = contentSchema.safeParse(defaultContentFor(d.slug));
+  if (!r.success) throw new Error(`${d.slug}: its starting words do not fit the content limits: ${r.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ")}`);
 }
 
 export function publishMissing(c: Content, template?: string | null): string[] {

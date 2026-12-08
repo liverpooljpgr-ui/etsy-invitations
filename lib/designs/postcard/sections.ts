@@ -22,7 +22,7 @@ export const sectionsOf = ({ words: w, occasion }: PostcardDesign): readonly Sec
     fields: [
       { type: "text", key: "coverIntro", label: "Small line at the top", max: 40, placeholder: w.kicker },
       { type: "text", key: "headline", label: "Big title", max: 40, placeholder: w.title },
-      { type: "text", key: "saveTheDate", label: "Line above the name", max: 40, placeholder: w.join },
+      { type: "text", key: "saveTheDate", label: "Line above the name", max: 60, placeholder: w.join },
       { type: "host", label: occasion === "birthday" ? "Birthday child's name" : "Hosted by", max: 20, placeholder: "" }, // empty: a sample name there reads as one already filled in
       { type: "text", key: "closing", label: "Line under the name", max: 40, placeholder: w.age },
       { type: "dateTime" },

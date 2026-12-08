@@ -137,7 +137,7 @@ function Rising({ design }: { design: PostcardDesign }) {
         const seconds = 7 + rnd(i, 2) * 7;
         return (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={i} src={art(design, rising.pic)} alt="" style={{ left: `${i % 2 ? 70 + side : side}%`, width: `calc(${7 + rnd(i, 3) * 15} * var(--u))`, animationDuration: `${seconds.toFixed(2)}s`, animationDelay: `${(-rnd(i, 4) * seconds).toFixed(2)}s`, "--drift": `${((rnd(i, 5) - 0.5) * 40).toFixed(1)}px` } as React.CSSProperties} />
+          <img key={i} src={art(design, rising.pic)} alt="" style={{ left: `${(i % 2 ? 70 + side : side).toFixed(2)}%`, width: `calc(${(7 + rnd(i, 3) * 15).toFixed(2)} * var(--u))`, animationDuration: `${seconds.toFixed(2)}s`, animationDelay: `${(-rnd(i, 4) * seconds).toFixed(2)}s`, "--drift": `${((rnd(i, 5) - 0.5) * 40).toFixed(1)}px` } as React.CSSProperties} />
         );
       })}
     </div>
