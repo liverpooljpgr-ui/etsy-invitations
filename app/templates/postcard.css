@@ -725,3 +725,8 @@ html:has(.pc-fill) { scrollbar-gutter:auto; }
 /* Dino Adventure: the two flyers float a little, smoothly */
 .pc[data-design="dino-adventure-birthday"] :is(.pc-edgeLeft, .pc-topRight).pc-m-float { animation-name:dino-float; animation-timing-function:ease-in-out; }
 @keyframes dino-float { 0%, 100% { transform:translateY(0) rotate(-.6deg); } 50% { transform:translateY(-7px) rotate(.6deg); } }
+/* Dino Adventure, tablet only: the date row keeps its two sides equal at any tablet size, so the day number stays in the middle */
+@container (min-aspect-ratio: 33/50) {
+  .pc:not(.pc-print)[data-design="dino-adventure-birthday"] .pc-date > div { display:grid; grid-template-columns:1fr auto 1fr; width:max-content; min-width:100%; position:relative; left:50%; transform:translateX(-50%); }
+  .pc:not(.pc-print)[data-design="dino-adventure-birthday"] .pc-date > div > span { white-space:nowrap; }
+}
