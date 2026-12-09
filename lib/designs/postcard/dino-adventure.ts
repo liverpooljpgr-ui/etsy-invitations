@@ -73,6 +73,10 @@ export const dinoAdventure = {
     thanksYes: "Roar! We can't wait to see you.",
     thanksNo: "We will miss you! Thank you for letting us know.",
   },
-  songs: [],
-  demo: { child: "Oliver", time: "11:00 AM", venue: "Dino Discovery Park", address: "123 Anywhere Street, Springfield" },
+  // Pixabay: "Rockin' with the Dinosaurs" by aicanvas, "Dizzy Dinosaur" by happinessinmusic
+  songs: [
+    { id: "rockin-with-the-dinosaurs", name: "Rockin' with the Dinosaurs" },
+    { id: "dizzy-dinosaur", name: "Dizzy Dinosaur" },
+  ],
+  demo: { child: "Oliver", time: "11:00 AM", venue: "Dino Discovery Park", address: "123 Anywhere Street, Springfield", song: "rockin-with-the-dinosaurs" },
 } satisfies PostcardDesign;
