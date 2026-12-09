@@ -56,6 +56,7 @@ export const princessCastle = {
     topLeft: { ratio: "1/1", motion: { type: "bob", seconds: 4.2 }, layers: [{ pic: "pink-wing-far", motion: { type: "flutter", seconds: 0.8, origin: "68.5% 57%" } }, { pic: "pink-body" }, { pic: "pink-wing-near", motion: { type: "flutter", seconds: 0.8, origin: "64.3% 64.7%" } }] },
     topRight: butterfly("butterfly-blue", -1.7),
     edgeRight: birds,
+    edgeLeft: { ...birds, flip: true }, // the printed card only: the birds once more, mirrored
     // she takes her skirt down with her hand and lifts it again (green-move is an animated picture); she does not sway meanwhile
     sideLeft: { ratio: RATIO["princess-green"], layers: [{ pic: "green-still" }, { pic: "green-move" }, ...twinkles["princess-green"]] },
     sideRight: carriage,

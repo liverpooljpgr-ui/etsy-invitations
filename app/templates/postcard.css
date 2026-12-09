@@ -312,11 +312,14 @@ html:has(.pc-fill) { scrollbar-gutter:auto; }
 
 /* ---- Unicorn Magic: the places of the two compositions. A phone: the tassels on top, the clouds only at the sides ---- */
 .pc[data-design="unicorn-magic-birthday"] .pc-party::before { opacity:.28; }
-.pc[data-design="unicorn-magic-birthday"] .pc-party { --flags:calc(100cqw * .142); padding-top:calc(var(--flags) + 6px + max(0px, 100cqh - 780 * var(--u)) * .35); --tu:min(var(--u) * .95, (100cqh - 112 * min(100cqw / 390, 100cqh / 740) - var(--flags) - 34px) / 640); }
-.pc[data-design="unicorn-magic-birthday"] .pc-garland { top:0; left:0; width:100%; mix-blend-mode:multiply; }
-.pc[data-design="unicorn-magic-birthday"] :is(.pc-topLeft, .pc-topRight, .pc-accentLeft, .pc-accentRight) { display:none; }
-.pc[data-design="unicorn-magic-birthday"] .pc-sideLeft { top:calc(109 * var(--u) + 40px); bottom:auto; left:calc(-77 * var(--u)); width:calc(168 * var(--u)); }
-.pc[data-design="unicorn-magic-birthday"] .pc-sideRight { top:calc(112 * var(--u)); bottom:auto; right:calc(-74 * var(--u)); width:calc(154 * var(--u)); }
+.pc[data-design="unicorn-magic-birthday"] .pc-party { --flags:calc(108 * var(--u)); padding-top:calc(var(--flags) + 6px + max(0px, 100cqh - 780 * var(--u)) * .35); --tu:min(var(--u) * .95, (100cqh - 112 * min(100cqw / 390, 100cqh / 740) - var(--flags) - 34px) / 640); }
+.pc[data-design="unicorn-magic-birthday"] :is(.pc-topLeft, .pc-topRight, .pc-accentLeft, .pc-accentRight) { display:block; right:auto; scale:none; }
+.pc[data-design="unicorn-magic-birthday"] .pc-accentLeft { top:calc(2 * var(--u)); left:calc(-6 * var(--u)); width:calc(88 * var(--u)); }
+.pc[data-design="unicorn-magic-birthday"] .pc-topLeft { top:calc(-1 * var(--u)); left:calc(80 * var(--u)); width:calc(100 * var(--u)); }
+.pc[data-design="unicorn-magic-birthday"] .pc-topRight { top:calc(1 * var(--u)); left:calc(176 * var(--u)); width:calc(98 * var(--u)); }
+.pc[data-design="unicorn-magic-birthday"] .pc-accentRight { top:calc(-2 * var(--u)); left:calc(272 * var(--u)); width:calc(122 * var(--u)); }
+.pc[data-design="unicorn-magic-birthday"] .pc-sideLeft { top:calc(121 * var(--u) + 40px); bottom:auto; left:calc(-77 * var(--u)); width:calc(168 * var(--u)); }
+.pc[data-design="unicorn-magic-birthday"] .pc-sideRight { top:calc(126 * var(--u)); bottom:auto; right:calc(-74 * var(--u)); width:calc(154 * var(--u)); }
 .pc[data-design="unicorn-magic-birthday"] .pc-edgeRight { top:47%; right:calc(-58 * var(--u)); width:calc(110 * var(--u)); rotate:none; scale:none; }
 .pc[data-design="unicorn-magic-birthday"] .pc-edgeLeft { top:60%; left:calc(-60 * var(--u)); width:calc(117 * var(--u)); rotate:none; scale:none; }
 .pc[data-design="unicorn-magic-birthday"] .pc-bottom1 { left:calc(-30 * var(--b)); bottom:calc(8 * var(--b)); width:calc(156 * var(--b)); }
@@ -483,11 +486,11 @@ html:has(.pc-fill) { scrollbar-gutter:auto; }
 .pc[data-design="princess-castle-birthday"] .pc-topLeft { top:calc(96 * var(--u) + 35px); left:calc(42 * var(--u)); width:calc(43 * var(--u)) }
 .pc[data-design="princess-castle-birthday"] .pc-topRight { top:calc(152 * var(--u) + 35px); left:calc(2 * var(--u)); right:auto; width:calc(52 * var(--u)) }
 .pc[data-design="princess-castle-birthday"] .pc-edgeRight { top:calc(166 * var(--u)); right:calc(-12 * var(--u)); width:calc(98 * var(--u)); rotate:none; scale:none }
-.pc[data-design="princess-castle-birthday"] .pc-sideLeft { top:calc(34% + 70px); bottom:auto; left:calc(-48 * var(--u)); width:calc(136 * var(--u)) }
+.pc[data-design="princess-castle-birthday"] .pc-sideLeft { top:calc(34% + 90px); bottom:auto; left:calc(-48 * var(--u)); width:calc(136 * var(--u)) }
 .pc[data-design="princess-castle-birthday"] .pc-sideRight { top:auto; bottom:calc(0 * var(--b)); right:calc(-72 * var(--b) + 20px); width:calc(168 * var(--b)) }
 .pc[data-design="princess-castle-birthday"] .pc-bottom1 { left:calc(-52 * var(--b) + 10px); bottom:calc(-2 * var(--b)); width:calc(166 * var(--b)) }
 .pc[data-design="princess-castle-birthday"] .pc-bottom2 { left:calc(50% - 56 * var(--b)); bottom:calc(-4 * var(--b)); width:calc(112 * var(--b)) }
-.pc[data-design="princess-castle-birthday"] .pc-bottom4 { top:calc(36% + 70px); bottom:auto; right:calc(-48 * var(--u)); width:calc(136 * var(--u)); scale:-1 1 }
+.pc[data-design="princess-castle-birthday"] .pc-bottom4 { top:calc(36% + 90px); bottom:auto; right:calc(-48 * var(--u)); width:calc(136 * var(--u)); scale:-1 1 }
 /* a tablet: the places of the tablet composition (the 640 x 800 sheet) */
 @container (min-aspect-ratio: 33/50) {
   .pc[data-design="princess-castle-birthday"] .pc-face > .pc-party { --foot:160; --tu:calc(var(--u) * .9); padding-top:calc((100cqh - 800 * var(--u)) * .5 + 90 * var(--u)); }
@@ -564,4 +567,36 @@ html:has(.pc-fill) { scrollbar-gutter:auto; }
 @container not (min-aspect-ratio: 33/50) {
   .pc[data-design="princess-castle-birthday"] .pc-title.pc-title-line { font-size:calc(var(--size) * var(--u) * .76); }
   .pc[data-design="princess-castle-birthday"] .pc-title-line .pc-word { display:block; }
+}
+/* a phone: the address wraps sooner, clear of the princesses beside it on a tall screen */
+@container not (min-aspect-ratio: 33/50) {
+  .pc[data-design="princess-castle-birthday"] .pc-party .pc-place { max-width:calc(214 * var(--u)); text-wrap:balance; }
+}
+/* the printed card: the words fill the room between the garland and the carriage */
+.pc.pc-print[data-design="princess-castle-birthday"] .pc-face > .pc-party { --tu:calc(var(--u) * 1.04); padding-top:calc((100cqh - 800 * var(--u)) * .55 + 108 * var(--u)); }
+.pc.pc-print[data-design="princess-castle-birthday"] .pc-party .pc-title { margin:calc(12 * var(--u)) 0 calc(18 * var(--u)); }
+.pc.pc-print[data-design="princess-castle-birthday"] .pc-party .pc-name { margin-top:calc(16 * var(--u)); }
+.pc.pc-print[data-design="princess-castle-birthday"] .pc-party .pc-age { margin-top:calc(4 * var(--u)); }
+.pc.pc-print[data-design="princess-castle-birthday"] .pc-party .pc-date { margin-top:calc(30 * var(--u)); }
+.pc.pc-print[data-design="princess-castle-birthday"] .pc-party .pc-place { margin-top:calc(28 * var(--u)) !important; line-height:1.55; }
+.pc[data-design="princess-castle-birthday"] .rsvp-done p { text-wrap:balance; }
+/* the printed card: the green princess, the left butterfly and the blue princess lower */
+.pc.pc-print[data-design="princess-castle-birthday"] .pc-sideLeft { top:calc(189 * var(--u) + 100px); }
+.pc.pc-print[data-design="princess-castle-birthday"] .pc-topLeft { top:calc(103 * var(--u) + 20px); }
+.pc.pc-print[data-design="princess-castle-birthday"] .pc-bottom4 { top:calc(296 * var(--u) + 40px); }
+.pc[data-design="princess-castle-birthday"] .pc-edgeLeft { display:none; }
+.pc.pc-print[data-design="princess-castle-birthday"] .pc-edgeLeft { display:block; top:calc(209 * var(--u)); left:calc(-10 * var(--u)); width:calc(147 * var(--u)); rotate:none; }
+/* a phone: the address wraps sooner, clear of the mermaid and her dolphin on a tall screen */
+@container not (min-aspect-ratio: 33/50) {
+  .pc[data-design="mermaid-tale-birthday"] .pc-party .pc-place { max-width:calc(196 * var(--u)); text-wrap:balance; }
+}
+
+/* ---- a phone's browser bars: the turned card keeps clear of the top and the bottom of the screen, and the strips it leaves are the card's own white with its confetti ---- */
+@media not ((min-width:700px) and (min-height:500px)) {
+  .pc-fill[data-flipped] { background:var(--card); }
+  .pc-fill[data-flipped]::before { content:""; position:absolute; inset:0; background:var(--sprinkles) center / cover; opacity:var(--bars-dots, .2); pointer-events:none; }
+  .pc-fill[data-flipped] .pc-card { height:calc(100cqh - 2 * max(env(safe-area-inset-top, 0px), 30px)); }
+  .pc-fill[data-flipped] .pc-face { border-radius:0; }
+  .pc-fill[data-design="unicorn-magic-birthday"] { --bars-dots:.28; }
+  .pc-fill[data-design="mermaid-tale-birthday"] { --bars-dots:.17; }
 }

@@ -35,14 +35,13 @@ export const unicornMagic = {
   stampPic: "cupcake",
   hero: { ...pegasus, size: 1.06, motion: { type: "bob", seconds: 3.8 } },
   scene: {
-    garland: { pic: "tassels" }, // phone only
-    // the four clouds across the top of a tablet
-    accentLeft: cloud(3),
+    // the four clouds across the top, on a phone and on a tablet: teal, pink, teal, pink
+    accentLeft: cloud(4),
     topLeft: cloud(5, -1.3),
     topRight: cloud(6, -2.6),
-    accentRight: cloud(2, -3.9),
-    edgeLeft: cloud(1, -2),
-    edgeRight: cloud(4, -0.7),
+    accentRight: cloud(1, -3.9),
+    edgeLeft: cloud(3, -2),
+    edgeRight: cloud(2, -0.7),
     sideLeft: { ratio: "600/837", layers: [{ pic: "foal-rainbow" }, { pic: "foal-flame", motion: { type: "flicker", origin: "87.3% 5%" } }] },
     sideRight: pegasus,
     bottom1: { pic: "lying-unicorn" },

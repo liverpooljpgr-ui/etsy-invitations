@@ -320,6 +320,16 @@ export function Postcard({ content, mode = "public", calendarHref, rsvpSlug, fil
     return () => window.removeEventListener("pi-sound", on);
   }, []);
 
+  // the colour of the browser's own bars (Safari tints them from the page): the backdrop while the card is closed, the card's white once it has turned
+  useEffect(() => {
+    if (!fill || screen) return;
+    let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    const made = !meta, before = meta?.content;
+    if (!meta) { meta = document.createElement("meta"); meta.name = "theme-color"; document.head.appendChild(meta); }
+    meta.content = flipped ? design.colors.card : design.colors.backdrop;
+    return () => { if (made) meta.remove(); else if (before !== undefined) meta.content = before; };
+  }, [fill, screen, flipped, design]);
+
   const cls = `pc${fill ? " pc-fill" : " pc-box"}${design.script ? " pc-script" : ""}`;
 
   if (screen) {
