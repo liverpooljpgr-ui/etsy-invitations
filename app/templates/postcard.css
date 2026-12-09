@@ -106,7 +106,7 @@ button.pc-mail { cursor:pointer; }
 .pc-bottom1, .pc-bottom2, .pc-bottom3, .pc-bottom4 { --b:min(100cqw / 390, 100cqh / 740); }
 .pc-bottom1 { left:0; bottom:0; width:calc(89 * var(--b) * var(--k, 1)); }
 .pc-bottom2 { left:calc(50% - 117 * var(--b)); bottom:calc(-4 * var(--b)); width:calc(124 * var(--b) * var(--k, 1)); }
-.pc-bottom3 { right:calc(114 * var(--b)); bottom:calc(-6 * var(--b)); width:calc(85 * var(--b) * var(--k, 1)); }
+.pc-bottom3 { left:auto; top:auto; right:calc(114 * var(--b)); bottom:calc(-6 * var(--b)); width:calc(85 * var(--b) * var(--k, 1)); }
 .pc-bottom4 { right:calc(-15 * var(--b)); bottom:calc(-6 * var(--b)); width:calc(120 * var(--b) * var(--k, 1)); }
 
 /* a phone: the date and time a little smaller than on a tablet */
@@ -234,7 +234,7 @@ body:has(.pc-fill) .music-btn { right:12px; bottom:auto; top:calc(env(safe-area-
 /* printing, 5 x 7 inches: the card fills the whole page (its shape takes the tablet's layout); with no buttons the words stand a little bigger */
 .pc.pc-print .pc-card { width:100cqw; height:100cqh; }
 .pc.pc-print .pc-face { border-radius:0; box-shadow:none; }
-.pc.pc-print .pc-face > .pc-party { --tu:calc(var(--u) * 1.02); padding-top:calc((100cqh - 800 * var(--u)) * .55 + 92 * var(--u)); }
+.pc.pc-print .pc-face > .pc-party { --tu:calc(var(--u) * 1.14); padding-top:calc((100cqh - 800 * var(--u)) * .55 + 92 * var(--u)); }
 /* on paper the lines have more air between them */
 .pc.pc-print .pc-party .pc-title { margin:calc(6 * var(--u)) 0 calc(11 * var(--u)); }
 .pc.pc-print .pc-party .pc-name { margin-top:calc(9 * var(--u)); }
@@ -344,7 +344,7 @@ html:has(.pc-fill) { scrollbar-gutter:auto; }
   .pc[data-design="unicorn-magic-birthday"] .pc-bottom4 { right:calc(-33 * var(--u)); bottom:calc(4 * var(--u)); width:calc(215 * var(--u)); }
 }
 /* on paper there are no buttons: the words stand lower and bigger */
-.pc.pc-print[data-design="unicorn-magic-birthday"] .pc-face > .pc-party { --tu:calc(var(--u) * 1.02); padding-top:calc((100cqh - 800 * var(--u)) * .55 + 98 * var(--u)); }
+.pc.pc-print[data-design="unicorn-magic-birthday"] .pc-face > .pc-party { --tu:calc(var(--u) * 1.14); padding-top:calc((100cqh - 800 * var(--u)) * .55 + 98 * var(--u)); }
 
 .pc-script .pc-age { margin-top:calc(9 * var(--u)); }
 .pc[data-design="unicorn-magic-birthday"] .pc-bottom2 { rotate:20deg; }
@@ -415,7 +415,7 @@ html:has(.pc-fill) { scrollbar-gutter:auto; }
   .pc[data-design="mermaid-tale-birthday"] .pc-bottom4 { right:calc(-8 * var(--u) - 10px); bottom:calc(26 * var(--u)); width:calc(214 * var(--u)) }
   .pc[data-design="mermaid-tale-birthday"] .pc-bottom5 { right:calc(208 * var(--u)); bottom:calc(82 * var(--u)); width:calc(30 * var(--u)) }
 }
-.pc.pc-print[data-design="mermaid-tale-birthday"] .pc-face > .pc-party { --tu:calc(var(--u) * 1.02); padding-top:calc((100cqh - 800 * var(--u)) * .55 + 108 * var(--u)); }
+.pc.pc-print[data-design="mermaid-tale-birthday"] .pc-face > .pc-party { --tu:calc(var(--u) * 1.14); padding-top:calc((100cqh - 800 * var(--u)) * .55 + 108 * var(--u)); }
 @container not (min-aspect-ratio: 33/50) {
   .pc[data-design="mermaid-tale-birthday"] .pc-party .pc-date { width:calc(220 * var(--u)); }
   .pc[data-design="mermaid-tale-birthday"] .pc-name { --room:.9; }
@@ -602,3 +602,90 @@ html:has(.pc-fill) { scrollbar-gutter:auto; }
   .pc-fill[data-design="mermaid-tale-birthday"] { --bars-dots:.17; }
 }
 .pc[data-design="princess-castle-birthday"] .pc-name { padding-top:calc(9 * var(--u)); }
+
+/* ---- Dino Adventure: Bevan, Lilita One, Josefin Sans (SemiBold small lines, Regular date and address) ---- */
+.pc[data-design="dino-adventure-birthday"] .pc-title { font-size:calc(var(--size) * var(--u) * .8); line-height:1.06; letter-spacing:.01em; }
+.pc[data-design="dino-adventure-birthday"] .pc-name { font-weight:400; font-size:calc(var(--size) * var(--u) * .92 * var(--fit, 1)); letter-spacing:.02em; }
+.pc[data-design="dino-adventure-birthday"] .pc-mail-title { font-size:calc(36 * var(--u)); line-height:1.15; }
+.pc[data-design="dino-adventure-birthday"] :is(.pc-lines, .pc-kicker, .pc-join, .pc-age, .pc-postmark i) { font-weight:600; }
+.pc[data-design="dino-adventure-birthday"] .pc-lines { font-size:calc(19 * var(--u) + 2px); letter-spacing:0; }
+.pc[data-design="dino-adventure-birthday"] .pc-kicker { font-size:calc(16 * var(--u)); letter-spacing:.12em; text-transform:uppercase; }
+.pc[data-design="dino-adventure-birthday"] .pc-join { font-size:calc(14.5 * var(--u)); letter-spacing:.08em; max-width:calc(240 * var(--u)); }
+.pc[data-design="dino-adventure-birthday"] .pc-age { font-family:var(--f-name); font-weight:400; font-size:calc(24 * var(--u)); letter-spacing:.06em; margin-top:calc(2 * var(--u)); }
+.pc[data-design="dino-adventure-birthday"] :is(.pc-date, .pc-place, .pc-date b) { font-weight:400; }
+.pc[data-design="dino-adventure-birthday"] .pc-date b { font-family:var(--f-name); font-weight:400; }
+.pc[data-design="dino-adventure-birthday"] .pc-place strong { font-weight:700; }
+.pc[data-design="dino-adventure-birthday"] :is(.pc-btn, .pc-flip-hint, .rsvp-send) { font-weight:700; letter-spacing:.06em; }
+.pc[data-design="dino-adventure-birthday"] .rsvp-sheet-title, .pc[data-design="dino-adventure-birthday"] .rsvp-done .rsvp-sheet-title { font-family:var(--f-name); font-weight:400; font-size:26px; letter-spacing:.02em; }
+.pc[data-design="dino-adventure-birthday"] .pc-party::before { opacity:.2; }
+/* a phone: the places of the phone composition */
+.pc[data-design="dino-adventure-birthday"] .pc-party { --flags:calc(124 * var(--u)); padding-top:calc(var(--flags) - 7px + max(0px, 100cqh - 780 * var(--u)) * .3); --tu:min(var(--u) * .95, (100cqh - 142 * min(100cqw / 390, 100cqh / 740) - var(--flags) - 24px) / 640); }
+.pc[data-design="dino-adventure-birthday"] :is(.pc-bottom1, .pc-bottom2, .pc-bottom4) { --b:min(100cqw / 390, 100cqh / 740); }
+.pc[data-design="dino-adventure-birthday"] .pc-garland { top:calc(-12 * var(--u)); left:calc(-14 * var(--u)); width:calc(196 * var(--u)) }
+.pc[data-design="dino-adventure-birthday"] .pc-topLeft { top:calc(-10 * var(--u)); right:calc(-18 * var(--u)); left:auto; width:calc(176 * var(--u)) }
+.pc[data-design="dino-adventure-birthday"] .pc-edgeLeft { top:0; left:calc(-8 * var(--u)); width:calc(160 * var(--u)); rotate:none; scale:none }
+.pc[data-design="dino-adventure-birthday"] .pc-topRight { top:calc(30 * var(--u)); right:calc(-8 * var(--u)); left:auto; width:calc(104 * var(--u)) }
+.pc[data-design="dino-adventure-birthday"] .pc-sideLeft { top:calc(26.4% - 35px); bottom:auto; left:0; width:calc(105 * var(--u)) }
+.pc[data-design="dino-adventure-birthday"] .pc-accentLeft { display:block; top:calc(43.8% + 20px); bottom:auto; left:0; width:calc(76 * var(--u)) }
+.pc[data-design="dino-adventure-birthday"] .pc-edgeRight { display:block; top:21.6%; bottom:auto; right:0; left:auto; width:calc(70.2 * var(--u)); rotate:none; scale:none }
+.pc[data-design="dino-adventure-birthday"] .pc-sideRight { top:calc(36.4% + 30px); bottom:auto; right:0; left:auto; width:calc(90 * var(--u)) }
+.pc[data-design="dino-adventure-birthday"] .pc-accentRight { display:block; scale:none; top:calc(-4 * var(--u)); right:auto; left:calc(50% - 46 * var(--u)); width:calc(92 * var(--u)) }
+.pc[data-design="dino-adventure-birthday"] .pc-bottom4 { right:calc(-30 * var(--b) - 90px); bottom:calc(-2 * var(--b)); width:calc(270 * var(--b)) }
+/* a tablet: the same places on the 640 x 800 sheet */
+@container (min-aspect-ratio: 33/50) {
+  .pc[data-design="dino-adventure-birthday"] .pc-face > .pc-party { --tu:calc(var(--u) * .9); padding-top:calc((100cqh - 800 * var(--u)) * .5 + 124 * var(--u)); }
+  .pc[data-design="dino-adventure-birthday"] :is(.pc-bottom1, .pc-bottom2, .pc-bottom4) { --b:var(--u); }
+  .pc[data-design="dino-adventure-birthday"] .pc-garland { top:calc(-16 * var(--u)); left:calc(-24 * var(--u)); width:calc(270 * var(--u)) }
+  .pc[data-design="dino-adventure-birthday"] .pc-topLeft { top:calc(-12 * var(--u)); right:calc(-30 * var(--u)); width:calc(240 * var(--u)) }
+  .pc[data-design="dino-adventure-birthday"] .pc-edgeLeft { top:0; left:calc(-12 * var(--u)); width:calc(232 * var(--u)) }
+  .pc[data-design="dino-adventure-birthday"] .pc-topRight { top:calc(52 * var(--u)); right:calc(-8 * var(--u)); width:calc(156 * var(--u)) }
+  .pc[data-design="dino-adventure-birthday"] .pc-sideLeft { top:26.4%; bottom:auto; left:0; width:calc(168 * var(--u)) }
+  .pc[data-design="dino-adventure-birthday"] .pc-accentLeft { display:block; top:43.8%; bottom:auto; left:0; width:calc(121 * var(--u)) }
+  .pc[data-design="dino-adventure-birthday"] .pc-edgeRight { display:block; top:21.6%; bottom:auto; right:0; left:auto; width:calc(112 * var(--u)); rotate:none; scale:none }
+  .pc[data-design="dino-adventure-birthday"] .pc-sideRight { top:36.4%; bottom:auto; right:0; left:auto; width:calc(143 * var(--u)) }
+  .pc[data-design="dino-adventure-birthday"] .pc-accentRight { display:block; scale:none; top:calc(-6 * var(--u)); right:auto; left:calc(50% - 70 * var(--u)); width:calc(140 * var(--u)) }
+  .pc[data-design="dino-adventure-birthday"] .pc-bottom4 { right:calc(-48 * var(--u)); bottom:calc(-3 * var(--u)); width:calc(284 * var(--u)) }
+}
+.pc.pc-print[data-design="dino-adventure-birthday"] .pc-face > .pc-party { --tu:calc(var(--u) * 1.14); padding-top:calc((100cqh - 800 * var(--u)) * .55 + 112 * var(--u)); }
+/* long names and addresses stay clear of the dinosaurs at the sides and along the bottom */
+.pc[data-design="dino-adventure-birthday"] .pc-name { --room:.8; }
+.pc[data-design="dino-adventure-birthday"] .pc-party { --foot:218; }
+@container (min-aspect-ratio: 33/50) {
+  .pc[data-design="dino-adventure-birthday"] .pc-face > .pc-party { --foot:262; }
+  .pc[data-design="dino-adventure-birthday"] .pc-name { --room:.86; }
+}
+.pc.pc-print[data-design="dino-adventure-birthday"] .pc-face > .pc-party { --foot:240; }
+/* Dino Adventure: the eggs sit inside the stamp; a gap under "Turning 4!" */
+.pc[data-design="dino-adventure-birthday"] .pc-stamp-art { left:50%; bottom:50%; width:88%; height:auto; max-height:88%; object-fit:contain; transform:translate(-50%, 50%); }
+.pc[data-design="dino-adventure-birthday"] .pc-party .pc-age { margin-bottom:calc(16 * var(--u)); }
+/* Dino Adventure: the sea dinosaur stands behind the volcano */
+.pc[data-design="dino-adventure-birthday"] .pc-bottom4 { z-index:1; }
+
+/* Dino Adventure: the bottom-left corner built from separate pictures (positions follow the phone reference) */
+.pc[data-design="dino-adventure-birthday"] :is(.pc-ground1, .pc-ground2, .pc-ground3, .pc-bottom1, .pc-bottom2, .pc-bottom3, .pc-bottom5) { --b:min(100cqw / 390, 100cqh / 740); }
+.pc[data-design="dino-adventure-birthday"] .pc-ground1 { top:auto; right:auto; display:block; left:calc(-35.1 * var(--b)); bottom:calc(-32.0 * var(--b)); width:calc(163.8 * var(--b)); z-index:1 }
+.pc[data-design="dino-adventure-birthday"] .pc-ground2 { top:auto; right:auto; display:block; left:calc(-7.0 * var(--b)); bottom:calc(76.4 * var(--b)); width:calc(91.7 * var(--b)); z-index:1 }
+.pc[data-design="dino-adventure-birthday"] .pc-ground3 { top:auto; right:auto; display:block; left:calc(106.9 * var(--b)); bottom:calc(47.2 * var(--b)); width:calc(77.2 * var(--b)); z-index:1 }
+.pc[data-design="dino-adventure-birthday"] .pc-bottom1 { top:auto; right:auto; display:block; left:calc(-108.0 * var(--b)); bottom:calc(-16.0 * var(--b)); width:calc(223.1 * var(--b)); z-index:4 }
+.pc[data-design="dino-adventure-birthday"] .pc-bottom2 { top:auto; right:auto; display:block; left:calc(68.3 * var(--b)); bottom:calc(-2.0 * var(--b)); width:calc(265.2 * var(--b)); z-index:5 }
+.pc[data-design="dino-adventure-birthday"] .pc-bottom3 { left:auto; top:auto; right:calc(-30 * var(--b) - 90px); bottom:calc(-2 * var(--b)); width:calc(270 * var(--b)); z-index:6 }
+.pc[data-design="dino-adventure-birthday"] .pc-bottom5 { top:auto; right:auto; display:block; left:calc(42.9 * var(--b)); bottom:calc(-22.2 * var(--b)); width:calc(167.7 * var(--b)); z-index:3 }
+@container (min-aspect-ratio: 33/50) {
+  .pc[data-design="dino-adventure-birthday"] :is(.pc-ground1, .pc-ground2, .pc-ground3, .pc-bottom1, .pc-bottom2, .pc-bottom3, .pc-bottom5) { --b:var(--u); }
+  .pc[data-design="dino-adventure-birthday"] .pc-ground1 { top:auto; right:auto; display:block; left:calc(-39.3 * var(--u)); bottom:calc(-35.8 * var(--u)); width:calc(183.5 * var(--u)); z-index:1 }
+  .pc[data-design="dino-adventure-birthday"] .pc-ground2 { top:auto; right:auto; display:block; left:calc(-7.9 * var(--u)); bottom:calc(85.6 * var(--u)); width:calc(102.6 * var(--u)); z-index:1 }
+  .pc[data-design="dino-adventure-birthday"] .pc-ground3 { top:auto; right:auto; display:block; left:calc(119.7 * var(--u)); bottom:calc(52.9 * var(--u)); width:calc(86.5 * var(--u)); z-index:1 }
+  .pc[data-design="dino-adventure-birthday"] .pc-bottom1 { top:auto; right:auto; display:block; left:calc(-121.0 * var(--u)); bottom:calc(-17.9 * var(--u)); width:calc(249.8 * var(--u)); z-index:4 }
+  .pc[data-design="dino-adventure-birthday"] .pc-bottom2 { top:auto; right:auto; display:block; left:calc(76.4 * var(--u) + 100px); bottom:calc(-2.2 * var(--u)); width:calc(297.0 * var(--u)); z-index:5 }
+  .pc[data-design="dino-adventure-birthday"] .pc-bottom3 { left:auto; top:auto; right:calc(-48 * var(--u)); bottom:calc(-3 * var(--u)); width:calc(284 * var(--u)); z-index:6 }
+  .pc[data-design="dino-adventure-birthday"] .pc-bottom5 { top:auto; right:auto; display:block; left:calc(48.0 * var(--u)); bottom:calc(-24.9 * var(--u)); width:calc(187.8 * var(--u)); z-index:3 }
+}
+/* Dino Adventure, printed card only: the volcano 20px further left and more air between the text lines */
+.pc.pc-print[data-design="dino-adventure-birthday"] .pc-bottom2 { left:calc(76.4 * var(--u) + 80px); }
+.pc.pc-print[data-design="dino-adventure-birthday"] .pc-party :is(.pc-title, .pc-join, .pc-name) { margin-top:calc(9 * var(--u)); }
+.pc.pc-print[data-design="dino-adventure-birthday"] .pc-party .pc-age { margin-top:calc(10 * var(--u)); }
+.pc.pc-print[data-design="dino-adventure-birthday"] .pc-party .pc-date { margin-top:calc(26 * var(--u)); }
+.pc.pc-print[data-design="dino-adventure-birthday"] .pc-party :is(.pc-place, .pc-lines) { margin-top:calc(14 * var(--u)); }
+/* Dino Adventure: the RSVP button is the same size on every screen and on the printed card */
+.pc[data-design="dino-adventure-birthday"] .pc-btn-rsvp { min-height:46px; height:46px; min-width:124px; width:124px; padding:0; font-size:17px; }
+@container (min-aspect-ratio: 33/50) { .pc[data-design="dino-adventure-birthday"] .pc-btn-dir { min-height:46px; height:46px; font-size:17px; white-space:nowrap; padding:0 24px; } }

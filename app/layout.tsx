@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope, Libre_Caslon_Text, Rouge_Script, Jost, Oranienbaum, Pinyon_Script, Ephesis, Marcellus, Barlow_Semi_Condensed, Mrs_Saint_Delafield, Alex_Brush, Mea_Culpa, Playfair_Display, Cormorant_SC, Elsie_Swash_Caps, WindSong, Allison, Cormorant_Garamond, Imperial_Script, Lora, Birthstone_Bounce, Berkshire_Swash, Gloock, DM_Serif_Display, Spicy_Rice, Chewy, Gaegu, Nunito, Delius_Swash_Caps, Delius, Dancing_Script, Quicksand, Cherry_Swash, Courgette, Comfortaa, Cinzel_Decorative, Great_Vibes } from "next/font/google";
+import { Manrope, Libre_Caslon_Text, Rouge_Script, Jost, Oranienbaum, Pinyon_Script, Ephesis, Marcellus, Barlow_Semi_Condensed, Mrs_Saint_Delafield, Alex_Brush, Mea_Culpa, Playfair_Display, Cormorant_SC, Elsie_Swash_Caps, WindSong, Allison, Cormorant_Garamond, Imperial_Script, Lora, Birthstone_Bounce, Berkshire_Swash, Gloock, DM_Serif_Display, Spicy_Rice, Chewy, Gaegu, Nunito, Delius_Swash_Caps, Delius, Dancing_Script, Quicksand, Cherry_Swash, Courgette, Comfortaa, Cinzel_Decorative, Great_Vibes, Rye, Alfa_Slab_One, Roboto_Slab } from "next/font/google";
 import "./globals.css";
 import "./templates/mono-script.css";
 import "./templates/cupid-script.css";
@@ -67,6 +67,10 @@ const comfortaa = Comfortaa({ variable: "--font-comfortaa", subsets: ["latin", "
 // Princess Castle postcard: Cinzel Decorative Bold for the title, Great Vibes for the name, Cormorant Garamond (--font-xm-garamond) for the rest
 const cinzelDeco = Cinzel_Decorative({ variable: "--font-cinzel-deco", subsets: ["latin", "latin-ext"], weight: "700" });
 const greatVibes = Great_Vibes({ variable: "--font-great-vibes", subsets: ["latin", "latin-ext", "cyrillic"], weight: "400" });
+// Dino Adventure postcard: Rye for the title, Alfa Slab One for the name, Roboto Slab (SemiBold small lines, Regular date and address)
+const rye = Rye({ variable: "--font-rye", subsets: ["latin", "latin-ext"], weight: "400" });
+const alfa = Alfa_Slab_One({ variable: "--font-alfa", subsets: ["latin", "latin-ext"], weight: "400" });
+const robotoSlab = Roboto_Slab({ variable: "--font-roboto-slab", subsets: ["latin", "latin-ext"], weight: ["400", "500", "600", "700"] });
 
 export const metadata: Metadata = {
   title: "PIXELINVITE",
@@ -76,7 +80,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${serif.variable} ${script.variable} ${sans.variable} ${ui.variable} ${head.variable} ${accent.variable} ${wrScript.variable} ${wrHead.variable} ${wrBody.variable} ${msScript.variable} ${alexBrush.variable} ${meaCulpa.variable} ${xmHead.variable} ${xmBig.variable} ${xmGaramond.variable} ${allison.variable} ${imperial.variable} ${xmWind.variable} ${sfSerif.variable} ${lora.variable} ${bounce.variable} ${berkshire.variable} ${gloock.variable} ${dmSerif.variable} ${spicy.variable} ${chewy.variable} ${gaegu.variable} ${nunito.variable} ${deliusSwash.variable} ${delius.variable} ${dancing.variable} ${quicksand.variable} ${cherry.variable} ${courgette.variable} ${comfortaa.variable} ${cinzelDeco.variable} ${greatVibes.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${serif.variable} ${script.variable} ${sans.variable} ${ui.variable} ${head.variable} ${accent.variable} ${wrScript.variable} ${wrHead.variable} ${wrBody.variable} ${msScript.variable} ${alexBrush.variable} ${meaCulpa.variable} ${xmHead.variable} ${xmBig.variable} ${xmGaramond.variable} ${allison.variable} ${imperial.variable} ${xmWind.variable} ${sfSerif.variable} ${lora.variable} ${bounce.variable} ${berkshire.variable} ${gloock.variable} ${dmSerif.variable} ${spicy.variable} ${chewy.variable} ${gaegu.variable} ${nunito.variable} ${deliusSwash.variable} ${delius.variable} ${dancing.variable} ${quicksand.variable} ${cherry.variable} ${courgette.variable} ${comfortaa.variable} ${cinzelDeco.variable} ${greatVibes.variable} ${rye.variable} ${alfa.variable} ${robotoSlab.variable}`}>
       <body>{children}</body>
     </html>
   );
