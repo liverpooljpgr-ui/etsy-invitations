@@ -314,10 +314,10 @@ html:has(.pc-fill) { scrollbar-gutter:auto; }
 .pc[data-design="unicorn-magic-birthday"] .pc-party::before { opacity:.28; }
 .pc[data-design="unicorn-magic-birthday"] .pc-party { --flags:calc(108 * var(--u)); padding-top:calc(var(--flags) + 6px + max(0px, 100cqh - 780 * var(--u)) * .35); --tu:min(var(--u) * .95, (100cqh - 112 * min(100cqw / 390, 100cqh / 740) - var(--flags) - 34px) / 640); }
 .pc[data-design="unicorn-magic-birthday"] :is(.pc-topLeft, .pc-topRight, .pc-accentLeft, .pc-accentRight) { display:block; right:auto; scale:none; }
-.pc[data-design="unicorn-magic-birthday"] .pc-accentLeft { top:calc(2 * var(--u)); left:calc(-6 * var(--u)); width:calc(88 * var(--u)); }
-.pc[data-design="unicorn-magic-birthday"] .pc-topLeft { top:calc(-1 * var(--u)); left:calc(80 * var(--u)); width:calc(100 * var(--u)); }
-.pc[data-design="unicorn-magic-birthday"] .pc-topRight { top:calc(1 * var(--u)); left:calc(176 * var(--u)); width:calc(98 * var(--u)); }
-.pc[data-design="unicorn-magic-birthday"] .pc-accentRight { top:calc(-2 * var(--u)); left:calc(272 * var(--u)); width:calc(122 * var(--u)); }
+.pc[data-design="unicorn-magic-birthday"] .pc-accentLeft { top:0; left:calc(-4 * var(--u)); width:calc(100 * var(--u)); }
+.pc[data-design="unicorn-magic-birthday"] .pc-topLeft { top:0; left:calc(96 * var(--u)); width:calc(100 * var(--u)); }
+.pc[data-design="unicorn-magic-birthday"] .pc-topRight { top:0; left:calc(192 * var(--u)); width:calc(100 * var(--u)); }
+.pc[data-design="unicorn-magic-birthday"] .pc-accentRight { top:0; left:calc(288 * var(--u)); width:calc(100 * var(--u)); }
 .pc[data-design="unicorn-magic-birthday"] .pc-sideLeft { top:calc(121 * var(--u) + 40px); bottom:auto; left:calc(-77 * var(--u)); width:calc(168 * var(--u)); }
 .pc[data-design="unicorn-magic-birthday"] .pc-sideRight { top:calc(126 * var(--u)); bottom:auto; right:calc(-74 * var(--u)); width:calc(154 * var(--u)); }
 .pc[data-design="unicorn-magic-birthday"] .pc-edgeRight { top:47%; right:calc(-58 * var(--u)); width:calc(110 * var(--u)); rotate:none; scale:none; }
@@ -330,10 +330,10 @@ html:has(.pc-fill) { scrollbar-gutter:auto; }
   .pc[data-design="unicorn-magic-birthday"] .pc-face > .pc-party { --tu:calc(var(--u) * .9); padding-top:calc((100cqh - 800 * var(--u)) * .5 + 100 * var(--u) + 15px); }
   .pc[data-design="unicorn-magic-birthday"] .pc-garland { display:none; }
   .pc[data-design="unicorn-magic-birthday"] :is(.pc-topLeft, .pc-topRight, .pc-accentLeft, .pc-accentRight) { display:block; scale:none; }
-  .pc[data-design="unicorn-magic-birthday"] .pc-accentLeft { top:calc(-70 * var(--u)); left:calc(-100 * var(--u)); right:auto; width:calc(176 * var(--u)); }
-  .pc[data-design="unicorn-magic-birthday"] .pc-topLeft { top:calc(-66 * var(--u)); left:calc(123 * var(--u)); width:calc(176 * var(--u)); }
-  .pc[data-design="unicorn-magic-birthday"] .pc-topRight { top:calc(-74 * var(--u)); left:calc(340 * var(--u)); right:auto; width:calc(188 * var(--u)); }
-  .pc[data-design="unicorn-magic-birthday"] .pc-accentRight { top:calc(-82 * var(--u)); left:calc(567 * var(--u)); right:auto; width:calc(176 * var(--u)); }
+  .pc[data-design="unicorn-magic-birthday"] .pc-accentLeft { top:calc(-46 * var(--u)); left:calc(-4 * var(--u)); right:auto; width:calc(164 * var(--u)); }
+  .pc[data-design="unicorn-magic-birthday"] .pc-topLeft { top:calc(-46 * var(--u)); left:calc(158 * var(--u)); width:calc(164 * var(--u)); }
+  .pc[data-design="unicorn-magic-birthday"] .pc-topRight { top:calc(-46 * var(--u)); left:calc(320 * var(--u)); right:auto; width:calc(164 * var(--u)); }
+  .pc[data-design="unicorn-magic-birthday"] .pc-accentRight { top:calc(-46 * var(--u)); left:calc(482 * var(--u)); right:auto; width:calc(164 * var(--u)); }
   .pc[data-design="unicorn-magic-birthday"] .pc-sideLeft { top:calc(114 * var(--u)); left:calc(-110 * var(--u)); width:calc(260 * var(--u)); }
   .pc[data-design="unicorn-magic-birthday"] .pc-sideRight { top:calc(119 * var(--u)); right:calc(-86 * var(--u)); width:calc(238 * var(--u)); }
   .pc[data-design="unicorn-magic-birthday"] .pc-edgeRight { top:calc(350 * var(--u)); right:calc(-82 * var(--u)); width:calc(186 * var(--u)); }
@@ -459,7 +459,7 @@ html:has(.pc-fill) { scrollbar-gutter:auto; }
 
 /* ---- Princess Castle: Cinzel Decorative Bold, Great Vibes, Cormorant Garamond (SemiBold small lines, Medium date and address) ---- */
 .pc[data-design="princess-castle-birthday"] .pc-title { font-weight:700; line-height:1.08; font-size:calc(var(--size) * var(--u) * .86); }
-.pc[data-design="princess-castle-birthday"] .pc-name { font-weight:400; font-size:calc(var(--size) * var(--u) * 1.04 * var(--fit, 1)); }
+.pc[data-design="princess-castle-birthday"] .pc-name { font-weight:400; font-size:calc(var(--size) * var(--u) * 1.32 * var(--fit, 1)); }
 .pc[data-design="princess-castle-birthday"] .pc-mail-title { font-weight:700; font-size:calc(31 * var(--u)); line-height:1.3; }
 .pc[data-design="princess-castle-birthday"] :is(.pc-lines, .pc-kicker, .pc-join, .pc-age) { font-weight:600; }
 .pc[data-design="princess-castle-birthday"] .pc-lines { font-size:calc(23 * var(--u) + 2px); }
@@ -600,3 +600,4 @@ html:has(.pc-fill) { scrollbar-gutter:auto; }
   .pc-fill[data-design="unicorn-magic-birthday"] { --bars-dots:.28; }
   .pc-fill[data-design="mermaid-tale-birthday"] { --bars-dots:.17; }
 }
+.pc[data-design="princess-castle-birthday"] .pc-name { padding-top:calc(9 * var(--u)); }
