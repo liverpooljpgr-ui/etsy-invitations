@@ -312,12 +312,13 @@ html:has(.pc-fill) { scrollbar-gutter:auto; }
 
 /* ---- Unicorn Magic: the places of the two compositions. A phone: the tassels on top, the clouds only at the sides ---- */
 .pc[data-design="unicorn-magic-birthday"] .pc-party::before { opacity:.28; }
-.pc[data-design="unicorn-magic-birthday"] .pc-party { --flags:calc(108 * var(--u)); padding-top:calc(var(--flags) + 6px + max(0px, 100cqh - 780 * var(--u)) * .35); --tu:min(var(--u) * .95, (100cqh - 112 * min(100cqw / 390, 100cqh / 740) - var(--flags) - 34px) / 640); }
+.pc[data-design="unicorn-magic-birthday"] .pc-party { --flags:calc(28.4cqw); padding-top:calc(var(--flags) + 6px + max(0px, 100cqh - 780 * var(--u)) * .35); --tu:min(var(--u) * .95, (100cqh - 112 * min(100cqw / 390, 100cqh / 740) - var(--flags) - 34px) / 640); }
 .pc[data-design="unicorn-magic-birthday"] :is(.pc-topLeft, .pc-topRight, .pc-accentLeft, .pc-accentRight) { display:block; right:auto; scale:none; }
-.pc[data-design="unicorn-magic-birthday"] .pc-accentLeft { top:0; left:calc(-4 * var(--u)); width:calc(100 * var(--u)); }
-.pc[data-design="unicorn-magic-birthday"] .pc-topLeft { top:0; left:calc(96 * var(--u)); width:calc(100 * var(--u)); }
-.pc[data-design="unicorn-magic-birthday"] .pc-topRight { top:0; left:calc(192 * var(--u)); width:calc(100 * var(--u)); }
-.pc[data-design="unicorn-magic-birthday"] .pc-accentRight { top:0; left:calc(288 * var(--u)); width:calc(100 * var(--u)); }
+/* the four clouds are measured in the width of the card itself, so they reach both sides on a short phone too */
+.pc[data-design="unicorn-magic-birthday"] .pc-accentLeft { top:0; left:-1.5cqw; width:27cqw; }
+.pc[data-design="unicorn-magic-birthday"] .pc-topLeft { top:0; left:23.5cqw; width:27cqw; }
+.pc[data-design="unicorn-magic-birthday"] .pc-topRight { top:0; left:48.5cqw; width:27cqw; }
+.pc[data-design="unicorn-magic-birthday"] .pc-accentRight { top:0; left:73.5cqw; width:28cqw; }
 .pc[data-design="unicorn-magic-birthday"] .pc-sideLeft { top:calc(121 * var(--u) + 40px); bottom:auto; left:calc(-77 * var(--u)); width:calc(168 * var(--u)); }
 .pc[data-design="unicorn-magic-birthday"] .pc-sideRight { top:calc(126 * var(--u)); bottom:auto; right:calc(-74 * var(--u)); width:calc(154 * var(--u)); }
 .pc[data-design="unicorn-magic-birthday"] .pc-edgeRight { top:47%; right:calc(-58 * var(--u)); width:calc(110 * var(--u)); rotate:none; scale:none; }
@@ -330,10 +331,10 @@ html:has(.pc-fill) { scrollbar-gutter:auto; }
   .pc[data-design="unicorn-magic-birthday"] .pc-face > .pc-party { --tu:calc(var(--u) * .9); padding-top:calc((100cqh - 800 * var(--u)) * .5 + 100 * var(--u) + 15px); }
   .pc[data-design="unicorn-magic-birthday"] .pc-garland { display:none; }
   .pc[data-design="unicorn-magic-birthday"] :is(.pc-topLeft, .pc-topRight, .pc-accentLeft, .pc-accentRight) { display:block; scale:none; }
-  .pc[data-design="unicorn-magic-birthday"] .pc-accentLeft { top:calc(-46 * var(--u)); left:calc(-4 * var(--u)); right:auto; width:calc(164 * var(--u)); }
-  .pc[data-design="unicorn-magic-birthday"] .pc-topLeft { top:calc(-46 * var(--u)); left:calc(158 * var(--u)); width:calc(164 * var(--u)); }
-  .pc[data-design="unicorn-magic-birthday"] .pc-topRight { top:calc(-46 * var(--u)); left:calc(320 * var(--u)); right:auto; width:calc(164 * var(--u)); }
-  .pc[data-design="unicorn-magic-birthday"] .pc-accentRight { top:calc(-46 * var(--u)); left:calc(482 * var(--u)); right:auto; width:calc(164 * var(--u)); }
+  .pc[data-design="unicorn-magic-birthday"] .pc-accentLeft { top:calc(-46 * var(--u)); left:-1cqw; right:auto; width:26cqw; }
+  .pc[data-design="unicorn-magic-birthday"] .pc-topLeft { top:calc(-46 * var(--u)); left:24cqw; width:26cqw; }
+  .pc[data-design="unicorn-magic-birthday"] .pc-topRight { top:calc(-46 * var(--u)); left:49.5cqw; right:auto; width:26cqw; }
+  .pc[data-design="unicorn-magic-birthday"] .pc-accentRight { top:calc(-46 * var(--u)); left:75cqw; right:auto; width:26cqw; }
   .pc[data-design="unicorn-magic-birthday"] .pc-sideLeft { top:calc(114 * var(--u)); left:calc(-110 * var(--u)); width:calc(260 * var(--u)); }
   .pc[data-design="unicorn-magic-birthday"] .pc-sideRight { top:calc(119 * var(--u)); right:calc(-86 * var(--u)); width:calc(238 * var(--u)); }
   .pc[data-design="unicorn-magic-birthday"] .pc-edgeRight { top:calc(350 * var(--u)); right:calc(-82 * var(--u)); width:calc(186 * var(--u)); }
