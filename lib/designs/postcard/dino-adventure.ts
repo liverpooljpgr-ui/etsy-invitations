@@ -1,9 +1,15 @@
 import type { PostcardDesign, SlotPiece } from "./types";
 
-/** the pterodactyl and the little feathered flyer glide up and down */
-const glide = (pic: string, seconds: number, delay = 0): SlotPiece => ({ pic, motion: { type: "bob", seconds, delay } });
-/** a cloud drifts a little */
-const cloud = (delay = 0, flip = false): SlotPiece => ({ pic: "cloud", flip, motion: { type: "float", seconds: 9, delay } });
+/** nothing floats: the pictures stand still and only their parts move (hands, flippers, wings, a nodding head, the volcano) */
+const swing = (from: number, to: number, origin: string, seconds: number, delay = 0) => ({ type: "swing" as const, from, to, origin, seconds, delay });
+const trex = { ratio: "658/641", layers: [{ pic: "trex-base" }, { pic: "trex-hand-near", motion: swing(-10, 8, "55.9% 46.8%", 1.3) }, { pic: "trex-hand-far", motion: swing(9, -9, "77.8% 52%", 1.3, -0.5) }] };
+const pterodactyl = { ratio: "900/628", layers: [{ pic: "pterodactyl-base" }, { pic: "pterodactyl-wing-near", motion: swing(-2.5, 3, "57.8% 66.9%", 1.5) }, { pic: "pterodactyl-wing-far", motion: swing(2.5, -3, "82.2% 47.8%", 1.5, -0.4) }] };
+const archaeopteryx = { ratio: "900/698", layers: [{ pic: "archaeopteryx-base" }, { pic: "archaeopteryx-wing-right", motion: swing(-3, 3, "66.7% 54.4%", 1.1, -0.3) }, { pic: "archaeopteryx-wing-left", motion: swing(3.5, -3.5, "42.8% 60.2%", 1.1) }] };
+const diplodocus = { ratio: "230/560", layers: [{ pic: "brachio-base" }, { pic: "brachio-head", motion: swing(-2.5, 3, "41.3% 30.4%", 2.6) }] };
+const seaDino = { ratio: "900/687", layers: [{ pic: "plesiosaur-base" }, { pic: "plesiosaur-flipper-front", motion: swing(-8, 10, "51.1% 69.9%", 2.1) }, { pic: "plesiosaur-flipper-rear", motion: swing(7, -7, "28.3% 67.2%", 2.4, -0.7) }, { pic: "plesiosaur-flipper-far", motion: swing(-9, 9, "73.9% 67%", 1.9, -1.1) }] };
+/** the volcano: lava flows down its streams, glows, and throws drops out of the crater (the movements are in postcard.css) */
+const volcano = { ratio: "800/621", layers: [{ pic: "volcano" }, { pic: "volcano-lava" }, { pic: "volcano-lava-glow" }, { pic: "volcano-spark-1" }, { pic: "volcano-spark-2" }, { pic: "volcano-spark-3" }] };
+const cloud = (flip = false): SlotPiece => ({ pic: "cloud", flip });
 
 /** A boys' birthday: friendly watercolour dinosaurs, ferns and a smoking volcano. */
 export const dinoAdventure = {
@@ -23,7 +29,7 @@ export const dinoAdventure = {
     line: "#D9B77E", // sand
     mark: "#2F6F93", // blue
     ink: "#2F4650", // dark blue-grey
-    paper: "#E8F2F8",
+    paper: "#FFFFFF",
     card: "#FFFFFF",
     backdrop: "#BBD8E8",
     stamp: "#FFFFFF",
@@ -34,25 +40,25 @@ export const dinoAdventure = {
   script: true,
 
   stampPic: "eggs",
-  hero: { pic: "trex", flip: true, size: 0.92, motion: { type: "sway", seconds: 5 } },
+  hero: { ...trex, size: 0.92 },
   scene: {
-    garland: cloud(0), // the left cloud, behind the pterodactyl
-    topLeft: cloud(-4, true), // the right cloud, behind the little flyer
-    edgeLeft: glide("pterodactyl", 4.4),
-    accentRight: cloud(-2), // tablet and print only: a small third cloud, top centre
-    topRight: glide("archaeopteryx", 3.6, -1.4),
+    garland: cloud(), // the left cloud, behind the pterodactyl
+    topLeft: cloud(true), // the right cloud, behind the little flyer
+    edgeLeft: pterodactyl,
+    accentRight: cloud(), // tablet and print only: a small third cloud, top centre
+    topRight: archaeopteryx,
     sideLeft: { pic: "ref-stego" },
     accentLeft: { pic: "ref-leaf" },
     edgeRight: { pic: "ref-frond-b" },
-    sideRight: { pic: "ref-brachio" },
+    sideRight: diplodocus,
     ground1: { pic: "fern-b" },
     ground2: { pic: "palm-b" },
     ground3: { pic: "palms-b" },
-    bottom1: { pic: "trex-b" },
-    bottom2: { pic: "volcano" },
+    bottom1: trex,
+    bottom2: volcano,
     bottom5: { pic: "fern-b" },
-    bottom4: { pic: "plesiosaur", flip: true, motion: { type: "bob", seconds: 5.4, delay: -2 } },
-    bottom3: { pic: "plesiosaur-face", flip: true, motion: { type: "bob", seconds: 5.4, delay: -2 } }, // only the face, in front of the volcano smoke
+    bottom4: { ...seaDino, flip: true },
+    bottom3: { pic: "plesiosaur-face", flip: true }, // only the face, in front of the volcano smoke
   },
   thanksPic: "eggs",
   confetti: { base: "/templates/dino-adventure/v1/confetti-", count: 30 },

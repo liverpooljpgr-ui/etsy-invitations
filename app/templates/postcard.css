@@ -689,3 +689,34 @@ html:has(.pc-fill) { scrollbar-gutter:auto; }
 /* Dino Adventure: the RSVP button is the same size on every screen and on the printed card */
 .pc[data-design="dino-adventure-birthday"] .pc-btn-rsvp { min-height:46px; height:46px; min-width:124px; width:124px; padding:0; font-size:17px; }
 @container (min-aspect-ratio: 33/50) { .pc[data-design="dino-adventure-birthday"] .pc-btn-dir { min-height:46px; height:46px; font-size:17px; white-space:nowrap; padding:0 24px; } }
+/* Dino Adventure, tablet only: a smaller first line, the title on one line, and larger details */
+@container (min-aspect-ratio: 33/50) {
+  .pc:not(.pc-print)[data-design="dino-adventure-birthday"] .pc-kicker { font-size:11px; }
+  .pc:not(.pc-print)[data-design="dino-adventure-birthday"] .pc-title { white-space:nowrap; }
+  .pc:not(.pc-print)[data-design="dino-adventure-birthday"] .pc-title .pc-word { display:inline; }
+  .pc:not(.pc-print)[data-design="dino-adventure-birthday"] .pc-btn-dir, .pc:not(.pc-print)[data-design="dino-adventure-birthday"] .pc-btn-rsvp { font-size:15px; }
+  .pc:not(.pc-print)[data-design="dino-adventure-birthday"] .pc-month { font-size:20px; }
+  .pc:not(.pc-print)[data-design="dino-adventure-birthday"] .pc-date > div > span { font-size:18px; }
+  .pc:not(.pc-print)[data-design="dino-adventure-birthday"] .pc-place { font-size:15px; }
+  .pc:not(.pc-print)[data-design="dino-adventure-birthday"] .pc-place strong { font-size:19px; }
+  .pc:not(.pc-print)[data-design="dino-adventure-birthday"] .pc-party .pc-replyby { font-size:13.5px; margin-top:10px !important; }
+}
+/* Dino Adventure, tablet only: 15px more space above the buttons */
+@container (min-aspect-ratio: 33/50) { .pc:not(.pc-print)[data-design="dino-adventure-birthday"] .pc-party .pc-actions { margin-top:calc(10 * var(--u) + 25px) !important; } }
+/* Dino Adventure: the volcano. Layers of the picture, in order: 1 the volcano, 2 lava that glows as it flows down, 3 a slow glow, 4-6 drops thrown out of the crater. */
+.pc[data-design="dino-adventure-birthday"] .pc-bottom2 > .pc-layer:nth-child(2) {
+  filter:brightness(1.55) saturate(1.5);
+  -webkit-mask-image:linear-gradient(to bottom, transparent 0%, transparent 38%, #000 48%, #000 52%, transparent 62%, transparent 100%); mask-image:linear-gradient(to bottom, transparent 0%, transparent 38%, #000 48%, #000 52%, transparent 62%, transparent 100%);
+  -webkit-mask-size:100% 260%; mask-size:100% 260%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+  animation:dino-flow 3.4s linear infinite;
+}
+.pc[data-design="dino-adventure-birthday"] .pc-bottom2 > .pc-layer:nth-child(3) { filter:brightness(1.4) saturate(1.4); animation:dino-lava-glow 2.6s ease-in-out infinite; }
+.pc[data-design="dino-adventure-birthday"] .pc-bottom2 > .pc-layer:nth-child(4) { animation:dino-splash-a 2.6s ease-out infinite; opacity:0; }
+.pc[data-design="dino-adventure-birthday"] .pc-bottom2 > .pc-layer:nth-child(5) { animation:dino-splash-b 2.6s ease-out -.9s infinite; opacity:0; }
+.pc[data-design="dino-adventure-birthday"] .pc-bottom2 > .pc-layer:nth-child(6) { animation:dino-splash-c 2.6s ease-out -1.7s infinite; opacity:0; }
+@keyframes dino-flow { 0% { -webkit-mask-position:0 100%; mask-position:0 100%; } 100% { -webkit-mask-position:0 0; mask-position:0 0; } }
+@keyframes dino-lava-glow { 0%, 100% { opacity:0; } 50% { opacity:.55; } }
+@keyframes dino-splash-a { 0% { opacity:0; transform:translate(0, 3%) scale(.6); } 12% { opacity:1; } 55% { opacity:1; transform:translate(-5%, -17%) scale(1); } 100% { opacity:0; transform:translate(-9%, -1%) scale(.8); } }
+@keyframes dino-splash-b { 0% { opacity:0; transform:translate(0, 3%) scale(.6); } 12% { opacity:1; } 55% { opacity:1; transform:translate(1%, -24%) scale(1); } 100% { opacity:0; transform:translate(3%, -2%) scale(.8); } }
+@keyframes dino-splash-c { 0% { opacity:0; transform:translate(0, 3%) scale(.6); } 12% { opacity:1; } 55% { opacity:1; transform:translate(6%, -19%) scale(1); } 100% { opacity:0; transform:translate(11%, 0%) scale(.8); } }
+@media (prefers-reduced-motion: reduce) { .pc[data-design="dino-adventure-birthday"] .pc-bottom2 > .pc-layer { animation:none !important; } .pc[data-design="dino-adventure-birthday"] .pc-bottom2 > .pc-layer:nth-child(n+4) { display:none; } }
