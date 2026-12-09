@@ -1,10 +1,8 @@
 import type { PostcardDesign, SlotPiece } from "./types";
 
-/** nothing floats: the pictures stand still and only their parts move (hands, flippers, wings, a nodding head, the volcano) */
-const swing = (from: number, to: number, origin: string, seconds: number, delay = 0) => ({ type: "swing" as const, from, to, origin, seconds, delay });
+/** nothing floats: the pictures stand still and only their parts move (hands, flippers, a nodding head, the volcano); the two flyers just float a little */
+const swing = (from: number, to: number, origin: string, seconds: number, delay = -0.01) => ({ type: "swing" as const, from, to, origin, seconds, delay });
 const trex = { ratio: "658/641", layers: [{ pic: "trex-base" }, { pic: "trex-hand-near", motion: swing(-10, 8, "55.9% 46.8%", 1.3) }, { pic: "trex-hand-far", motion: swing(9, -9, "77.8% 52%", 1.3, -0.5) }] };
-const pterodactyl = { ratio: "900/628", layers: [{ pic: "pterodactyl-base" }, { pic: "pterodactyl-wing-near", motion: swing(-2.5, 3, "57.8% 66.9%", 1.5) }, { pic: "pterodactyl-wing-far", motion: swing(2.5, -3, "82.2% 47.8%", 1.5, -0.4) }] };
-const archaeopteryx = { ratio: "900/698", layers: [{ pic: "archaeopteryx-base" }, { pic: "archaeopteryx-wing-right", motion: swing(-3, 3, "66.7% 54.4%", 1.1, -0.3) }, { pic: "archaeopteryx-wing-left", motion: swing(3.5, -3.5, "42.8% 60.2%", 1.1) }] };
 const diplodocus = { ratio: "230/560", layers: [{ pic: "brachio-base" }, { pic: "brachio-head", motion: swing(-2.5, 3, "41.3% 30.4%", 2.6) }] };
 const seaDino = { ratio: "900/687", layers: [{ pic: "plesiosaur-base" }, { pic: "plesiosaur-flipper-front", motion: swing(-8, 10, "51.1% 69.9%", 2.1) }, { pic: "plesiosaur-flipper-rear", motion: swing(7, -7, "28.3% 67.2%", 2.4, -0.7) }, { pic: "plesiosaur-flipper-far", motion: swing(-9, 9, "73.9% 67%", 1.9, -1.1) }] };
 /** the volcano: lava flows down its streams, glows, and throws drops out of the crater (the movements are in postcard.css) */
@@ -44,9 +42,9 @@ export const dinoAdventure = {
   scene: {
     garland: cloud(), // the left cloud, behind the pterodactyl
     topLeft: cloud(true), // the right cloud, behind the little flyer
-    edgeLeft: pterodactyl,
+    edgeLeft: { pic: "pterodactyl", motion: { type: "float", seconds: 7 } }, // the flyers only float a little, smoothly
     accentRight: cloud(), // tablet and print only: a small third cloud, top centre
-    topRight: archaeopteryx,
+    topRight: { pic: "archaeopteryx", motion: { type: "float", seconds: 6, delay: -2.5 } },
     sideLeft: { pic: "ref-stego" },
     accentLeft: { pic: "ref-leaf" },
     edgeRight: { pic: "ref-frond-b" },

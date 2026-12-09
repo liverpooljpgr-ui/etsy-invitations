@@ -695,10 +695,10 @@ html:has(.pc-fill) { scrollbar-gutter:auto; }
   .pc:not(.pc-print)[data-design="dino-adventure-birthday"] .pc-title { white-space:nowrap; }
   .pc:not(.pc-print)[data-design="dino-adventure-birthday"] .pc-title .pc-word { display:inline; }
   .pc:not(.pc-print)[data-design="dino-adventure-birthday"] .pc-btn-dir, .pc:not(.pc-print)[data-design="dino-adventure-birthday"] .pc-btn-rsvp { font-size:15px; }
-  .pc:not(.pc-print)[data-design="dino-adventure-birthday"] .pc-month { font-size:20px; }
-  .pc:not(.pc-print)[data-design="dino-adventure-birthday"] .pc-date > div > span { font-size:18px; }
-  .pc:not(.pc-print)[data-design="dino-adventure-birthday"] .pc-place { font-size:15px; }
-  .pc:not(.pc-print)[data-design="dino-adventure-birthday"] .pc-place strong { font-size:19px; }
+  .pc:not(.pc-print)[data-design="dino-adventure-birthday"] .pc-month { font-size:18px; }
+  .pc:not(.pc-print)[data-design="dino-adventure-birthday"] .pc-date > div > span { font-size:16px; }
+  .pc:not(.pc-print)[data-design="dino-adventure-birthday"] .pc-place { font-size:13px; }
+  .pc:not(.pc-print)[data-design="dino-adventure-birthday"] .pc-place strong { font-size:17px; }
   .pc:not(.pc-print)[data-design="dino-adventure-birthday"] .pc-party .pc-replyby { font-size:13.5px; margin-top:10px !important; }
 }
 /* Dino Adventure, tablet only: 15px more space above the buttons */
@@ -720,3 +720,8 @@ html:has(.pc-fill) { scrollbar-gutter:auto; }
 @keyframes dino-splash-b { 0% { opacity:0; transform:translate(0, 3%) scale(.6); } 12% { opacity:1; } 55% { opacity:1; transform:translate(1%, -24%) scale(1); } 100% { opacity:0; transform:translate(3%, -2%) scale(.8); } }
 @keyframes dino-splash-c { 0% { opacity:0; transform:translate(0, 3%) scale(.6); } 12% { opacity:1; } 55% { opacity:1; transform:translate(6%, -19%) scale(1); } 100% { opacity:0; transform:translate(11%, 0%) scale(.8); } }
 @media (prefers-reduced-motion: reduce) { .pc[data-design="dino-adventure-birthday"] .pc-bottom2 > .pc-layer { animation:none !important; } .pc[data-design="dino-adventure-birthday"] .pc-bottom2 > .pc-layer:nth-child(n+4) { display:none; } }
+/* Dino Adventure: the buttons stand still */
+.pc[data-design="dino-adventure-birthday"] .pc-btn, .pc[data-design="dino-adventure-birthday"] .pc-btn-rsvp { animation:none !important; }
+/* Dino Adventure: the two flyers float a little, smoothly */
+.pc[data-design="dino-adventure-birthday"] :is(.pc-edgeLeft, .pc-topRight).pc-m-float { animation-name:dino-float; animation-timing-function:ease-in-out; }
+@keyframes dino-float { 0%, 100% { transform:translateY(0) rotate(-.6deg); } 50% { transform:translateY(-7px) rotate(.6deg); } }
