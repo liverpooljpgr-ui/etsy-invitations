@@ -832,3 +832,15 @@ html:has(.pc-fill) { scrollbar-gutter:auto; }
 /* Little Astronaut, tablet: every line of the text 5% larger */
 @container (min-aspect-ratio: 33/50) { .pc:not(.pc-print)[data-design="little-astronaut-birthday"] .pc-party .pc-text { zoom:1.05; } }
 .pc-still[data-design="little-astronaut-birthday"] :is(.pc-party, .pc-face-party)::before, .pc-still[data-design="little-astronaut-birthday"] :is(.pc-party, .pc-face-party)::after { display:none; }
+/* Little Astronaut, phone: Earth and the pink planet go up, the rocket and the astronaut come down below them */
+@container not (min-aspect-ratio: 33/50) {
+  .pc[data-design="little-astronaut-birthday"] .pc-edgeLeft { top:calc(165 * var(--w)); }
+  .pc[data-design="little-astronaut-birthday"] .pc-edgeRight { top:calc(190 * var(--w)); }
+  .pc[data-design="little-astronaut-birthday"] .pc-sideLeft { top:calc(300 * var(--w) + 70px); }
+  .pc[data-design="little-astronaut-birthday"] .pc-sideRight { top:calc(305 * var(--w) + 70px); }
+}
+/* Little Astronaut, phone: the whole text 10px lower */
+@container not (min-aspect-ratio: 33/50) { .pc[data-design="little-astronaut-birthday"] .pc-party .pc-text { translate:0 10px; } }
+/* Little Astronaut, printed card: the moon 20px to the right, the text 10px lower */
+.pc.pc-print[data-design="little-astronaut-birthday"] .pc-bottom1 { left:calc(2 * var(--u) + 20px); }
+.pc.pc-print[data-design="little-astronaut-birthday"] .pc-party .pc-text { translate:0 10px; }
