@@ -732,3 +732,103 @@ html:has(.pc-fill) { scrollbar-gutter:auto; }
 }
 /* Dino Adventure, phone only: 10px more between the name and "Turning 4!" */
 @container not (min-aspect-ratio: 33/50) { .pc[data-design="dino-adventure-birthday"] .pc-party .pc-age { margin-top:calc(2 * var(--u) + 10px); } }
+
+/* ===== Little Astronaut (space birthday). The phone layout follows the 800 x 1350 reference: every number below is the reference's pixels x 390/800 (--w = a 390th of the card's width), and the starry sky is the reference itself, as wide as the card. ===== */
+.pc[data-design="little-astronaut-birthday"] .pc-face-party { background:url(/templates/little-astronaut/v1/sky.webp) center top / 100% auto no-repeat, url(/templates/little-astronaut/v1/sky-plain.webp) center top / 100% auto repeat-y, var(--card); }
+.pc[data-design="little-astronaut-birthday"] .pc-party { --ink:#E9ECFF; color:#E9ECFF; --w:calc(100cqw / 390); }
+.pc[data-design="little-astronaut-birthday"] .pc-party::before { display:none; }
+.pc[data-design="little-astronaut-birthday"] .rsvp-sheet { --ink:#26306E; }
+.pc[data-design="little-astronaut-birthday"] .pc-title { font-size:calc(var(--size) * var(--u) * .62); line-height:1.08; letter-spacing:.04em; text-transform:uppercase; text-shadow:0 0 18px rgba(242,193,78,.35); }
+.pc[data-design="little-astronaut-birthday"] .pc-name { font-weight:800; font-size:calc(var(--size) * var(--u) * 1.02 * var(--fit, 1)); letter-spacing:.01em; }
+.pc[data-design="little-astronaut-birthday"] .pc-name b { text-shadow:none; }
+.pc[data-design="little-astronaut-birthday"] .pc-mail-title { font-size:calc(30 * var(--u)); line-height:1.2; text-transform:uppercase; letter-spacing:.03em; }
+.pc[data-design="little-astronaut-birthday"] :is(.pc-lines, .pc-kicker, .pc-join, .pc-postmark i) { font-weight:600; }
+.pc[data-design="little-astronaut-birthday"] .pc-kicker { font-size:calc(15 * var(--u)); letter-spacing:.16em; text-transform:uppercase; }
+.pc[data-design="little-astronaut-birthday"] .pc-join { font-size:calc(14 * var(--u)); letter-spacing:.12em; text-transform:uppercase; max-width:calc(240 * var(--u)); }
+.pc[data-design="little-astronaut-birthday"] .pc-age { font-family:var(--f-display); font-weight:700; font-size:calc(19 * var(--u)); letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin-top:calc(4 * var(--u)); }
+.pc[data-design="little-astronaut-birthday"] :is(.pc-date, .pc-place) { font-weight:400; }
+.pc[data-design="little-astronaut-birthday"] .pc-date b { font-family:var(--f-name); font-weight:800; color:var(--accent); }
+.pc[data-design="little-astronaut-birthday"] .pc-place strong { font-weight:700; }
+.pc[data-design="little-astronaut-birthday"] .pc-replyby { color:#C9CDF2; }
+.pc[data-design="little-astronaut-birthday"] :is(.pc-btn, .pc-flip-hint, .rsvp-send) { font-weight:700; letter-spacing:.06em; }
+.pc[data-design="little-astronaut-birthday"] .pc-btn-rsvp { color:#1B2466; animation:none; }
+.pc[data-design="little-astronaut-birthday"] .rsvp-sheet-title, .pc[data-design="little-astronaut-birthday"] .rsvp-done .rsvp-sheet-title { font-family:var(--f-display); font-weight:700; font-size:22px; letter-spacing:.03em; text-transform:uppercase; }
+/* the pictures drift a few pixels, slowly */
+.pc[data-design="little-astronaut-birthday"] .pc-m-float { animation-name:space-drift; animation-timing-function:ease-in-out; }
+@keyframes space-drift { 0%, 100% { transform:translateY(0); } 50% { transform:translateY(-6px); } }
+.pc[data-design="little-astronaut-birthday"] .pc-face-mail .pc-m-float { animation-name:space-drift; }
+
+/* phone: the reference */
+@container not (min-aspect-ratio: 33/50) {
+  .pc[data-design="little-astronaut-birthday"] .pc-party { --flags:calc(132 * var(--w)); padding-top:calc(var(--flags) + max(0px, 100cqh - 658 * var(--w)) * .25); --foot:150; }
+  .pc[data-design="little-astronaut-birthday"] .pc-name { --room:.82; }
+  .pc[data-design="little-astronaut-birthday"] :is(.pc-topLeft, .pc-topRight, .pc-edgeLeft, .pc-edgeRight, .pc-sideLeft, .pc-sideRight, .pc-bottom1, .pc-bottom4) { display:block; scale:none; right:auto; bottom:auto; }
+  .pc[data-design="little-astronaut-birthday"] .pc-topLeft { left:calc(-68.3 * var(--w)); top:calc(-11.2 * var(--w)); width:calc(211.7 * var(--w)); rotate:none; }
+  .pc[data-design="little-astronaut-birthday"] .pc-topRight { left:auto; right:calc(-98 * var(--w)); top:calc(-27.8 * var(--w)); width:calc(211.2 * var(--w)); rotate:none; scale:-1 1; }
+  .pc[data-design="little-astronaut-birthday"] .pc-sideRight { left:calc(280.2 * var(--w)); top:calc(161.7 * var(--w)); width:calc(162.6 * var(--w)); rotate:-9deg; }
+  .pc[data-design="little-astronaut-birthday"] .pc-sideLeft { left:calc(-49.6 * var(--w)); top:calc(161.9 * var(--w)); width:calc(131.4 * var(--w)); rotate:-18deg; }
+  .pc[data-design="little-astronaut-birthday"] .pc-edgeLeft { left:calc(-39.3 * var(--w)); top:calc(394 * var(--w)); width:calc(111.4 * var(--w)); rotate:9deg; }
+  .pc[data-design="little-astronaut-birthday"] .pc-edgeRight { left:calc(336.5 * var(--w)); top:calc(421.7 * var(--w)); width:calc(82.7 * var(--w)); rotate:none; }
+  .pc[data-design="little-astronaut-birthday"] .pc-bottom1 { left:calc(1.2 * var(--w)); top:auto; bottom:calc(-9.4 * var(--w)); width:calc(127.2 * var(--w)); rotate:-12deg; }
+  .pc[data-design="little-astronaut-birthday"] .pc-bottom4 { left:calc(238.3 * var(--w)); top:auto; bottom:calc(-30.2 * var(--w)); width:calc(157.6 * var(--w)); rotate:none; }
+}
+/* tablet and the printed card: the same pictures on a 640 x 800 sheet */
+@container (min-aspect-ratio: 33/50) {
+  .pc[data-design="little-astronaut-birthday"] .pc-face > .pc-party { --tu:calc(var(--u) * .92); padding-top:calc((100cqh - 800 * var(--u)) * .5 + 150 * var(--u)); --foot:200; }
+  .pc[data-design="little-astronaut-birthday"] .pc-name { --room:.86; }
+  .pc[data-design="little-astronaut-birthday"] :is(.pc-topLeft, .pc-topRight, .pc-edgeLeft, .pc-edgeRight, .pc-sideLeft, .pc-sideRight, .pc-bottom1, .pc-bottom4) { display:block; scale:none; right:auto; bottom:auto; }
+  .pc[data-design="little-astronaut-birthday"] .pc-topLeft { left:calc(-112 * var(--u)); top:calc(-18 * var(--u)); width:calc(347 * var(--u)); rotate:none; }
+  .pc[data-design="little-astronaut-birthday"] .pc-topRight { left:auto; right:calc(-161 * var(--u)); top:calc(-46 * var(--u)); width:calc(346 * var(--u)); rotate:none; scale:-1 1; }
+  .pc[data-design="little-astronaut-birthday"] .pc-sideRight { left:calc(462 * var(--u)); top:calc(212 * var(--u)); width:calc(250 * var(--u)); rotate:-9deg; }
+  .pc[data-design="little-astronaut-birthday"] .pc-sideLeft { left:calc(-70 * var(--u)); top:calc(214 * var(--u)); width:calc(200 * var(--u)); rotate:-18deg; }
+  .pc[data-design="little-astronaut-birthday"] .pc-edgeLeft { left:calc(-58 * var(--u)); top:calc(560 * var(--u)); width:calc(170 * var(--u)); rotate:9deg; }
+  .pc[data-design="little-astronaut-birthday"] .pc-edgeRight { left:calc(540 * var(--u)); top:calc(520 * var(--u)); width:calc(128 * var(--u)); rotate:none; }
+  .pc[data-design="little-astronaut-birthday"] .pc-bottom1 { left:calc(2 * var(--u)); top:auto; bottom:calc(-14 * var(--u)); width:calc(196 * var(--u)); rotate:-12deg; }
+  .pc[data-design="little-astronaut-birthday"] .pc-bottom4 { left:calc(392 * var(--u)); top:auto; bottom:calc(-46 * var(--u)); width:calc(242 * var(--u)); rotate:none; }
+}
+.pc[data-design="little-astronaut-birthday"] .pc-mail-title { color:#3B44A8; }
+.pc[data-design="little-astronaut-birthday"] :is(.rsvp-sheet-title, .rsvp-done .rsvp-sheet-title) { color:#3B44A8; }
+/* Little Astronaut, tablet (not the printed card): alien down 15px, moon right 90px, comet up 15px, rocket 10% smaller and 20px lower, the shooting stars of the sky 20px up */
+@container (min-aspect-ratio: 33/50) {
+  .pc:not(.pc-print)[data-design="little-astronaut-birthday"] .pc-bottom4 { bottom:calc(-46 * var(--u) - 15px); }
+  .pc:not(.pc-print)[data-design="little-astronaut-birthday"] .pc-bottom1 { left:calc(2 * var(--u) + 90px); }
+  .pc:not(.pc-print)[data-design="little-astronaut-birthday"] .pc-topRight { top:calc(-46 * var(--u) - 15px); }
+  .pc:not(.pc-print)[data-design="little-astronaut-birthday"] .pc-sideLeft { width:calc(180 * var(--u)); top:calc(214 * var(--u) + 20px); }
+  .pc:not(.pc-print)[data-design="little-astronaut-birthday"] .pc-face-party { background-position:center -50px, center top, 0 0; }
+}
+@container (min-aspect-ratio: 33/50) { .pc:not(.pc-print)[data-design="little-astronaut-birthday"] .pc-party .pc-replyby { font-size:13px; margin-top:10px !important; } }
+@container (min-aspect-ratio: 33/50) {
+  .pc:not(.pc-print)[data-design="little-astronaut-birthday"] .pc-party .pc-date { margin-bottom:5px; }
+  .pc:not(.pc-print)[data-design="little-astronaut-birthday"] .pc-date > div > span { font-size:calc(1em + 1px); }
+}
+@container (min-aspect-ratio: 33/50) { .pc:not(.pc-print)[data-design="little-astronaut-birthday"] .pc-party .pc-age { margin-bottom:15px; } }
+@container (min-aspect-ratio: 33/50) { .pc:not(.pc-print)[data-design="little-astronaut-birthday"] .pc-party .pc-place { font-size:calc(14.5 * var(--u) + 1px); } }
+@container (min-aspect-ratio: 33/50) { .pc:not(.pc-print)[data-design="little-astronaut-birthday"] .pc-party .pc-place strong { font-size:calc(14.5 * var(--u) + 7px); } }
+/* Little Astronaut: a light running round Saturn's ring, seen only through the ring */
+@property --ring-a { syntax:"<angle>"; inherits:false; initial-value:0deg; }
+.pc[data-design="little-astronaut-birthday"] .pc-topLeft > .pc-m-glint { background:conic-gradient(from var(--ring-a) at 49.4% 49.7%, rgba(255,255,255,0) 0deg, rgba(255,255,255,.9) 14deg, rgba(255,246,210,.45) 26deg, rgba(255,255,255,0) 44deg, rgba(255,255,255,0) 360deg); animation:space-ring var(--dur, 7s) linear infinite; }
+@keyframes space-ring { to { --ring-a:360deg; } }
+/* the UFO's lights change colour, one after another */
+.pc[data-design="little-astronaut-birthday"] .pc-bottom4 > .pc-layer:nth-child(n+2) { opacity:0; animation:space-lights 3.2s ease-in-out infinite; }
+.pc[data-design="little-astronaut-birthday"] .pc-bottom4 > .pc-layer:nth-child(3) { animation-delay:-2.4s; }
+.pc[data-design="little-astronaut-birthday"] .pc-bottom4 > .pc-layer:nth-child(4) { animation-delay:-1.6s; }
+.pc[data-design="little-astronaut-birthday"] .pc-bottom4 > .pc-layer:nth-child(5) { animation-delay:-.8s; }
+@keyframes space-lights { 0%, 100% { opacity:0; } 12%, 25% { opacity:.95; } 37% { opacity:0; } }
+@media (prefers-reduced-motion: reduce) { .pc[data-design="little-astronaut-birthday"] .pc-bottom4 > .pc-layer:nth-child(n+2) { animation:none; } }
+/* Little Astronaut: little stars blink over the sky, in three groups out of step */
+.pc[data-design="little-astronaut-birthday"] .pc-party::before, .pc[data-design="little-astronaut-birthday"] .pc-party::after, .pc[data-design="little-astronaut-birthday"] .pc-face-party::after { content:""; display:block; position:absolute; inset:0; pointer-events:none; background:url(/templates/little-astronaut/v1/stars-1.webp) center -50px / 100% auto no-repeat; opacity:0; animation:space-blink 2.8s ease-in-out infinite; z-index:0; }
+.pc[data-design="little-astronaut-birthday"] .pc-party::after { background-image:url(/templates/little-astronaut/v1/stars-2.webp); animation-delay:-.95s; }
+.pc[data-design="little-astronaut-birthday"] .pc-face-party::after { background-image:url(/templates/little-astronaut/v1/stars-3.webp); animation-delay:-1.9s; }
+@container not (min-aspect-ratio: 33/50) { .pc[data-design="little-astronaut-birthday"] .pc-party::before, .pc[data-design="little-astronaut-birthday"] .pc-party::after, .pc[data-design="little-astronaut-birthday"] .pc-face-party::after { background-position:center top; } }
+@keyframes space-blink { 0%, 100% { opacity:0; } 40%, 55% { opacity:1; } }
+.pc-still[data-design="little-astronaut-birthday"] .pc-party::before { opacity:.8; }
+@media (prefers-reduced-motion: reduce) { .pc[data-design="little-astronaut-birthday"] :is(.pc-party, .pc-face-party)::after { display:none; } }
+/* Little Astronaut: the comet's tail burns (two fire layers flicker out of step, the outer one licking a little longer) */
+.pc[data-design="little-astronaut-birthday"] .pc-topRight > .pc-layer:nth-child(2) { mix-blend-mode:screen; transform-origin:85% 82%; animation:space-burn-b 1.3s ease-in-out infinite; }
+.pc[data-design="little-astronaut-birthday"] .pc-topRight > .pc-layer:nth-child(3) { mix-blend-mode:screen; transform-origin:85% 82%; animation:space-burn-a .9s ease-in-out -.4s infinite; }
+@keyframes space-burn-a { 0%, 100% { opacity:.35; transform:scale(1); } 30% { opacity:.7; transform:scale(1.015, .99); } 60% { opacity:.45; transform:scale(.995, 1.01); } }
+@keyframes space-burn-b { 0%, 100% { opacity:.25; transform:scale(1); } 45% { opacity:.6; transform:scale(1.035, 1.01); } 75% { opacity:.35; transform:scale(1.01, .995); } }
+@media (prefers-reduced-motion: reduce) { .pc[data-design="little-astronaut-birthday"] .pc-topRight > .pc-layer { animation:none; } }
+/* Little Astronaut, tablet: every line of the text 5% larger */
+@container (min-aspect-ratio: 33/50) { .pc:not(.pc-print)[data-design="little-astronaut-birthday"] .pc-party .pc-text { zoom:1.05; } }
+.pc-still[data-design="little-astronaut-birthday"] :is(.pc-party, .pc-face-party)::before, .pc-still[data-design="little-astronaut-birthday"] :is(.pc-party, .pc-face-party)::after { display:none; }
