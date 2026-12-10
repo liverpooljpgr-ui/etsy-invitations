@@ -9,6 +9,7 @@ import { mermaidTale } from "./mermaid-tale";
 import { princessCastle } from "./princess-castle";
 import { dinoAdventure } from "./dino-adventure";
 import { littleAstronaut } from "./little-astronaut";
+import { raceDay } from "./race-day";
 import { sectionsOf } from "./sections";
 import type { PostcardDesign } from "./types";
 
@@ -16,7 +17,7 @@ export type { PostcardDesign };
 export { SLOTS, type Motion, type Piece, type Slot, type SlotPiece } from "./types";
 
 /** every postcard: a new one is imported above and added here */
-const LIST = [partyAnimals, safariAdventure, unicornMagic, mermaidTale, princessCastle, dinoAdventure, littleAstronaut];
+const LIST = [partyAnimals, safariAdventure, unicornMagic, mermaidTale, princessCastle, dinoAdventure, littleAstronaut, raceDay];
 
 export type PostcardSlug = (typeof LIST)[number]["slug"];
 export const POSTCARD_DESIGNS: readonly (PostcardDesign & { slug: PostcardSlug })[] = LIST;

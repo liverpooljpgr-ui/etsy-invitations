@@ -1,0 +1,54 @@
+{
+ "bunting": {
+  "left": -8,
+  "top": -88,
+  "w": 714,
+  "h": 236.6,
+  "rot": 0,
+  "flip": false
+ },
+ "tyres": {
+  "left": -108,
+  "top": 140,
+  "w": 216,
+  "h": 279.3,
+  "rot": 0,
+  "flip": false
+ },
+ "trophy": {
+  "left": 592,
+  "top": 124,
+  "w": 212,
+  "h": 270.3,
+  "rot": 0,
+  "flip": false
+ },
+ "cones": {
+  "left": -56,
+  "top": 512,
+  "w": 207,
+  "h": 206.3,
+  "rot": 0,
+  "flip": false
+ },
+ "wheel": {
+  "left": 557,
+  "top": 492,
+  "w": 234,
+  "h": 166.7,
+  "rot": -27,
+  "flip": false
+ },
+ "flags": {
+  "left": 12,
+  "top": 832,
+  "w": 230,
+  "h": 148.8,
+  "rot": 0,
+  "flip": false
+ },
+ "group": {
+  "top": 780,
+  "h": 401
+ }
+}
