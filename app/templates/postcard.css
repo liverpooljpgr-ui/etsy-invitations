@@ -943,3 +943,10 @@ html:has(.pc-fill) { scrollbar-gutter:auto; }
   .pc[data-design="race-day-birthday"] .pc-sideLeft { top:calc(512 * var(--w) + 70px); }
   .pc[data-design="race-day-birthday"] .pc-sideRight { top:calc(492 * var(--w) + 70px); }
 }
+/* Little Astronaut, phone: larger words on a wider column (the long-details squeeze still keeps them above the moon and UFO), roomier buttons, the moon in the bottom-left corner */
+@container not (min-aspect-ratio: 33/50) {
+  .pc[data-design="little-astronaut-birthday"] .pc-party { --tu:min(var(--u) * 1.1, (100cqh - 110 * var(--w) - var(--flags)) / 520); }
+  .pc[data-design="little-astronaut-birthday"] .pc-party .pc-btn { padding:0 calc(26 * var(--tu)); min-height:max(44px, calc(46 * var(--tu))); }
+  .pc[data-design="little-astronaut-birthday"] .pc-party .pc-btn-rsvp { min-width:calc(150 * var(--tu)); }
+  .pc[data-design="little-astronaut-birthday"] .pc-bottom1 { left:calc(-34 * var(--w) + 10px); bottom:calc(-6 * var(--w)); }
+}
