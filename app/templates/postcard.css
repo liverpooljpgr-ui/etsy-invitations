@@ -919,3 +919,27 @@ html:has(.pc-fill) { scrollbar-gutter:auto; }
   .pc[data-design="race-day-birthday"] .pc-edgeLeft { bottom:calc(215 * var(--u)); width:calc(170 * var(--u)); }
   .pc[data-design="race-day-birthday"] .pc-bottom1 { left:calc(10 * var(--u)); width:calc(620 * var(--u)); bottom:calc(-20 * var(--u)); }
 }
+/* Race Day, tablet: the flags 20px left and 30px down, the steering wheel 20% smaller */
+@container (min-aspect-ratio: 33/50) {
+  .pc:not(.pc-print)[data-design="race-day-birthday"] .pc-edgeLeft { left:calc(10 * var(--u) - 20px); bottom:calc(215 * var(--u) - 30px); }
+  .pc:not(.pc-print)[data-design="race-day-birthday"] .pc-sideRight { width:calc(160 * var(--u)); left:calc(520 * var(--u) + 15px); top:calc(330 * var(--u) + 50px); }
+}
+/* Race Day: the car stands still on its track (no hum, no jerk), so nothing shows around it */
+.pc[data-design="race-day-birthday"] .pc-bottom1 > .pc-layer:last-child { animation:none !important; transform:none !important; }
+/* Race Day, tablet: the title on one line, the lines above and below it 1px larger, more room after "Turning 5!", smaller bunting */
+@container (min-aspect-ratio: 33/50) {
+  .pc:not(.pc-print)[data-design="race-day-birthday"] .pc-title { white-space:nowrap; }
+  .pc:not(.pc-print)[data-design="race-day-birthday"] .pc-title .pc-word { display:inline; }
+  .pc:not(.pc-print)[data-design="race-day-birthday"] .pc-kicker { font-size:calc(17 * var(--tu) + 1px); }
+  .pc:not(.pc-print)[data-design="race-day-birthday"] .pc-join { font-size:calc(16 * var(--tu) + 1px); }
+  .pc:not(.pc-print)[data-design="race-day-birthday"] .pc-party .pc-age { margin-bottom:18px; }
+  .pc:not(.pc-print)[data-design="race-day-birthday"] .pc-garland { left:calc(40 * var(--u)); top:calc(-64 * var(--u)); width:calc(560 * var(--u)); }
+}
+@container (min-aspect-ratio: 33/50) { .pc:not(.pc-print)[data-design="race-day-birthday"] .pc-date > div > span { font-size:calc(1em + 1px); } }
+/* Race Day, phone: tyres and trophy 10px lower, cones and steering wheel 40px lower */
+@container not (min-aspect-ratio: 33/50) {
+  .pc[data-design="race-day-birthday"] .pc-topLeft { top:calc(140 * var(--w) + 40px); }
+  .pc[data-design="race-day-birthday"] .pc-topRight { top:calc(124 * var(--w) + 40px); }
+  .pc[data-design="race-day-birthday"] .pc-sideLeft { top:calc(512 * var(--w) + 70px); }
+  .pc[data-design="race-day-birthday"] .pc-sideRight { top:calc(492 * var(--w) + 70px); }
+}
