@@ -60,6 +60,10 @@ export const raceDay = {
     thanksYes: "Vroom! We can't wait to see you.",
     thanksNo: "We will miss you! Thank you for letting us know.",
   },
-  songs: [],
-  demo: { child: "Leo", time: "11:00 AM", venue: "Speedway Play Center", address: "123 Anywhere Street, Springfield" },
+  // Pixabay: "Kids Music" by bombinsound (shown as Race Day Fun), "Kids Happy Motivation" by redproductions (shown as Ready, Set, Go)
+  songs: [
+    { id: "ready-set-go", name: "Ready, Set, Go" },
+    { id: "race-day-fun", name: "Race Day Fun" },
+  ],
+  demo: { child: "Leo", time: "11:00 AM", venue: "Speedway Play Center", address: "123 Anywhere Street, Springfield", song: "ready-set-go" },
 } satisfies PostcardDesign;
