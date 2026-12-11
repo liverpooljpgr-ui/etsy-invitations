@@ -372,6 +372,7 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
   const origin = useSyncExternalStore(() => () => {}, () => window.location.origin, () => "");
   const [mailOpen, setMailOpen] = useState(false); // the Email choices (mail app, Gmail, Outlook, copy)
   const [mailCopied, setMailCopied] = useState(false);
+  const noPdf = (template ?? "").includes("christmas"); // the Christmas invitations have no PDF copy
   const [pdfBusy, setPdfBusy] = useState(false); // making the keepsake PDF takes a few seconds
   async function onDownloadPdf() {
     if (pdfBusy) return;
@@ -581,7 +582,7 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
         <a href={`https://wa.me/?text=${encodeURIComponent(publicUrl)}`} target="_blank" rel="noopener noreferrer" className="ui-btn ui-btn-gray ui-btn-sm">WhatsApp</a>
         <a href={`https://t.me/share/url?url=${encodeURIComponent(publicUrl)}`} target="_blank" rel="noopener noreferrer" className="ui-btn ui-btn-gray ui-btn-sm">Telegram</a>
         <button type="button" className="ui-btn ui-btn-gray ui-btn-sm" aria-expanded={mailOpen} onClick={() => setMailOpen((o) => !o)}>Email</button>
-        <button type="button" onClick={onDownloadPdf} disabled={pdfBusy} className="ui-btn ui-btn-sm" style={{ background: "#fff", color: "var(--ui-text, #1c1c1e)", boxShadow: "inset 0 0 0 1px rgba(0,0,0,.12)", gap: 8 }}>
+        {!noPdf && <button type="button" onClick={onDownloadPdf} disabled={pdfBusy} className="ui-btn ui-btn-sm" style={{ background: "#fff", color: "var(--ui-text, #1c1c1e)", boxShadow: "inset 0 0 0 1px rgba(0,0,0,.12)", gap: 8 }}>
           <svg width="18" height="20" viewBox="0 0 18 20" fill="none" aria-hidden="true" focusable="false">
             <path d="M3 1h8l5 5v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1Z" fill="#fff" stroke="#e5322d" strokeWidth="1.4" strokeLinejoin="round" />
             <path d="M11 1v4a1 1 0 0 0 1 1h4" stroke="#e5322d" strokeWidth="1.4" strokeLinejoin="round" />
@@ -589,7 +590,7 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
             <text x="9" y="14.6" textAnchor="middle" fontSize="4.6" fontWeight="700" fontFamily="Arial, Helvetica, sans-serif" fill="#fff">PDF</text>
           </svg>
           {pdfBusy ? "Preparing your PDF…" : "Download as PDF"}
-        </button>
+        </button>}
       </div>
       {mailOpen && (
         <div className="ui-actions" role="group" aria-label="Send by email with">

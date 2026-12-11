@@ -32,6 +32,7 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ id: string 
     const couple = (c?.published as { couple?: { first?: string; second?: string } } | null)?.couple;
     const names = [couple?.first, couple?.second].map((s) => (s ?? "").trim()).filter(Boolean).join(" & ");
     const tpl = await templateOf(id);
+    if ((tpl ?? "").includes("christmas")) return fail(404, "The Christmas invitations have no PDF copy.");
     const website = isWebsiteTemplate(tpl); // a website-type design: one page with the main objects only
     // the cozy designs (Christmas Amsterdam, Paris, New York, Green Christmas Door): one page per screen, from their own still screens
     const cozyScreens = isCozyTemplate(tpl) ? (cozyVariant(tpl) === "door" || cozyVariant(tpl) === "browndoor" ? ["cover", "street", "reply"] : cozyVariant(tpl) === "disco" ? ["cover", "street", "place", "details"] : CITY_SCREENS) : undefined;
