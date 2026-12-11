@@ -185,31 +185,33 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
       t instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) && !["checkbox", "radio", "file", "color", "button", "submit"].includes((t as HTMLInputElement).type);
     let off: ReturnType<typeof setTimeout> | undefined;
     let settleTimer: ReturnType<typeof setTimeout> | undefined;
+    let viewTimer: ReturnType<typeof setTimeout> | undefined;
     let focused: HTMLElement | null = null;
-    // "Keyboard up" means the visual viewport is clearly shorter than the window. The header folds only while that is true
-    // (a field can stay focused after the keyboard was hidden). The keyboard animation fires dozens of resize events, so every
-    // decision waits until they stop: no flip-flopping header, no repeated scrolling.
-    const keyboardUp = () => { const vv = window.visualViewport; return !vv || window.innerHeight - vv.height > 120; };
+    // A field focused on a phone means the keyboard is up: the header folds away once, and stays folded until the field is left
+    // (a short gap between two fields does not count). Newer iPhones report the window and keyboard heights unreliably, so the
+    // screen height is not used to decide; the field is brought into view once per focus, and again only if it is truly hidden.
     const settle = () => {
-      setTyping(focused !== null && keyboardUp());
-      // wait for React to fold the header / add the bottom room, then look once
-      requestAnimationFrame(() => requestAnimationFrame(() => { if (focused && document.activeElement === focused && keyboardUp()) ensureVisible(focused); }));
+      setTyping(focused !== null);
+      requestAnimationFrame(() => requestAnimationFrame(() => { if (focused && document.activeElement === focused) ensureVisible(focused); }));
     };
     const settleSoon = (ms: number) => { clearTimeout(settleTimer); settleTimer = setTimeout(settle, ms); };
     const onIn = (e: FocusEvent) => {
       if (!isField(e.target) || window.innerWidth >= 1024) return;
       clearTimeout(off);
+      const again = focused !== null; // moving from one field to the next: the header is already folded
       focused = e.target;
-      settleSoon(500); // after the keyboard has come up
+      settleSoon(again ? 120 : 450); // after the keyboard has come up
     };
-    const onOut = () => { clearTimeout(off); off = setTimeout(() => { focused = null; settleSoon(0); }, 200); };
-    const onViewport = () => settleSoon(350);
+    const onOut = () => { clearTimeout(off); off = setTimeout(() => { focused = null; settleSoon(0); }, 250); };
+    // the keyboard or the suggestion bar changed size: only bring the field back if it is now hidden (ensureVisible leaves it alone otherwise)
+    const onViewport = () => { if (focused) { clearTimeout(viewTimer); viewTimer = setTimeout(() => { if (focused && document.activeElement === focused) ensureVisible(focused); }, 350); } };
     document.addEventListener("focusin", onIn);
     document.addEventListener("focusout", onOut);
     window.visualViewport?.addEventListener("resize", onViewport);
     return () => {
       clearTimeout(off);
       clearTimeout(settleTimer);
+      clearTimeout(viewTimer);
       document.removeEventListener("focusin", onIn);
       document.removeEventListener("focusout", onOut);
       window.visualViewport?.removeEventListener("resize", onViewport);
