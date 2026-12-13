@@ -1,6 +1,6 @@
 import type { SectionDef } from "@/lib/designs/fields";
 import type { PostcardDesign } from "./types";
-import { MEMORIAL_COLORS, MEMORIAL_VERSE } from "./pet-memorial";
+import { MEMORIAL_VERSE } from "./pet-memorial";
 
 /**
  * The editor of a postcard, screen by screen; the grey hints are the design's own words.
@@ -24,12 +24,16 @@ const memorialSections = ({ words: w }: PostcardDesign): readonly SectionDef[] =
     ],
   },
   {
-    screen: "rsvp", step: "Words", title: "Your words and colours",
+    screen: "rsvp", step: "Words", title: "Your words",
     fields: [
       { type: "text", key: "coverIntro", label: "Small line at the top", max: 40, placeholder: w.kicker },
       { type: "text", key: "detailsIntro", label: "A few words", max: 160, placeholder: MEMORIAL_VERSE, rows: 3 },
       { type: "text", key: "closing", label: "From", max: 60, placeholder: w.age },
-      { type: "choice", key: "cardTop", label: "Colour of the words and the button", options: MEMORIAL_COLORS },
+      { type: "heading", text: "The other lines (change them to write in your language)" },
+      { type: "text", key: "czCoverHint", label: "Before the candle is lit", max: 60, placeholder: "Tap the candle to light it" },
+      { type: "text", key: "czThanks", label: "After it is lit", max: 60, placeholder: "Thank you for remembering" },
+      { type: "text", key: "czClosing", label: "After the number of candles (the pet's name follows)", max: 40, placeholder: "candles lit for" },
+      { type: "text", key: "czReplyButton", label: "Share button", max: 30, placeholder: "Share this memorial" },
       { type: "help", text: "Publish, then send your link to family and friends. Everyone can light a candle, and the number of candles grows for all of them." },
     ],
   },

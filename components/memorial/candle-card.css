@@ -1,5 +1,5 @@
 /* Pet memorial with a candle (components/memorial/CandleCard.tsx): a pastel sky, a golden sun behind the photo, a candle on a cloud. */
-.mc { --ink:#4a352a; --soft:#83695a; --gold:#a8772f; position:relative; min-height:100dvh; display:flex; justify-content:center; padding:20px 16px 22px; overflow:hidden; text-align:center; color:var(--ink);
+.mc { --ink:#4a2f4e; --soft:#80657f; --gold:#a8772f; --accent:#95527f; --btn1:#a96b93; --btn2:#834a70; position:relative; min-height:100dvh; display:flex; justify-content:center; padding:20px 16px 22px; overflow:hidden; text-align:center; color:var(--ink);
   background:#e9d8e2 url(/templates/memorial/v1/sky.webp) center / cover no-repeat; font-family:var(--font-nunito-sans), sans-serif; }
 .mc-stars { position:absolute; inset:0; pointer-events:none; }
 .mc-stars i { position:absolute; width:12px; height:12px; background:radial-gradient(circle, #fff 0 12%, rgba(255,246,214,.55) 22%, transparent 55%); animation:mc-twinkle 4.2s ease-in-out infinite; }
@@ -45,14 +45,7 @@
 /* the sky reaches the edges: no reserved scrollbar strip beside it */
 html:has(.mc) { scrollbar-gutter:auto; }
 
-/* colour sets: words (--ink, --soft), the years and the small line (--accent), the button (--btn1, --btn2) */
-.mc { --accent:#a8772f; --btn1:#c99a4e; --btn2:#a8772f; }
-.mc-color-plum { --ink:#4a2f4e; --soft:#80657f; --accent:#95527f; --btn1:#a96b93; --btn2:#834a70; }
-.mc-color-blue { --ink:#2c3a5c; --soft:#66728f; --accent:#4f679a; --btn1:#7189b8; --btn2:#4e6494; }
-.mc-color-sage { --ink:#31443a; --soft:#687a6c; --accent:#5c7856; --btn1:#809a78; --btn2:#5a7456; }
-.mc-color-rose { --ink:#58302b; --soft:#8c6560; --accent:#b15a49; --btn1:#cc7d68; --btn2:#a8533f; }
 
-.mc-color-pink { --ink:#5c2c46; --soft:#8d6076; --accent:#bb4f7c; --btn1:#dd85a8; --btn2:#bb5580; }
 
 /* sunlight: a breathing glow, the rays swell gently, a second faint set turns the other way so the light shimmers */
 .mc-glow { position:absolute; left:50%; top:50%; width:330px; height:330px; translate:-50% -50%; border-radius:50%; pointer-events:none; background:radial-gradient(circle, rgba(255,232,170,.95) 26%, rgba(255,205,160,.45) 48%, transparent 70%); animation:mc-sunglow 4.5s ease-in-out infinite; }

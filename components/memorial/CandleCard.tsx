@@ -11,13 +11,14 @@ export type MemorialContent = {
   photo: string; // the pet's photo; it sits round in the sun
   photoStyle?: React.CSSProperties; // the host's crop of it
   from?: string; // "Love always, the Miller family"
+  /** the page's own lines, when the host rewrites them (in any language); empty keeps the English */
+  words?: { tap?: string; thanks?: string; lit?: string; share?: string };
 };
 
 const ART = "/templates/memorial/v1";
 
 type Props = {
   c: MemorialContent;
-  color?: string;
   lit: boolean;
   count: number;
   onLight: () => void;
@@ -29,7 +30,7 @@ type Props = {
  * The pet memorial page: a pastel cloudy sky, a golden sun behind the pet's photo, the name and years, a few words, and a
  * candle on a cloud that every visitor can light. The count and the lighting come from outside (components/memorial/Memorial).
  */
-export function CandleCard({ c, color = "plum", lit, count, onLight, canShare = true }: Props) {
+export function CandleCard({ c, lit, count, onLight, canShare = true }: Props) {
   const [glow, setGlow] = useState(false); // the moment of lighting: a warm bloom
   const [shared, setShared] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -42,7 +43,7 @@ export function CandleCard({ c, color = "plum", lit, count, onLight, canShare = 
 
   const share = async () => {
     if (!canShare) return;
-    const data = { title: `In loving memory of ${c.name}`, text: `Light a candle for ${c.name}`, url: window.location.href };
+    const data = { title: `${c.kind ?? ""} ${c.name}`.trim(), url: window.location.href };
     try {
       if (navigator.share) { await navigator.share(data); return; }
       await navigator.clipboard.writeText(data.url);
@@ -52,7 +53,7 @@ export function CandleCard({ c, color = "plum", lit, count, onLight, canShare = 
   };
 
   return (
-    <main className={`mc mc-color-${color} ${lit ? "mc-lit" : ""} ${glow ? "mc-bloom" : ""}`}>
+    <main className={`mc ${lit ? "mc-lit" : ""} ${glow ? "mc-bloom" : ""}`}>
       <div className="mc-stars" aria-hidden="true">{Array.from({ length: 22 }, (_, i) => <i key={i} style={{ left: `${(i * 37 + 7) % 100}%`, top: `${(i * 53 + 3) % 96}%`, animationDelay: `${(i % 9) * -0.7}s`, scale: String(0.55 + ((i * 7) % 5) / 7) }} />)}</div>
       <div className="mc-rise" aria-hidden="true">{Array.from({ length: 26 }, (_, i) => <i key={i} style={{ left: `${(i * 41 + 5) % 97}%`, bottom: `${(i * 29 + 3) % 40}%`, animationDelay: `${((i * 13) % 60) / -10}s`, animationDuration: `${4.5 + (i % 5)}s`, scale: String(0.5 + ((i * 7) % 6) / 8) }} />)}</div>
       <div className="mc-col">
@@ -72,10 +73,10 @@ export function CandleCard({ c, color = "plum", lit, count, onLight, canShare = 
           <img className="mc-body" src={`${ART}/candle.webp`} alt="" aria-hidden="true" />
           <span className="mc-flame" aria-hidden="true"><img src={`${ART}/flame.webp`} alt="" /></span>
         </button>
-        <p className="mc-hint">{lit ? "Thank you for remembering" : "Tap the candle to light it"}</p>
-        <p className="mc-count"><span>{count}</span> {count === 1 ? "candle" : "candles"} lit for {c.name}</p>
+        <p className="mc-hint">{lit ? c.words?.thanks || "Thank you for remembering" : c.words?.tap || "Tap the candle to light it"}</p>
+        <p className="mc-count"><span>{count}</span> {c.words?.lit || (count === 1 ? "candle lit for" : "candles lit for")} {c.name}</p>
 
-        <button type="button" className="mc-share" onClick={share}>{shared || "Share this memorial"}</button>
+        <button type="button" className="mc-share" onClick={share}>{shared || c.words?.share || "Share this memorial"}</button>
       </div>
     </main>
   );

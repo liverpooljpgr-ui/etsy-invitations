@@ -1,15 +1,5 @@
 import type { PostcardDesign } from "./types";
 
-/** the colours a host can choose for the words and the button */
-export const MEMORIAL_COLORS = [
-  { id: "plum", name: "Plum", color: "#834a70" },
-  { id: "gold", name: "Warm gold", color: "#a8772f" },
-  { id: "blue", name: "Dusty blue", color: "#4e6494" },
-  { id: "sage", name: "Sage green", color: "#5a7456" },
-  { id: "rose", name: "Terracotta", color: "#a8533f" },
-  { id: "pink", name: "Pink", color: "#bb5580" },
-];
-
 export const MEMORIAL_VERSE = "You filled our home with muddy paws\nand our hearts with love.\nWe will carry you with us, always.";
 
 /**

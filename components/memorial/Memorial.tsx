@@ -59,7 +59,6 @@ export function Memorial({ content: c, template, slug, mode = "public", fill = t
 
   const card = (
     <CandleCard
-      color={c.texts.cardTop || "plum"}
       lit={lit} count={count} onLight={light} canShare={mode !== "preview"}
       c={{
         name,
@@ -67,6 +66,7 @@ export function Memorial({ content: c, template, slug, mode = "public", fill = t
         dates: c.texts.saveTheDate,
         verse: c.texts.detailsIntro,
         from: c.texts.closing,
+        words: { tap: c.texts.czCoverHint, thanks: c.texts.czThanks, lit: c.texts.czClosing, share: c.texts.czReplyButton },
         photo: c.photo?.url || `${d.art}/demo-dog.webp`,
         photoStyle: c.photo ? photoImgStyle(c.photo, 1) : undefined,
       }}

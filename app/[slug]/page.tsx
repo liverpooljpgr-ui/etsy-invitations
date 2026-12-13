@@ -25,8 +25,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // a pet memorial: the preview shows the pet, since the link is shared to remember it
   if (live && postcardDesign(tpl)?.memorial) {
     const pet = c!.couple.first.trim() || "a beloved pet";
-    const card = { title: `In loving memory of ${pet}`, description: `Light a candle for ${pet}.` };
-    const image = c!.photo?.url ?? postcardDesign(tpl)!.shareCard;
+    const card = { title: `${c!.texts.coverIntro || "In loving memory of"} ${pet}`, description: c!.texts.czCoverHint || `Light a candle for ${pet}.` };
+    const image = `${postcardDesign(tpl)!.shareCard}?v=2`; // the candle, not the pet's photo
     return { ...card, robots: { index: false, follow: false }, openGraph: { ...card, type: "website", images: [{ url: image }] }, twitter: { card: "summary_large_image", ...card, images: [image] } };
   }
   // the couple's photo in the arch; a version number in the address makes chat apps fetch it again after the photo changes

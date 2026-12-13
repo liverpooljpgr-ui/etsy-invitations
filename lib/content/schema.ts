@@ -286,7 +286,7 @@ export function defaultContentFor(slug: string | null | undefined): Content {
   if (postcard?.memorial) {
     // a pet memorial: couple.first is the pet; the verse, the years and the "from" line start with the design's own words
     const w = postcard.words;
-    return { ...defaultContent, couple: { first: "", second: "" }, texts: { ...defaultContent.texts, coverIntro: w.kicker, saveTheDate: w.join, closing: w.age, detailsIntro: MEMORIAL_VERSE, cardTop: "plum" }, rsvp: { ...defaultContent.rsvp, note: "" } };
+    return { ...defaultContent, couple: { first: "", second: "" }, texts: { ...defaultContent.texts, coverIntro: w.kicker, saveTheDate: w.join, closing: w.age, detailsIntro: MEMORIAL_VERSE }, rsvp: { ...defaultContent.rsvp, note: "" } };
   }
   if (postcard) {
     // a postcard: the words of the card itself, all written in the fields so the host edits them in place (an emptied line is not shown)
