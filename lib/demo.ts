@@ -90,6 +90,8 @@ function postcardDemo(now: Date, design: PostcardDesign): Partial<Content> {
   const base = defaultContentFor(design.slug);
   const { child, time, venue, address, song } = design.demo;
   const music = design.songs.find((s) => s.id === song);
+  // a pet memorial shows its own demo pet, never the sample photo of a couple
+  if (design.memorial) return { couple: { first: child, second: "" }, texts: base.texts, photo: null, secretPhoto: null, hidden: [], music: null };
   return {
     couple: { first: child, second: "" },
     texts: base.texts,

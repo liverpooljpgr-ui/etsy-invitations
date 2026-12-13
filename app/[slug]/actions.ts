@@ -69,3 +69,38 @@ export async function submitRsvp(raw: unknown): Promise<RsvpResult> {
   if (error && error.code !== "23505") return { ok: false, message: "Sorry, your reply could not be saved. Please try again." }; // 23505 = the same reply sent twice
   return { ok: true, message: "Thank you! Your reply has been sent to the couple." };
 }
+
+// ---------- the pet memorial's candles: each is stored as a small "reply", one per visitor ----------
+const CANDLE = "A candle";
+const linkShape = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(80);
+
+/** The published invitation behind a guest link, or null. */
+async function liveInvitation(slug: string) {
+  const db = createAdminClient();
+  const { data: inv } = await db.from("invitations").select("id, status").eq("slug", slug).maybeSingle();
+  if (!inv || inv.status !== "published") return null;
+  const { data: host } = await db.from("hosting_entitlements").select("state").eq("invitation_id", inv.id).in("state", ["active", "grace"]).maybeSingle();
+  return host ? inv : null;
+}
+const countOf = async (id: string) => (await createAdminClient().from("rsvp_responses").select("id", { count: "exact", head: true }).eq("invitation_id", id).eq("guest_name", CANDLE)).count ?? 0;
+
+export async function candleCount(slug: string): Promise<number> {
+  if (!linkShape.safeParse(slug).success) return 0;
+  const inv = await liveInvitation(slug);
+  return inv ? countOf(inv.id) : 0;
+}
+
+export async function lightCandle(slug: string, key: string): Promise<{ ok: boolean; count: number }> {
+  if (!linkShape.safeParse(slug).success || !z.uuid().safeParse(key).success) return { ok: false, count: 0 };
+  const db = createAdminClient();
+  const ip = ((await headers()).get("x-forwarded-for") ?? "unknown").split(",")[0].trim();
+  const [a, b] = await Promise.all([
+    db.rpc("hit_rate_limit", { p_key: `candle:ip:${ip}`, p_window_seconds: 600, p_max: 30 }),
+    db.rpc("hit_rate_limit", { p_key: `candle:slug:${slug}`, p_window_seconds: 3600, p_max: 1000 }),
+  ]);
+  const inv = await liveInvitation(slug);
+  if (!inv || a.data === false || b.data === false) return { ok: false, count: 0 };
+  const { error } = await db.from("rsvp_responses").insert({ invitation_id: inv.id, idempotency_key: key, guest_name: CANDLE, attendance: "attending", attendee_count: 1 });
+  if (error && error.code !== "23505") return { ok: false, count: 0 }; // 23505 = this visitor's candle is already lit
+  return { ok: true, count: await countOf(inv.id) };
+}

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { isPartyTemplate } from "@/lib/templates";
 import { POSTCARD_DESIGNS, postcardDesign } from "@/lib/designs/postcard";
+import { MEMORIAL_VERSE } from "@/lib/designs/postcard/pet-memorial";
 
 const text = (max: number) => z.string().trim().max(max);
 const httpsUrl = z
@@ -247,6 +248,12 @@ for (const d of POSTCARD_DESIGNS) {
 
 export function publishMissing(c: Content, template?: string | null): string[] {
   const m: string[] = [];
+  // a pet memorial has no date or place: the pet's name and photo are what it needs
+  if (postcardDesign(template)?.memorial) {
+    if (!c.couple.first) m.push("Pet's name");
+    if (!c.photo) m.push("Photo of your pet");
+    return m;
+  }
   // the Christmas party has no beloved names: the host is optional and only the date and the place are required
   if (!isPartyTemplate(template)) {
     if (!c.couple.first) m.push("First beloved's name");
@@ -276,6 +283,11 @@ export function applyPlan(c: Content, f: PlanFeatures): Content {
 export function defaultContentFor(slug: string | null | undefined): Content {
   if (!isPartyTemplate(slug)) return defaultContent;
   const postcard = postcardDesign(slug);
+  if (postcard?.memorial) {
+    // a pet memorial: couple.first is the pet; the verse, the years and the "from" line start with the design's own words
+    const w = postcard.words;
+    return { ...defaultContent, couple: { first: "", second: "" }, texts: { ...defaultContent.texts, coverIntro: w.kicker, saveTheDate: w.join, closing: w.age, detailsIntro: MEMORIAL_VERSE, cardTop: "plum" }, rsvp: { ...defaultContent.rsvp, note: "" } };
+  }
   if (postcard) {
     // a postcard: the words of the card itself, all written in the fields so the host edits them in place (an emptied line is not shown)
     const w = postcard.words;

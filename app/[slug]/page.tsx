@@ -22,6 +22,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const birthday = live && isBirthdayTemplate(tpl); // a birthday party, not a Christmas one
   const title = birthday ? "You are invited to a birthday party" : isParty ? "You are invited to a Christmas party" : named ? `${first} & ${second}` : live ? "You are invited" : "Invitation";
   const description = isParty ? "Tap to open your invitation." : named ? `Hi, it's ${first} and ${second}. We are kindly inviting you to our event.` : "Tap to open your invitation.";
+  // a pet memorial: the preview shows the pet, since the link is shared to remember it
+  if (live && postcardDesign(tpl)?.memorial) {
+    const pet = c!.couple.first.trim() || "a beloved pet";
+    const card = { title: `In loving memory of ${pet}`, description: `Light a candle for ${pet}.` };
+    const image = c!.photo?.url ?? postcardDesign(tpl)!.shareCard;
+    return { ...card, robots: { index: false, follow: false }, openGraph: { ...card, type: "website", images: [{ url: image }] }, twitter: { card: "summary_large_image", ...card, images: [image] } };
+  }
   // the couple's photo in the arch; a version number in the address makes chat apps fetch it again after the photo changes
   const ph = c?.photo;
   const v = ph ? createHash("sha1").update(`${ph.url}|${ph.cx}|${ph.cy}|${ph.zoom}`).digest("hex").slice(0, 8) : "";

@@ -49,7 +49,9 @@ export type Slot = (typeof SLOTS)[number];
 export type PostcardDesign = {
   slug: string;
   name: string;
-  occasion: "birthday" | "christmas";
+  occasion: "birthday" | "christmas" | "memorial";
+  /** the pet memorial: not a postcard that flips, but one page with the photo in the sun and a candle (components/memorial) */
+  memorial?: true;
   /** one sentence for the demo gallery and the store */
   blurb: string;
 

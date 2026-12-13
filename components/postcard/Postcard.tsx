@@ -7,6 +7,7 @@ import type { CozyScreen } from "@/components/invitation/CozyCity";
 import { RsvpForm } from "@/components/invitation/RsvpForm";
 import { songStart } from "@/lib/music-library";
 import { flipSound } from "./flip-sound";
+import { Memorial } from "@/components/memorial/Memorial";
 
 type Props = {
   content: Content;
@@ -284,7 +285,13 @@ const thanksOf = (design: PostcardDesign, c: Content, calendarHref?: string) => 
   decor: <Img src={art(design, design.thanksPic)} cls="pc-thanks-art" />,
 });
 
-export function Postcard({ content, mode = "public", calendarHref, rsvpSlug, fill = true, screen, template, print }: Props) {
+/** The postcard family's page: a flipping card, or the pet memorial (which has its own page and no screens). */
+export function Postcard(props: Props) {
+  if (postcardDesign(props.template)?.memorial) return <Memorial content={props.content} template={props.template} slug={props.rsvpSlug} mode={props.mode} fill={props.fill} />;
+  return <FlipPostcard {...props} />;
+}
+
+function FlipPostcard({ content, mode = "public", calendarHref, rsvpSlug, fill = true, screen, template, print }: Props) {
   const design = postcardDesign(template) ?? POSTCARD_DESIGNS[0];
   const [flipped, setFlipped] = useState(false);
   const audio = useRef<HTMLAudioElement | null>(null);

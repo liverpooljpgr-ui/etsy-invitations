@@ -18,6 +18,10 @@ export type FieldDef =
   /** the hosts' name */
   | { type: "host"; label: string; max: number; placeholder: string }
   | { type: "dateTime" }
+  /** the invitation's photo, with the crop tool (the editor draws it) */
+  | { type: "photo"; label: string }
+  /** one of a few choices shown as coloured dots; the first is the default */
+  | { type: "choice"; key: TextKey; label: string; options: { id: string; name: string; color: string }[] }
   /** place search, map, name, address and map link */
   | { type: "venue"; searchPlaceholder: string }
   | { type: "music"; help: string }

@@ -27,6 +27,8 @@ export type SectionsForm = {
   step: number;
   screenToggle: (n: number) => { on: boolean; set: (v: boolean) => void };
   onMusic: (file: File | undefined) => Promise<unknown>;
+  /** the photo upload and crop block, drawn by the editor */
+  photoField?: React.ReactNode;
   venue: { pos: { lat: number; lng: number } | null; pick: (p: Place) => void; fromLink: (link: string) => Promise<void>; note: string };
 };
 
@@ -49,6 +51,23 @@ function FieldView({ f, form, wording }: { f: FieldDef; form: SectionsForm; word
       return <Field label={f.label}><textarea className={inputCls} rows={f.rows} maxLength={f.max} placeholder={f.placeholder} value={draft.dressCode.note ?? ""} onChange={(e) => set("dressCode", { ...draft.dressCode, note: e.target.value })} /></Field>;
     case "host":
       return <Field label={f.label}><input className={inputCls} maxLength={f.max} autoComplete="off" placeholder={f.placeholder} value={draft.couple.first} onChange={(e) => set("couple", { ...draft.couple, first: e.target.value })} /></Field>;
+    case "photo":
+      return <div className="ui-field"><span className="ui-label">{f.label}</span>{form.photoField}</div>;
+    case "choice": {
+      const now = draft.texts[f.key] || f.options[0].id;
+      return (
+        <div className="ui-field">
+          <span className="ui-label">{f.label}</span>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+            {f.options.map((o) => (
+              <button key={o.id} type="button" aria-pressed={now === o.id} onClick={() => set("texts", { ...draft.texts, [f.key]: o.id })} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 14px", borderRadius: 999, cursor: "pointer", font: "inherit", background: "#fff", border: 0, boxShadow: now === o.id ? `0 0 0 2px ${o.color}` : "0 0 0 1px rgba(0,0,0,.14)" }}>
+                <i aria-hidden="true" style={{ width: 16, height: 16, borderRadius: "50%", background: o.color }} />{o.name}
+              </button>
+            ))}
+          </div>
+        </div>
+      );
+    }
     case "dateTime":
       return (
         <div className="ui-two">

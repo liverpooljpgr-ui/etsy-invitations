@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope, Libre_Caslon_Text, Rouge_Script, Jost, Oranienbaum, Pinyon_Script, Ephesis, Marcellus, Barlow_Semi_Condensed, Mrs_Saint_Delafield, Alex_Brush, Mea_Culpa, Playfair_Display, Cormorant_SC, Elsie_Swash_Caps, WindSong, Allison, Cormorant_Garamond, Imperial_Script, Lora, Birthstone_Bounce, Berkshire_Swash, Gloock, DM_Serif_Display, Spicy_Rice, Chewy, Gaegu, Nunito, Delius_Swash_Caps, Delius, Dancing_Script, Quicksand, Cherry_Swash, Courgette, Comfortaa, Cinzel_Decorative, Great_Vibes, Rye, Alfa_Slab_One, Roboto_Slab, Orbitron, Baloo_2, Exo_2, Racing_Sans_One, Russo_One, Barlow_Condensed } from "next/font/google";
+import { Manrope, Libre_Caslon_Text, Rouge_Script, Jost, Oranienbaum, Pinyon_Script, Ephesis, Marcellus, Barlow_Semi_Condensed, Mrs_Saint_Delafield, Alex_Brush, Mea_Culpa, Playfair_Display, Cormorant_SC, Elsie_Swash_Caps, WindSong, Allison, Cormorant_Garamond, Imperial_Script, Lora, Birthstone_Bounce, Berkshire_Swash, Gloock, DM_Serif_Display, Spicy_Rice, Chewy, Gaegu, Nunito, Delius_Swash_Caps, Delius, Dancing_Script, Quicksand, Cherry_Swash, Courgette, Comfortaa, Cinzel_Decorative, Great_Vibes, Rye, Alfa_Slab_One, Roboto_Slab, Orbitron, Baloo_2, Exo_2, Racing_Sans_One, Russo_One, Barlow_Condensed, Fraunces, Nunito_Sans } from "next/font/google";
 import "./globals.css";
 import "./templates/mono-script.css";
 import "./templates/cupid-script.css";
@@ -78,6 +78,9 @@ const exo2 = Exo_2({ variable: "--font-exo2", subsets: ["latin", "latin-ext"], w
 const racingSans = Racing_Sans_One({ variable: "--font-racing-sans", subsets: ["latin"], weight: "400" });
 const russo = Russo_One({ variable: "--font-russo", subsets: ["latin"], weight: "400" });
 const barlowC = Barlow_Condensed({ variable: "--font-barlow-c", subsets: ["latin", "latin-ext"], weight: ["400", "500", "600", "700"] });
+// Pet memorial: Fraunces for the pet's name, Nunito Sans for the words
+const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin", "latin-ext"], weight: ["500", "600"] });
+const nunitoSans = Nunito_Sans({ variable: "--font-nunito-sans", subsets: ["latin", "latin-ext"], weight: ["400", "600", "700"] });
 const robotoSlab = Roboto_Slab({ variable: "--font-roboto-slab", subsets: ["latin", "latin-ext"], weight: ["400", "500", "600", "700"] });
 
 export const metadata: Metadata = {
@@ -88,7 +91,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${serif.variable} ${script.variable} ${sans.variable} ${ui.variable} ${head.variable} ${accent.variable} ${wrScript.variable} ${wrHead.variable} ${wrBody.variable} ${msScript.variable} ${alexBrush.variable} ${meaCulpa.variable} ${xmHead.variable} ${xmBig.variable} ${xmGaramond.variable} ${allison.variable} ${imperial.variable} ${xmWind.variable} ${sfSerif.variable} ${lora.variable} ${bounce.variable} ${berkshire.variable} ${gloock.variable} ${dmSerif.variable} ${spicy.variable} ${chewy.variable} ${gaegu.variable} ${nunito.variable} ${deliusSwash.variable} ${delius.variable} ${dancing.variable} ${quicksand.variable} ${cherry.variable} ${courgette.variable} ${comfortaa.variable} ${cinzelDeco.variable} ${greatVibes.variable} ${rye.variable} ${alfa.variable} ${robotoSlab.variable} ${orbitron.variable} ${baloo2.variable} ${exo2.variable} ${racingSans.variable} ${russo.variable} ${barlowC.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${serif.variable} ${script.variable} ${sans.variable} ${ui.variable} ${head.variable} ${accent.variable} ${wrScript.variable} ${wrHead.variable} ${wrBody.variable} ${msScript.variable} ${alexBrush.variable} ${meaCulpa.variable} ${xmHead.variable} ${xmBig.variable} ${xmGaramond.variable} ${allison.variable} ${imperial.variable} ${xmWind.variable} ${sfSerif.variable} ${lora.variable} ${bounce.variable} ${berkshire.variable} ${gloock.variable} ${dmSerif.variable} ${spicy.variable} ${chewy.variable} ${gaegu.variable} ${nunito.variable} ${deliusSwash.variable} ${delius.variable} ${dancing.variable} ${quicksand.variable} ${cherry.variable} ${courgette.variable} ${comfortaa.variable} ${cinzelDeco.variable} ${greatVibes.variable} ${rye.variable} ${alfa.variable} ${robotoSlab.variable} ${orbitron.variable} ${baloo2.variable} ${exo2.variable} ${racingSans.variable} ${russo.variable} ${barlowC.variable} ${fraunces.variable} ${nunitoSans.variable}`}>
       <body>{children}</body>
     </html>
   );

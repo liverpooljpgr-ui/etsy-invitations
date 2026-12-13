@@ -1,5 +1,6 @@
 import type { SectionDef } from "@/lib/designs/fields";
 import type { PostcardDesign } from "./types";
+import { MEMORIAL_COLORS, MEMORIAL_VERSE } from "./pet-memorial";
 
 /**
  * The editor of a postcard, screen by screen; the grey hints are the design's own words.
@@ -7,7 +8,34 @@ import type { PostcardDesign } from "./types";
  *   stamp side: texts.coverBottom (title), texts.venueIntro (the "To:" line), texts.czCoverHint (button)
  *   party side: texts.coverIntro, texts.headline (the big title), texts.saveTheDate, couple.first (the child), texts.closing (the age line)
  */
-export const sectionsOf = ({ words: w, occasion }: PostcardDesign): readonly SectionDef[] => [
+export const sectionsOf = (d: PostcardDesign): readonly SectionDef[] => (d.memorial ? memorialSections(d) : cardSections(d));
+
+/**
+ * The pet memorial's editor. Kept in the stored content as: couple.first = the pet's name, photo = the pet, texts.coverIntro
+ * (small line), texts.saveTheDate (years), texts.detailsIntro (the words), texts.closing (from), texts.cardTop (colour).
+ */
+const memorialSections = ({ words: w }: PostcardDesign): readonly SectionDef[] => [
+  {
+    screen: "street", step: "Your pet", title: "Your pet",
+    fields: [
+      { type: "photo", label: "Photo of your pet (a clear photo of the face works best)" },
+      { type: "host", label: "Pet's name", max: 20, placeholder: w.title },
+      { type: "text", key: "saveTheDate", label: "Years or dates", max: 40, placeholder: w.join },
+    ],
+  },
+  {
+    screen: "rsvp", step: "Words", title: "Your words and colours",
+    fields: [
+      { type: "text", key: "coverIntro", label: "Small line at the top", max: 40, placeholder: w.kicker },
+      { type: "text", key: "detailsIntro", label: "A few words", max: 160, placeholder: MEMORIAL_VERSE, rows: 3 },
+      { type: "text", key: "closing", label: "From", max: 60, placeholder: w.age },
+      { type: "choice", key: "cardTop", label: "Colour of the words and the button", options: MEMORIAL_COLORS },
+      { type: "help", text: "Publish, then send your link to family and friends. Everyone can light a candle, and the number of candles grows for all of them." },
+    ],
+  },
+];
+
+const cardSections = ({ words: w, occasion }: PostcardDesign): readonly SectionDef[] => [
   {
     screen: "cover", step: "Stamp side", title: "The stamp side",
     fields: [

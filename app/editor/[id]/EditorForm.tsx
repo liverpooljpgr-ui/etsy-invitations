@@ -16,7 +16,7 @@ import { PhotoArchThumb, PhotoCrop } from "@/components/PhotoCrop";
 import { SongPicker } from "@/components/SongPicker";
 import { RsvpReplies } from "@/components/RsvpReplies";
 import { coverBottomText, DEFAULT_TEMPLATE, PHOTO_FRAME, PHOTO_SHAPE, TEMPLATE_COVER, type TemplateSlug , PARTY_TEMPLATES, isWebsiteTemplate, isCozyTemplate, isDoorTemplate, isDiscoTemplate, isPostcardTemplate, isBirthdayTemplate } from "@/lib/templates";
-import { POSTCARD_SCREENS, POSTCARD_SECTIONS, postcardSections } from "@/lib/designs/postcard";
+import { postcardSections } from "@/lib/designs/postcard";
 import { isMapsLink } from "@/lib/maps-link";
 import { lookupPlaceFromLink } from "@/lib/maps-lookup";
 import { createBrowserSupabase } from "@/lib/supabase/browser";
@@ -80,8 +80,6 @@ const DISCO_STEPS: readonly Step[] = [
   { n: 25, label: "Reply" },
 ];
 const DISCO_SCREENS = ["cover", "street", "place", "details", "rsvp"] as const;
-// postcards: the stamp side, the party side, the reply form (lib/designs/postcard)
-const POSTCARD_STEPS: readonly Step[] = POSTCARD_SECTIONS.map((s, i) => ({ n: 21 + i, label: s.step }));
 const GUEST_STEP = { n: 8, label: "Guest link" } as const; // appears only after the invitation is published (its index is the number of the other steps)
 /** The part of the website a preview area (data-pv name) lives on. */
 const pvPageOf = (k: string): "cover" | "home" | "details" => (k === "cover" ? "cover" : k.startsWith("d-") ? "details" : "home");
@@ -145,8 +143,8 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
   const disco = isDiscoTemplate(template); // Disco Maltipu Birthday: the cozy words, on its own pages
   const door = isDoorTemplate(template); // Green Christmas Door and Christmas Brown Door: the cozy words, on their own screens
   const city = cityDesign(template); // Christmas Amsterdam, Paris, New York
-  const cozyScreens = postcard ? POSTCARD_SCREENS : disco ? DISCO_SCREENS : door ? DOOR_SCREENS : CITY_SCREENS;
-  const baseSteps: readonly Step[] = website ? WEBSITE_STEPS : postcard ? POSTCARD_STEPS : disco ? DISCO_STEPS : door ? (template === "christmas-brown-door" ? DOOR_STEPS.map((x) => (x.n === 22 ? { ...x, label: "Room" } : x)) : DOOR_STEPS) : city ? CITY_STEPS : STEPS;
+  const cozyScreens = postcard ? postcardSections(template).map((x) => x.screen) : disco ? DISCO_SCREENS : door ? DOOR_SCREENS : CITY_SCREENS;
+  const baseSteps: readonly Step[] = website ? WEBSITE_STEPS : postcard ? postcardSections(template).map((x, i) => ({ n: 21 + i, label: x.step })) : disco ? DISCO_STEPS : door ? (template === "christmas-brown-door" ? DOOR_STEPS.map((x) => (x.n === 22 ? { ...x, label: "Room" } : x)) : DOOR_STEPS) : city ? CITY_STEPS : STEPS;
   const guestIdx = baseSteps.length; // the index of the Guest link tab (it appears after publishing)
   const [step, setStep] = useState(() => Math.max(0, Math.min((initialStep ?? 1) - 1, initialStatus === "published" ? guestIdx : guestIdx - 1))); // phone wizard
   const [typing, setTyping] = useState(false); // phone keyboard is up: fold the header away so the field stays visible
@@ -374,7 +372,7 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
   const origin = useSyncExternalStore(() => () => {}, () => window.location.origin, () => "");
   const [mailOpen, setMailOpen] = useState(false); // the Email choices (mail app, Gmail, Outlook, copy)
   const [mailCopied, setMailCopied] = useState(false);
-  const noPdf = (template ?? "").includes("christmas"); // the Christmas invitations have no PDF copy
+  const noPdf = (template ?? "").includes("christmas") || template === "pet-memorial-candle"; // the Christmas invitations and the pet memorial have no PDF copy
   const [pdfBusy, setPdfBusy] = useState(false); // making the keepsake PDF takes a few seconds
   async function onDownloadPdf() {
     if (pdfBusy) return;
@@ -403,6 +401,11 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
     const a = draft.couple.first.trim(), b = draft.couple.second.trim();
     const names = a && b ? `${a} & ${b}` : "";
     const when = niceDate(draft.event.date), replyBy = niceDate(draft.rsvp.deadline);
+    if (template === "pet-memorial-candle") {
+      const pet = a || "our pet";
+      const body = ["Dear friend,", "", `We made a little memorial for ${pet}. You are welcome to visit it and light a candle:`, "", publicUrl, "", "With love"].join("\r\n");
+      return { subject: `In loving memory of ${pet}`, body };
+    }
     if (party) {
       // the Christmas party: a party, not a wedding; the host (if given) signs it
       const host = a;
@@ -603,7 +606,7 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
         </div>
       )}
     </div>
-    <RsvpReplies invitationId={id} />
+    {template !== "pet-memorial-candle" && <RsvpReplies invitationId={id} />}
     </>
   );
 
@@ -1052,7 +1055,20 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
           </Section>
           </>
           ) : postcard ? (
-            <SectionsEditor sections={postcardSections(template)} form={{ draft, set, cz, tp, template, dateOrder, step, screenToggle, onMusic, venue: { pos: venuePos, pick: pickVenue, fromLink: fillVenueFromLink, note: mapNote } }} />
+            <SectionsEditor sections={postcardSections(template)} form={{ photoField: (
+              <div className="ui-media" data-pv="photo">
+                {draft.photo && cropOpen && (
+                  <div style={{ width: "100%", display: "flex", flexDirection: "column", gap: 12 }}>
+                    <PhotoCrop shape="oval" frameRatio={1} photo={draft.photo} onChange={(patch) => update((d) => (d.photo ? { ...d, photo: { ...d.photo, ...patch } } : d))} />
+                    <button type="button" onClick={() => setCropOpen(false)} className="ui-btn ui-btn-grad" style={{ width: "100%" }}>Save photo</button>
+                  </div>
+                )}
+                {draft.photo && !cropOpen && <PhotoArchThumb shape="oval" frameRatio={1} photo={draft.photo} />}
+                <FilePick accept="image/jpeg,image/png,image/webp" label={draft.photo ? "Change photo" : "Choose a photo"} onFile={(f) => void onPhoto(f)} />
+                {draft.photo && !cropOpen && <button type="button" onClick={() => setCropOpen(true)} className="ui-btn ui-btn-gray ui-btn-sm">Adjust</button>}
+                {draft.photo && <button type="button" onClick={() => { set("photo", null); setCropOpen(false); }} className="ui-btn ui-btn-danger ui-btn-sm">Remove</button>}
+              </div>
+            ), draft, set, cz, tp, template, dateOrder, step, screenToggle, onMusic, venue: { pos: venuePos, pick: pickVenue, fromLink: fillVenueFromLink, note: mapNote } }} />
           ) : city ? (
             <SectionsEditor sections={CITY_SECTIONS} wording={city.wording} form={{ draft, set, cz, tp, template, dateOrder, step, screenToggle, onMusic, venue: { pos: venuePos, pick: pickVenue, fromLink: fillVenueFromLink, note: mapNote } }} />
           ) : (<>
@@ -1325,7 +1341,7 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
             {cozy ? (
               // every screen one under another in the preview column; editing a field scrolls to its screen (data-card, see Section)
               <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-                {cozyScreens.map((sc, i) => (
+                {(template === "pet-memorial-candle" ? cozyScreens.slice(0, 1) : cozyScreens).map((sc, i) => (
                   <div key={sc} data-card={21 + i}><Invitation content={preview} mode="preview" calendarHref={`/preview/${id}/calendar.ics`} template={template} cozyScreen={sc} /></div>
                 ))}
               </div>
