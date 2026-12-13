@@ -89,3 +89,5 @@ html:has(.mc) { scrollbar-gutter:auto; }
 .mc-box { position:relative; width:100%; overflow:hidden; border-radius:22px; }
 .mc-box .mc { height:844px; min-height:844px; }
 .mc-scaled { position:absolute; left:50%; top:0; transform-origin:50% 0; border-radius:22px; overflow:hidden; }
+/* the demo page has its "All demos" button in the corner: the words start below it */
+main:has(a[href="/demo"]) .mc-fill .mc { padding-top:56px; }
