@@ -7,6 +7,7 @@ import { TEMPLATES, type TemplateSlug } from "@/lib/templates";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { postcardDesign } from "@/lib/designs/postcard";
 import { TabletDemo } from "./TabletDemo";
+import { CountView } from "../CountView";
 
 export const dynamic = "force-dynamic"; // the sample date is always in the future
 
@@ -59,6 +60,7 @@ export default async function DemoPage({ params, searchParams }: { params: Promi
       {!bare && etsy && etsyBelow && <style>{".bd-hear{bottom:calc(env(safe-area-inset-bottom, 0px) + 62px)}.gx-browndoor .bd .dc-hint{top:calc(env(safe-area-inset-top, 0px) + 50px)}"}</style>}
       {/* Disco Maltipu Birthday on a phone or tablet: the date stands at the very top, so the Etsy button goes to the bottom and the cover's hint above it */}
       {!bare && etsy && template === "disco-maltipu-birthday" && <style>{"@media (max-width:819px){.demo-etsy{top:auto!important;bottom:10px!important;right:auto!important;left:50%;transform:translateX(-50%);max-width:none!important;white-space:nowrap;padding:11px 20px!important;font-size:12px!important}.gx-disco .bc-hint{bottom:calc(env(safe-area-inset-bottom, 0px) + 54px)!important}}"}</style>}
+      {!bare && <CountView page={template} />}
       {design?.memorial && !bare ? <TabletDemo src={`/demo/${address}?bare=1`} sky={`${design.art}/sky.webp`}>{experience}</TabletDemo> : experience}
     </main>
   );

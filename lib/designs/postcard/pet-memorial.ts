@@ -39,6 +39,7 @@ export const petMemorial = {
     thanksYes: "Thank you for remembering",
     thanksNo: "Thank you for remembering",
   },
-  songs: [],
+  // "Memories" by andriig (Pixabay, free under the Pixabay Content License): a new memorial starts with it
+  songs: [{ id: "memories", name: "Memories" }],
   demo: { child: "Bella", time: "", venue: "", address: "" },
 } satisfies PostcardDesign;

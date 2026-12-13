@@ -3,6 +3,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { demoPath } from "@/lib/demo";
 import { isBirthdayTemplate, isPartyTemplate } from "@/lib/templates";
 import { isMemorialDesign } from "@/lib/designs/postcard";
+import { CountView } from "./CountView";
 import { DemoTabs, type DemoItem } from "./DemoTabs";
 
 /** One sentence per design: what it is, not what happens inside it. */
@@ -40,6 +41,7 @@ export default async function DemoGallery() {
       <h1 className="mb-2 text-center font-serif text-3xl">Invitation demos</h1>
       <p className="mx-auto mb-8 max-w-xl text-center text-sm text-stone-600">Tap a design to open its live demo, exactly as your guests would see it. Nothing here is saved or sent.</p>
       <DemoTabs items={items} />
+      <CountView page="list" />
     </main>
   );
 }

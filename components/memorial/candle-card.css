@@ -100,3 +100,5 @@ main:has(a[href="/demo"]) .mc-fill .mc { padding-top:56px; }
 .mc[data-design="pet-memorial-candle-blue"] .mc-glow { background:radial-gradient(circle, rgba(255,240,205,.85) 24%, rgba(255,236,210,.35) 46%, transparent 68%); }
 .mc[data-design="pet-memorial-candle-blue"] .mc-photo { box-shadow:0 0 0 4px #fbfaf6, 0 0 0 6px rgba(176,160,122,.6), 0 0 30px 7px rgba(255,236,190,.55); }
 .mc[data-design="pet-memorial-candle-blue"] .mc-rays { opacity:.9; }
+/* the music button stays in the corner while the page scrolls */
+.mc-music { position:fixed; right:12px; top:calc(env(safe-area-inset-top, 0px) + 12px); z-index:40; display:grid; place-items:center; width:40px; height:40px; padding:0; border:0; border-radius:50%; background:rgba(255,255,255,.86); box-shadow:0 3px 12px rgba(40,30,60,.2); cursor:pointer; }

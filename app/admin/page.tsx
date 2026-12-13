@@ -66,6 +66,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       <header className="ui-top">
         <div className="ui-bar" style={{ paddingLeft: 18 }}>
           <div className="ui-bar-title"><h1>Admin</h1></div>
+          <Link className="ui-btn ui-btn-gray ui-btn-sm" href="/admin/visits" style={{ marginRight: 6 }}>Demo visits</Link>
           <Link className="ui-btn ui-btn-gray ui-btn-sm" href="/dashboard">My invitations</Link>
         </div>
       </header>

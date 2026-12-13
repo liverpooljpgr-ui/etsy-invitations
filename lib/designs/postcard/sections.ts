@@ -33,6 +33,7 @@ const memorialSections = ({ words: w, verse }: PostcardDesign): readonly Section
       { type: "text", key: "czCoverHint", label: "Before the candle is lit", max: 60, placeholder: "Tap the candle to light it" },
       { type: "text", key: "czThanks", label: "After it is lit", max: 60, placeholder: "Thank you for remembering" },
       { type: "text", key: "czClosing", label: "After the number of candles (the pet's name follows)", max: 40, placeholder: "candles lit for" },
+      { type: "music", help: "It starts when your visitor first taps the page, and they can turn it off. Remove it for a silent memorial. Your own MP3 can be up to 4 MB; please use music you have the right to share." },
       { type: "text", key: "czReplyButton", label: "Share button", max: 30, placeholder: "Share this memorial" },
       { type: "help", text: "Publish, then send your link to family and friends. Everyone can light a candle, and the number of candles grows for all of them." },
     ],
