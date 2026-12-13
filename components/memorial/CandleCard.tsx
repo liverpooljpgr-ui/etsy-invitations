@@ -45,7 +45,7 @@ export function CandleCard({ c, art, design, lit, count, onLight, canShare = tru
 
   const share = async () => {
     if (!canShare) return;
-    const data = { title: `${c.kind ?? ""} ${c.name}`.trim(), url: window.location.href };
+    const data = { title: `${c.kind ?? ""} ${c.name}`.trim(), url: window.location.href.replace(/\?bare=1$/, "") }; // a demo inside the tablet frame shares its own address
     try {
       if (navigator.share) { await navigator.share(data); return; }
       await navigator.clipboard.writeText(data.url);

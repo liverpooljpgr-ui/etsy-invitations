@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { demoPath } from "@/lib/demo";
 import { isBirthdayTemplate, isPartyTemplate } from "@/lib/templates";
+import { isMemorialDesign } from "@/lib/designs/postcard";
 import { DemoTabs, type DemoItem } from "./DemoTabs";
 
 /** One sentence per design: what it is, not what happens inside it. */
@@ -33,7 +34,7 @@ export const metadata: Metadata = { title: "Invitation demos", description: "Ope
 export default async function DemoGallery() {
   const { data } = await createAdminClient().from("templates").select("slug, name, description").eq("is_active", true).order("created_at");
   const list = data ?? [];
-  const items: DemoItem[] = list.map((t) => ({ slug: t.slug, name: t.name, blurb: BLURB[t.slug] ?? t.description ?? "", href: demoPath(t.slug), topic: isBirthdayTemplate(t.slug) ? "birthday" : isPartyTemplate(t.slug) ? "christmas" : "wedding" }));
+  const items: DemoItem[] = list.map((t) => ({ slug: t.slug, name: t.name, blurb: BLURB[t.slug] ?? t.description ?? "", href: demoPath(t.slug), topic: isMemorialDesign(t.slug) ? "petloss" : isBirthdayTemplate(t.slug) ? "birthday" : isPartyTemplate(t.slug) ? "christmas" : "wedding" }));
   return (
     <main className="mx-auto max-w-5xl px-5 py-12">
       <h1 className="mb-2 text-center font-serif text-3xl">Invitation demos</h1>

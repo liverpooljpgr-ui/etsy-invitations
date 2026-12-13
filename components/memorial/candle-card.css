@@ -57,7 +57,8 @@ html:has(.mc) { scrollbar-gutter:auto; }
 .mc-glow { position:absolute; left:50%; top:50%; width:330px; height:330px; translate:-50% -50%; border-radius:50%; pointer-events:none; background:radial-gradient(circle, rgba(255,232,170,.95) 26%, rgba(255,205,160,.45) 48%, transparent 70%); animation:mc-sunglow 4.5s ease-in-out infinite; }
 @keyframes mc-sunglow { 0%, 100% { scale:.9; opacity:.65; } 50% { scale:1.12; opacity:1; } }
 .mc-rays { animation:mc-swell 4.5s ease-in-out infinite; }
-@keyframes mc-swell { 0%, 100% { scale:.96; filter:brightness(1); } 50% { scale:1.04; filter:brightness(1.14); } }
+/* the rays only swell: brightening them turns their gold a sharp yellow */
+@keyframes mc-swell { 0%, 100% { scale:.96; } 50% { scale:1.04; } }
 .mc-sun { position:absolute; inset:0; animation:mc-turn 60s linear infinite; }
 .mc-sun2 { animation:mc-turn-back 45s linear infinite, mc-shimmer 3.4s ease-in-out infinite; }
 @keyframes mc-turn-back { from { rotate:7deg; } to { rotate:-353deg; } }
@@ -98,3 +99,4 @@ main:has(a[href="/demo"]) .mc-fill .mc { padding-top:56px; }
 .mc-fill:has(.mc[data-design="pet-memorial-candle-blue"]) { background:#dfe8f4; }
 .mc[data-design="pet-memorial-candle-blue"] .mc-glow { background:radial-gradient(circle, rgba(255,240,205,.85) 24%, rgba(255,236,210,.35) 46%, transparent 68%); }
 .mc[data-design="pet-memorial-candle-blue"] .mc-photo { box-shadow:0 0 0 4px #fbfaf6, 0 0 0 6px rgba(176,160,122,.6), 0 0 30px 7px rgba(255,236,190,.55); }
+.mc[data-design="pet-memorial-candle-blue"] .mc-rays { opacity:.9; }
