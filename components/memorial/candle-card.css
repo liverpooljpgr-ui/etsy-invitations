@@ -91,3 +91,5 @@ html:has(.mc) { scrollbar-gutter:auto; }
 .mc-scaled { position:absolute; left:50%; top:0; transform-origin:50% 0; border-radius:22px; overflow:hidden; }
 /* the demo page has its "All demos" button in the corner: the words start below it */
 main:has(a[href="/demo"]) .mc-fill .mc { padding-top:56px; }
+/* a tablet or a computer: the same page, a size larger */
+@media (min-width:700px) and (min-height:900px) { .mc-fill .mc { align-items:center; } .mc-fill .mc-col { zoom:1.16; } }
