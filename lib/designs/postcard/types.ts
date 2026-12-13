@@ -52,6 +52,8 @@ export type PostcardDesign = {
   occasion: "birthday" | "christmas" | "memorial";
   /** the pet memorial: not a postcard that flips, but one page with the photo in the sun and a candle (components/memorial) */
   memorial?: true;
+  /** a memorial's own starting message, when the usual one does not suit (the demo pet is a cat) */
+  verse?: string;
   /** one sentence for the demo gallery and the store */
   blurb: string;
 

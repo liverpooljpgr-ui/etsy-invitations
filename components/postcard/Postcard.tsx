@@ -287,7 +287,7 @@ const thanksOf = (design: PostcardDesign, c: Content, calendarHref?: string) => 
 
 /** The postcard family's page: a flipping card, or the pet memorial (which has its own page and no screens). */
 export function Postcard(props: Props) {
-  if (postcardDesign(props.template)?.memorial) return <Memorial content={props.content} template={props.template} slug={props.rsvpSlug} mode={props.mode} fill={props.fill} />;
+  if (postcardDesign(props.template)?.memorial) return <Memorial content={props.content} template={props.template} slug={props.rsvpSlug} mode={props.mode} fill={props.fill} print={props.print} />;
   return <FlipPostcard {...props} />;
 }
 

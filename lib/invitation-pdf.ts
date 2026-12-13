@@ -73,6 +73,11 @@ export async function renderPrintCard(publicUrl: string, title: string): Promise
     if (!res || !res.ok()) throw new Error("The invitation page could not be opened.");
     await page.addStyleTag({ content: "nextjs-portal,.music-btn{display:none!important}" });
     await page.evaluate(() => document.fonts.ready);
+    // the pet memorial is a tall page: its column is sized so that all of it is on the card
+    await page.evaluate(() => {
+      const col = document.querySelector<HTMLElement>(".mc-print .mc-col");
+      if (col) col.style.zoom = String(Math.min(1.2, (window.innerHeight - 76) / col.offsetHeight));
+    });
     await new Promise((r) => setTimeout(r, 1200));
     const jpg = await sharp(await page.screenshot({ type: "png" })).jpeg({ quality: 94, chromaSubsampling: "4:4:4" }).withMetadata({ density: 300 }).toBuffer();
     const doc = await PDFDocument.create();

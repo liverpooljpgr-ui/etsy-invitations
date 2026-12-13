@@ -42,6 +42,12 @@
 .mc-share { position:relative; z-index:2; margin-top:10px; padding:11px 26px; border:0; border-radius:999px; background:linear-gradient(180deg, var(--btn1), var(--btn2)); color:#fffaf0; font:600 14px var(--font-nunito-sans), sans-serif; letter-spacing:.05em; cursor:pointer; box-shadow:0 8px 18px color-mix(in srgb, var(--btn2) 35%, transparent); }
 @media (prefers-reduced-motion: reduce) { .mc *, .mc *::before, .mc *::after { animation:none !important; transition:none !important; } }
 
+/* the printed card (5 x 7): one still picture, the flame lit (the PDF export sizes the column to the page) */
+.mc.mc-print { height:100dvh; min-height:0; align-items:center; }
+.mc.mc-print, .mc.mc-print * { animation:none !important; transition:none !important; }
+.mc-print .mc-rise { display:none; }
+.mc-print .mc-sun2 { opacity:.4; }
+
 /* the sky reaches the edges: no reserved scrollbar strip beside it */
 html:has(.mc) { scrollbar-gutter:auto; }
 
@@ -86,3 +92,9 @@ html:has(.mc) { scrollbar-gutter:auto; }
 main:has(a[href="/demo"]) .mc-fill .mc { padding-top:56px; }
 /* a tablet or a computer: the same page, a size larger */
 @media (min-width:700px) and (min-height:900px) { .mc-fill .mc { align-items:center; } .mc-fill .mc-col { zoom:1.16; } }
+
+/* the blue sky: calmer colours, a quieter sun */
+.mc[data-design="pet-memorial-candle-blue"] { --ink:#28365a; --soft:#5f6f92; --gold:#9a8559; --accent:#466397; --btn1:#6d8cbd; --btn2:#435f93; background:#dfe8f4 url(/templates/memorial-blue/v1/sky.webp) center / cover no-repeat; }
+.mc-fill:has(.mc[data-design="pet-memorial-candle-blue"]) { background:#dfe8f4; }
+.mc[data-design="pet-memorial-candle-blue"] .mc-glow { background:radial-gradient(circle, rgba(255,240,205,.85) 24%, rgba(255,236,210,.35) 46%, transparent 68%); }
+.mc[data-design="pet-memorial-candle-blue"] .mc-photo { box-shadow:0 0 0 4px #fbfaf6, 0 0 0 6px rgba(176,160,122,.6), 0 0 30px 7px rgba(255,236,190,.55); }

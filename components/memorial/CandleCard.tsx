@@ -15,22 +15,24 @@ export type MemorialContent = {
   words?: { tap?: string; thanks?: string; lit?: string; share?: string };
 };
 
-const ART = "/templates/memorial/v1";
-
 type Props = {
   c: MemorialContent;
+  art: string; // the folder of the design's pictures
+  design: string; // its slug: the sky and the colours are picked by it in candle-card.css
   lit: boolean;
   count: number;
   onLight: () => void;
   /** false in the editor's preview: nothing is shared from there */
   canShare?: boolean;
+  /** the printed card: the candle is lit, without the count and the share button, and nothing moves */
+  print?: boolean;
 };
 
 /**
  * The pet memorial page: a pastel cloudy sky, a golden sun behind the pet's photo, the name and years, a few words, and a
  * candle on a cloud that every visitor can light. The count and the lighting come from outside (components/memorial/Memorial).
  */
-export function CandleCard({ c, lit, count, onLight, canShare = true }: Props) {
+export function CandleCard({ c, art, design, lit, count, onLight, canShare = true, print }: Props) {
   const [glow, setGlow] = useState(false); // the moment of lighting: a warm bloom
   const [shared, setShared] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -53,14 +55,14 @@ export function CandleCard({ c, lit, count, onLight, canShare = true }: Props) {
   };
 
   return (
-    <main className={`mc ${lit ? "mc-lit" : ""} ${glow ? "mc-bloom" : ""}`}>
+    <main className={`mc ${lit ? "mc-lit" : ""} ${glow ? "mc-bloom" : ""} ${print ? "mc-print" : ""}`} data-design={design}>
       <div className="mc-stars" aria-hidden="true">{Array.from({ length: 22 }, (_, i) => <i key={i} style={{ left: `${(i * 37 + 7) % 100}%`, top: `${(i * 53 + 3) % 96}%`, animationDelay: `${(i % 9) * -0.7}s`, scale: String(0.55 + ((i * 7) % 5) / 7) }} />)}</div>
       <div className="mc-rise" aria-hidden="true">{Array.from({ length: 26 }, (_, i) => <i key={i} style={{ left: `${(i * 41 + 5) % 97}%`, bottom: `${(i * 29 + 3) % 40}%`, animationDelay: `${((i * 13) % 60) / -10}s`, animationDuration: `${4.5 + (i % 5)}s`, scale: String(0.5 + ((i * 7) % 6) / 8) }} />)}</div>
       <div className="mc-col">
         <p className="mc-kicker">{c.kind}</p>
         <div className="mc-sunbox">
           <span className="mc-glow" aria-hidden="true" />
-          <span className="mc-rays" aria-hidden="true"><img className="mc-sun" src={`${ART}/sun.webp`} alt="" /><img className="mc-sun mc-sun2" src={`${ART}/sun.webp`} alt="" /></span>
+          <span className="mc-rays" aria-hidden="true"><img className="mc-sun" src={`${art}/sun.webp`} alt="" /><img className="mc-sun mc-sun2" src={`${art}/sun.webp`} alt="" /></span>
           <span className="mc-photo"><img src={c.photo} alt={c.name} style={c.photoStyle} /></span>
         </div>
         <h1 className="mc-name">{c.name}</h1>
@@ -70,13 +72,13 @@ export function CandleCard({ c, lit, count, onLight, canShare = true }: Props) {
 
         <button type="button" className="mc-candle" onClick={light} aria-pressed={lit} aria-label={lit ? `Your candle for ${c.name} is lit` : `Light a candle for ${c.name}`}>
           <span className="mc-halo" aria-hidden="true" />
-          <img className="mc-body" src={`${ART}/candle.webp`} alt="" aria-hidden="true" />
-          <span className="mc-flame" aria-hidden="true"><img src={`${ART}/flame.webp`} alt="" /></span>
+          <img className="mc-body" src={`${art}/candle.webp`} alt="" aria-hidden="true" />
+          <span className="mc-flame" aria-hidden="true"><img src={`${art}/flame.webp`} alt="" /></span>
         </button>
         <p className="mc-hint">{lit ? c.words?.thanks || "Thank you for remembering" : c.words?.tap || "Tap the candle to light it"}</p>
-        <p className="mc-count"><span>{count}</span> {c.words?.lit || (count === 1 ? "candle lit for" : "candles lit for")} {c.name}</p>
+        {!print && <p className="mc-count"><span>{count}</span> {c.words?.lit || (count === 1 ? "candle lit for" : "candles lit for")} {c.name}</p>}
 
-        <button type="button" className="mc-share" onClick={share}>{shared || c.words?.share || "Share this memorial"}</button>
+        {!print && <button type="button" className="mc-share" onClick={share}>{shared || c.words?.share || "Share this memorial"}</button>}
       </div>
     </main>
   );

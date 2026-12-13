@@ -14,7 +14,7 @@ export const sectionsOf = (d: PostcardDesign): readonly SectionDef[] => (d.memor
  * The pet memorial's editor. Kept in the stored content as: couple.first = the pet's name, photo = the pet, texts.coverIntro
  * (small line), texts.saveTheDate (years), texts.detailsIntro (the words), texts.closing (from), texts.cardTop (colour).
  */
-const memorialSections = ({ words: w }: PostcardDesign): readonly SectionDef[] => [
+const memorialSections = ({ words: w, verse }: PostcardDesign): readonly SectionDef[] => [
   {
     screen: "street", step: "Your pet", title: "Your pet",
     fields: [
@@ -27,7 +27,7 @@ const memorialSections = ({ words: w }: PostcardDesign): readonly SectionDef[] =
     screen: "rsvp", step: "Words", title: "Your words",
     fields: [
       { type: "text", key: "coverIntro", label: "Small line at the top", max: 40, placeholder: w.kicker },
-      { type: "text", key: "detailsIntro", label: "A few words", max: 160, placeholder: MEMORIAL_VERSE, rows: 3 },
+      { type: "text", key: "detailsIntro", label: "A few words", max: 160, placeholder: verse ?? MEMORIAL_VERSE, rows: 3 },
       { type: "text", key: "closing", label: "From", max: 60, placeholder: w.age },
       { type: "heading", text: "The other lines (change them to write in your language)" },
       { type: "text", key: "czCoverHint", label: "Before the candle is lit", max: 60, placeholder: "Tap the candle to light it" },

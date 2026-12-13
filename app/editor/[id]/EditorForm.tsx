@@ -16,7 +16,7 @@ import { PhotoArchThumb, PhotoCrop } from "@/components/PhotoCrop";
 import { SongPicker } from "@/components/SongPicker";
 import { RsvpReplies } from "@/components/RsvpReplies";
 import { coverBottomText, DEFAULT_TEMPLATE, PHOTO_FRAME, PHOTO_SHAPE, TEMPLATE_COVER, type TemplateSlug , PARTY_TEMPLATES, isWebsiteTemplate, isCozyTemplate, isDoorTemplate, isDiscoTemplate, isPostcardTemplate, isBirthdayTemplate } from "@/lib/templates";
-import { postcardSections } from "@/lib/designs/postcard";
+import { postcardSections, isMemorialDesign } from "@/lib/designs/postcard";
 import { isMapsLink } from "@/lib/maps-link";
 import { lookupPlaceFromLink } from "@/lib/maps-lookup";
 import { createBrowserSupabase } from "@/lib/supabase/browser";
@@ -372,7 +372,7 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
   const origin = useSyncExternalStore(() => () => {}, () => window.location.origin, () => "");
   const [mailOpen, setMailOpen] = useState(false); // the Email choices (mail app, Gmail, Outlook, copy)
   const [mailCopied, setMailCopied] = useState(false);
-  const noPdf = (template ?? "").includes("christmas") || template === "pet-memorial-candle"; // the Christmas invitations and the pet memorial have no PDF copy
+  const noPdf = (template ?? "").includes("christmas"); // the Christmas invitations have no PDF copy
   const [pdfBusy, setPdfBusy] = useState(false); // making the keepsake PDF takes a few seconds
   async function onDownloadPdf() {
     if (pdfBusy) return;
@@ -401,7 +401,7 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
     const a = draft.couple.first.trim(), b = draft.couple.second.trim();
     const names = a && b ? `${a} & ${b}` : "";
     const when = niceDate(draft.event.date), replyBy = niceDate(draft.rsvp.deadline);
-    if (template === "pet-memorial-candle") {
+    if (isMemorialDesign(template)) {
       const pet = a || "our pet";
       const body = ["Dear friend,", "", `We made a little memorial for ${pet}. You are welcome to visit it and light a candle:`, "", publicUrl, "", "With love"].join("\r\n");
       return { subject: `In loving memory of ${pet}`, body };
@@ -606,7 +606,7 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
         </div>
       )}
     </div>
-    {template !== "pet-memorial-candle" && <RsvpReplies invitationId={id} />}
+    {!isMemorialDesign(template) && <RsvpReplies invitationId={id} />}
     </>
   );
 
@@ -1341,7 +1341,7 @@ export function EditorForm({ id, title, slug, status: initialStatus, features, i
             {cozy ? (
               // every screen one under another in the preview column; editing a field scrolls to its screen (data-card, see Section)
               <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-                {(template === "pet-memorial-candle" ? cozyScreens.slice(0, 1) : cozyScreens).map((sc, i) => (
+                {(isMemorialDesign(template) ? cozyScreens.slice(0, 1) : cozyScreens).map((sc, i) => (
                   <div key={sc} data-card={21 + i}><Invitation content={preview} mode="preview" calendarHref={`/preview/${id}/calendar.ics`} template={template} cozyScreen={sc} /></div>
                 ))}
               </div>
