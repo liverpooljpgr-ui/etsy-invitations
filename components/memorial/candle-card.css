@@ -102,3 +102,29 @@ main:has(a[href="/demo"]) .mc-fill .mc { padding-top:56px; }
 .mc[data-design="pet-memorial-candle-blue"] .mc-rays { opacity:.9; }
 /* the music button stays in the corner while the page scrolls */
 .mc-music { position:fixed; right:12px; top:calc(env(safe-area-inset-top, 0px) + 12px); z-index:40; display:grid; place-items:center; width:40px; height:40px; padding:0; border:0; border-radius:50%; background:rgba(255,255,255,.86); box-shadow:0 3px 12px rgba(40,30,60,.2); cursor:pointer; }
+/* the rainbow meadow: sage words and button, a round photo with a soft white ring, a light veil where the words meet the flowers */
+.mc[data-design="pet-memorial-candle-meadow"] { --ink:#38432f; --soft:#66735a; --gold:#a8772f; --accent:#55704a; --btn1:#7e9a6c; --btn2:#587249; background:#e6ecf5 url(/templates/memorial-meadow/v1/sky.webp) center / cover no-repeat; }
+.mc-fill:has(.mc[data-design="pet-memorial-candle-meadow"]) { background:#e6ecf5; }
+.mc[data-design="pet-memorial-candle-meadow"]::after { content:""; position:absolute; left:0; right:0; bottom:0; height:28%; background:linear-gradient(transparent, rgba(255,252,246,.78) 36%, rgba(255,252,246,.97) 72%, #fffcf6); pointer-events:none; }
+.mc[data-design="pet-memorial-candle-meadow"] .mc-sunbox { height:224px; }
+.mc[data-design="pet-memorial-candle-meadow"] .mc-photo { width:200px; height:200px; box-shadow:0 0 0 5px #fffdf8, 0 0 0 7px rgba(150,170,120,.55), 0 10px 30px rgba(80,90,60,.25); }
+/* the blossoms round the candle stand out from the meadow behind them */
+.mc[data-design="pet-memorial-candle-meadow"] .mc-candle { zoom:.92; margin-top:46px; margin-bottom:-52px; }
+.mc[data-design="pet-memorial-candle-meadow"] .mc-candle::before { content:""; position:absolute; left:-18px; right:-18px; top:38%; bottom:-6px; border-radius:50%; background:radial-gradient(closest-side, rgba(70,82,50,.42), rgba(70,82,50,.18) 62%, transparent); pointer-events:none; }
+.mc[data-design="pet-memorial-candle-meadow"] .mc-body { filter:drop-shadow(0 0 5px rgba(60,66,35,.55)) drop-shadow(0 8px 14px rgba(60,66,35,.35)) saturate(1.08); }
+/* its lettering: Playfair Display for the name, Jost for the words */
+.mc[data-design="pet-memorial-candle-meadow"], .mc[data-design="pet-memorial-candle-meadow"] .mc-share { font-family:var(--font-sans), sans-serif; }
+.mc[data-design="pet-memorial-candle-meadow"] .mc-name { font-family:var(--font-sf-serif), serif; font-size:48px; }
+.mc[data-design="pet-memorial-candle-meadow"] .mc-verse { font-size:15px; }
+.mc[data-design="pet-memorial-candle-meadow"] .mc-verse { margin-top:6px; line-height:1.45; }
+.mc[data-design="pet-memorial-candle-meadow"] .mc-from { margin-top:4px; }
+/* the page's height is shared out: the photo a little larger, the lines under the candle a little lower */
+.mc[data-design="pet-memorial-candle-meadow"] .mc-photo { width:214px; height:214px; }
+.mc[data-design="pet-memorial-candle-meadow"] .mc-sunbox { height:240px; }
+.mc[data-design="pet-memorial-candle-meadow"] .mc-hint { margin-top:16px; }
+.mc[data-design="pet-memorial-candle-meadow"] .mc-share { margin-top:16px; }
+/* the plain candle on its plate: a soft shade under it, the whole page set a little lower */
+.mc[data-design="pet-memorial-candle-meadow"] { padding-top:40px; }
+.mc[data-design="pet-memorial-candle-meadow"] .mc-candle { margin-top:66px; margin-bottom:-70px; }
+.mc[data-design="pet-memorial-candle-meadow"] .mc-candle::before { left:2px; right:2px; top:41%; bottom:40%; background:radial-gradient(closest-side, rgba(70,82,50,.34), rgba(70,82,50,.12) 62%, transparent); }
+.mc[data-design="pet-memorial-candle-meadow"] .mc-share { margin-top:12px; }

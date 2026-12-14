@@ -85,7 +85,7 @@ export function Memorial({ content: c, template, slug, mode = "public", fill = t
 
   const card = (
     <CandleCard
-      art={d.art} design={d.slug}
+      art={d.art} design={d.slug} sun={!d.noSun}
       lit={print || lit} count={count} onLight={light} canShare={mode !== "preview"} print={print}
       c={{
         name,

@@ -22,6 +22,8 @@ type Props = {
   lit: boolean;
   count: number;
   onLight: () => void;
+  /** false: the photo stands without the sunburst */
+  sun?: boolean;
   /** false in the editor's preview: nothing is shared from there */
   canShare?: boolean;
   /** the printed card: the candle is lit, without the count and the share button, and nothing moves */
@@ -32,7 +34,7 @@ type Props = {
  * The pet memorial page: a pastel cloudy sky, a golden sun behind the pet's photo, the name and years, a few words, and a
  * candle on a cloud that every visitor can light. The count and the lighting come from outside (components/memorial/Memorial).
  */
-export function CandleCard({ c, art, design, lit, count, onLight, canShare = true, print }: Props) {
+export function CandleCard({ c, art, design, sun = true, lit, count, onLight, canShare = true, print }: Props) {
   const [glow, setGlow] = useState(false); // the moment of lighting: a warm bloom
   const [shared, setShared] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -61,8 +63,8 @@ export function CandleCard({ c, art, design, lit, count, onLight, canShare = tru
       <div className="mc-col">
         <p className="mc-kicker">{c.kind}</p>
         <div className="mc-sunbox">
-          <span className="mc-glow" aria-hidden="true" />
-          <span className="mc-rays" aria-hidden="true"><img className="mc-sun" src={`${art}/sun.webp`} alt="" /><img className="mc-sun mc-sun2" src={`${art}/sun.webp`} alt="" /></span>
+          {sun && <span className="mc-glow" aria-hidden="true" />}
+          {sun && <span className="mc-rays" aria-hidden="true"><img className="mc-sun" src={`${art}/sun.webp`} alt="" /><img className="mc-sun mc-sun2" src={`${art}/sun.webp`} alt="" /></span>}
           <span className="mc-photo"><img src={c.photo} alt={c.name} style={c.photoStyle} /></span>
         </div>
         <h1 className="mc-name">{c.name}</h1>
