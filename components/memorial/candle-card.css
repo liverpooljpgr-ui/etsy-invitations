@@ -128,3 +128,11 @@ main:has(a[href="/demo"]) .mc-fill .mc { padding-top:56px; }
 .mc[data-design="pet-memorial-candle-meadow"] .mc-candle { margin-top:66px; margin-bottom:-70px; }
 .mc[data-design="pet-memorial-candle-meadow"] .mc-candle::before { left:2px; right:2px; top:41%; bottom:40%; background:radial-gradient(closest-side, rgba(70,82,50,.34), rgba(70,82,50,.12) 62%, transparent); }
 .mc[data-design="pet-memorial-candle-meadow"] .mc-share { margin-top:12px; }
+/* on a tablet or a computer the pet's name and the family's line are read from further away: larger (the full page only) */
+@media (min-width:700px) and (min-height:700px) {
+  .mc-fill .mc .mc-name { font-size:64px; }
+  .mc-fill .mc[data-design="pet-memorial-candle-meadow"] .mc-name { font-size:62px; }
+  .mc-fill .mc .mc-from { font-size:18px; font-weight:600; }
+  .mc-fill .mc .mc-verse { font-size:18px; max-width:380px; line-height:1.5; }
+  .mc-fill .mc[data-design="pet-memorial-candle-meadow"] .mc-verse { font-size:18.5px; }
+}
