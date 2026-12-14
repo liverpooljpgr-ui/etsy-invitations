@@ -136,3 +136,7 @@ main:has(a[href="/demo"]) .mc-fill .mc { padding-top:56px; }
   .mc-fill .mc .mc-verse { font-size:18px; max-width:380px; line-height:1.5; }
   .mc-fill .mc[data-design="pet-memorial-candle-meadow"] .mc-verse { font-size:18.5px; }
 }
+/* the lines and the button stand close under the candle's plate */
+.mc[data-design="pet-memorial-candle-meadow"] .mc-candle { margin-bottom:-108px; }
+.mc[data-design="pet-memorial-candle-meadow"] .mc-hint { margin-top:6px; }
+.mc[data-design="pet-memorial-candle-meadow"] .mc-share { margin-top:10px; }

@@ -19,6 +19,9 @@ const DEMO_DESIGN: Record<string, string> = Object.fromEntries(Object.entries(DE
 export const demoPath = (design: string) => `/demo/${DEMO_ADDRESS[design] ?? design}`;
 /** The Etsy listing of each design (key = internal design name). A demo shows the "see it on Etsy" button only for a design that has a link here. */
 const ETSY_LISTING: Record<string, string> = {
+  "pet-memorial-candle": "https://pixelinvitedigital.etsy.com/listing/4639244512/pet-memorial-with-candle-dog-loss-gift", // pink sky
+  "pet-memorial-candle-blue": "https://pixelinvitedigital.etsy.com/listing/4639286681/pet-memorial-with-candle-cat-loss-gift", // blue sky
+  "pet-memorial-candle-meadow": "https://pixelinvitedigital.etsy.com/listing/4639887750/rainbow-bridge-pet-memorial-with-candle", // rainbow meadow
   "sage-story": "https://pixelinvitedigital.etsy.com/listing/4615797375/animated-digital-wedding-invitation", // Wild Flowers
   "white-roses": "https://pixelinvitedigital.etsy.com/listing/4619705848/animated-wedding-invitation-digital-card", // Pure Jasmin
   "mono-script": "https://pixelinvitedigital.etsy.com/listing/4613983905/animated-digital-wedding-invitation", // Ivory Roses
